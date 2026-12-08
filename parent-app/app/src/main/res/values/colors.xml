@@ -1,0 +1,10 @@
+<resources>
+    <color name="school_blue">#1769E0</color>
+    <color name="school_blue_dark">#0C50B5</color>
+    <color name="school_navy">#142B49</color>
+    <color name="page_background">#EEF2F8</color>
+    <color name="heading_text">#10264B</color>
+    <color name="muted_text">#8491A6</color>
+    <color name="white">#FFFFFF</color>
+    <color name="error_red">#D14343</color>
+</resources>

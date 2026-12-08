@@ -1,0 +1,76 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/school_navy">
+
+    <ImageView
+        android:id="@+id/splashSchoolImage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:contentDescription="School building"/>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/school_overlay"/>
+
+    <LinearLayout
+        android:id="@+id/splashContent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp">
+
+        <TextView
+            android:id="@+id/splashLogo"
+            android:layout_width="76dp"
+            android:layout_height="76dp"
+            android:background="@drawable/splash_logo_background"
+            android:gravity="center"
+            android:text="S"
+            android:textColor="@color/white"
+            android:textSize="38sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/splashSchoolName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:alpha="0"
+            android:text="School Name"
+            android:textColor="@color/white"
+            android:textSize="27sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/splashTagline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="7dp"
+            android:alpha="0"
+            android:text="PARENT PORTAL"
+            android:textColor="#D5E0F4"
+            android:textSize="12sp"/>
+
+        <ProgressBar
+            android:layout_width="92dp"
+            android:layout_height="3dp"
+            android:layout_marginTop="42dp"
+            android:indeterminate="true"
+            android:indeterminateTint="@color/white"/>
+
+        <TextView
+            android:id="@+id/splashLoadingText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="13dp"
+            android:alpha="0"
+            android:text="GETTING THINGS READY..."
+            android:textColor="#D5E0F4"
+            android:textSize="10sp"/>
+    </LinearLayout>
+</FrameLayout>

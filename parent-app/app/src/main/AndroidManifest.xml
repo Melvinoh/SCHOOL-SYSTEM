@@ -1,22 +1,23 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET"/>
 
     <application
-        android:allowBackup="false"
+        android:allowBackup="true"
         android:label="School Parent"
-        android:theme="@style/AppTheme"
-        android:supportsRtl="true">
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SchoolParent">
 
         <activity
-            android:name="com.schoolsystem.parent.ui.login.MainActivity"
+            android:name=".ui.login.MainActivity"
+            android:exported="false"/>
+
+        <activity
+            android:name=".ui.login.SplashActivity"
             android:exported="true">
-
             <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
-
         </activity>
-
     </application>
-
 </manifest>
