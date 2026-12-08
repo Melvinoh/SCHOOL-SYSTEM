@@ -1,0 +1,45 @@
+name: School Parent Android APK
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "parent-app/**"
+      - ".github/workflows/parent-android.yml"
+
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Parent App
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+
+      - name: Build Parent App APK
+        run: gradle -p parent-app :app:assembleDebug
+
+      - name: Upload Parent App APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: School-Parent-APK
+          path: parent-app/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
