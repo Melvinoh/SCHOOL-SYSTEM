@@ -337,5 +337,22 @@ export async function initializeSchema() {
         WHERE u.role = 'admin'
     `);
 
+
+    await pool.query(`
+        CREATE TABLE IF NOT EXISTS parent_login_otps (
+            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+            challenge_id CHAR(36) NOT NULL,
+            parent_id BIGINT UNSIGNED NOT NULL,
+            otp_hash CHAR(64) NOT NULL,
+            attempts TINYINT UNSIGNED NOT NULL DEFAULT 0,
+            expires_at DATETIME NOT NULL,
+            consumed_at DATETIME DEFAULT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            UNIQUE KEY unique_parent_otp_challenge (challenge_id),
+            KEY index_parent_otp_parent_created (parent_id, created_at),
+            FOREIGN KEY (parent_id) REFERENCES parents(id) ON DELETE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+    `);
+
     console.log("School modules and permissions initialized.");
 }
