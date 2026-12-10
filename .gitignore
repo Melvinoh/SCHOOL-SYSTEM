@@ -1,0 +1,20 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+server/.env
+web/.env
+mobile/.env
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+build/
+coverage/
+
+# Logs
+*.log
+npm-debug.log*

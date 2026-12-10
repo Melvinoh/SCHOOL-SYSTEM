@@ -1,0 +1,451 @@
+import pool from "../config/database.js";
+
+export const resources = {
+    students: {
+        table: "students",
+        permission: "students",
+        fields: [
+            "first_name", "second_name", "admission_number",
+            "gender", "date_of_birth", "class_id",
+            "parent_name", "parent_phone", "admission_date", "status"
+        ],
+        required: ["first_name", "second_name", "admission_number", "gender"]
+    },
+    teachers: {
+        table: "teachers",
+        permission: "teachers",
+        fields: [
+            "first_name", "second_name", "email", "phone",
+            "gender", "employee_number", "specialization", "status"
+        ],
+        required: ["first_name", "second_name"]
+    },
+    parents: {
+        table: "parents",
+        permission: "parents",
+        fields: [
+            "first_name", "second_name", "email", "phone",
+            "occupation", "address", "status"
+        ],
+        required: ["first_name", "second_name"]
+    },
+    staff: {
+        table: "staff",
+        permission: "staff",
+        fields: [
+            "first_name", "second_name", "email", "phone",
+            "job_title", "department", "employment_date", "status"
+        ],
+        required: ["first_name", "second_name", "job_title"]
+    },
+    classes: {
+        table: "school_classes",
+        permission: "classes",
+        fields: ["name", "level", "stream", "capacity", "status"],
+        required: ["name", "level"]
+    },
+    subjects: {
+        table: "subjects",
+        permission: "subjects",
+        fields: ["name", "subject_code", "description", "status"],
+        required: ["name"]
+    },
+    attendance: {
+        table: "attendance",
+        permission: "attendance",
+        fields: [
+            "student_id", "class_id", "attendance_date",
+            "status", "remarks"
+        ],
+        required: ["student_id", "attendance_date", "status"]
+    },
+    examinations: {
+        table: "examinations",
+        permission: "examinations",
+        fields: [
+            "name", "examination_type", "term", "academic_year",
+            "start_date", "end_date", "status"
+        ],
+        required: ["name", "academic_year"]
+    },
+    results: {
+        table: "exam_results",
+        permission: "examinations",
+        fields: [
+            "examination_id", "student_id", "subject_id",
+            "score", "maximum_score", "grade", "remarks"
+        ],
+        required: [
+            "examination_id", "student_id", "subject_id",
+            "score", "maximum_score"
+        ]
+    },
+    invoices: {
+        table: "fee_invoices",
+        permission: "fees",
+        fields: [
+            "student_id", "invoice_number", "term", "academic_year",
+            "description", "amount", "due_date", "status"
+        ],
+        required: ["student_id", "invoice_number", "academic_year", "amount"]
+    },
+    payments: {
+        table: "fee_payments",
+        permission: "fees",
+        fields: [
+            "invoice_id", "student_id", "amount",
+            "payment_method", "transaction_reference", "paid_at"
+        ],
+        required: ["invoice_id", "student_id", "amount"]
+    },
+    communications: {
+        table: "communications",
+        permission: "communication",
+        fields: ["title", "message", "audience", "status"],
+        required: ["title", "message", "audience"]
+    }
+};
+
+function error(message, statusCode, code) {
+    const e = new Error(message);
+    e.statusCode = statusCode;
+    e.code = code;
+    return e;
+}
+
+function validId(value) {
+    return /^[1-9][0-9]*$/.test(String(value));
+}
+
+function cleanData(body, definition, creating = false) {
+    const data = {};
+
+    for (const field of definition.fields) {
+        if (Object.prototype.hasOwnProperty.call(body, field)) {
+            const value = body[field];
+
+            if (
+                value !== null &&
+                typeof value === "object"
+            ) {
+                throw error(`Invalid value for ${field}.`, 400, "INVALID_FIELD");
+            }
+
+            data[field] = value === "" ? null : value;
+        }
+    }
+
+    if (creating) {
+        const missing = definition.required.filter(
+            field => data[field] === undefined ||
+                data[field] === null
+        );
+
+        if (missing.length) {
+            throw error(
+                `Required fields missing: ${missing.join(", ")}`,
+                400,
+                "REQUIRED_FIELDS_MISSING"
+            );
+        }
+    }
+
+    if (!Object.keys(data).length) {
+        throw error("No valid fields were supplied.", 400, "NO_VALID_FIELDS");
+    }
+
+    return data;
+}
+
+async function recordAudit(req, action, table, id, details = {}) {
+    try {
+        await pool.execute(
+            `INSERT INTO audit_logs
+             (actor_user_id, action_key, details, ip_address)
+             VALUES (?, ?, ?, ?)`,
+            [
+                req.auth.userId,
+                action,
+                JSON.stringify({ table, recordId: id, ...details }),
+                req.ip || null
+            ]
+        );
+    } catch (e) {
+        console.error("Audit recording failed:", e.message);
+    }
+}
+
+export function listResource(name) {
+    return async (req, res, next) => {
+        try {
+            const definition = resources[name];
+            const limit = Math.min(
+                Math.max(Number(req.query.limit) || 50, 1),
+                200
+            );
+            const offset = Math.max(Number(req.query.offset) || 0, 0);
+
+            const [rows] = await pool.query(
+                `SELECT * FROM ${definition.table}
+                 ORDER BY id DESC LIMIT ? OFFSET ?`,
+                [limit, offset]
+            );
+
+            return res.json({
+                success: true,
+                data: rows,
+                pagination: { limit, offset, returned: rows.length }
+            });
+        } catch (e) {
+            next(e);
+        }
+    };
+}
+
+export function getResource(name) {
+    return async (req, res, next) => {
+        try {
+            if (!validId(req.params.id)) {
+                throw error("Invalid record ID.", 400, "INVALID_ID");
+            }
+
+            const definition = resources[name];
+            const [rows] = await pool.execute(
+                `SELECT * FROM ${definition.table} WHERE id = ? LIMIT 1`,
+                [req.params.id]
+            );
+
+            if (!rows.length) {
+                throw error("Record not found.", 404, "NOT_FOUND");
+            }
+
+            return res.json({ success: true, data: rows[0] });
+        } catch (e) {
+            next(e);
+        }
+    };
+}
+
+export function createResource(name) {
+    return async (req, res, next) => {
+        try {
+            const definition = resources[name];
+            const data = cleanData(req.body, definition, true);
+
+            if (name === "attendance") {
+                data.marked_by = req.auth.userId;
+            }
+
+            if (name === "payments") {
+                data.received_by = req.auth.userId;
+            }
+
+            if (name === "communications") {
+                data.created_by = req.auth.userId;
+                if (data.status === "published") {
+                    data.published_at = new Date();
+                }
+            }
+
+            const columns = Object.keys(data);
+            const placeholders = columns.map(() => "?").join(", ");
+            const values = columns.map(key => data[key]);
+
+            const [result] = await pool.execute(
+                `INSERT INTO ${definition.table}
+                 (${columns.join(", ")})
+                 VALUES (${placeholders})`,
+                values
+            );
+
+            await recordAudit(req, `${name}_created`, definition.table, result.insertId);
+
+            return res.status(201).json({
+                success: true,
+                message: "Record created successfully.",
+                data: { id: result.insertId, ...data }
+            });
+        } catch (e) {
+            next(e);
+        }
+    };
+}
+
+export function updateResource(name) {
+    return async (req, res, next) => {
+        try {
+            if (!validId(req.params.id)) {
+                throw error("Invalid record ID.", 400, "INVALID_ID");
+            }
+
+            const definition = resources[name];
+            const data = cleanData(req.body, definition);
+
+            const columns = Object.keys(data);
+            const assignments = columns.map(key => `${key} = ?`).join(", ");
+            const values = columns.map(key => data[key]);
+
+            const [result] = await pool.execute(
+                `UPDATE ${definition.table}
+                 SET ${assignments} WHERE id = ?`,
+                [...values, req.params.id]
+            );
+
+            if (!result.affectedRows) {
+                const [existing] = await pool.execute(
+                    `SELECT id FROM ${definition.table} WHERE id = ?`,
+                    [req.params.id]
+                );
+
+                if (!existing.length) {
+                    throw error("Record not found.", 404, "NOT_FOUND");
+                }
+            }
+
+            await recordAudit(req, `${name}_updated`, definition.table, req.params.id);
+
+            return res.json({
+                success: true,
+                message: "Record updated successfully."
+            });
+        } catch (e) {
+            next(e);
+        }
+    };
+}
+
+export function deleteResource(name) {
+    return async (req, res, next) => {
+        try {
+            if (!validId(req.params.id)) {
+                throw error("Invalid record ID.", 400, "INVALID_ID");
+            }
+
+            const definition = resources[name];
+
+            await recordAudit(req, `${name}_deleted`, definition.table, req.params.id);
+
+            const [result] = await pool.execute(
+                `DELETE FROM ${definition.table} WHERE id = ?`,
+                [req.params.id]
+            );
+
+            if (!result.affectedRows) {
+                throw error("Record not found.", 404, "NOT_FOUND");
+            }
+
+            return res.json({
+                success: true,
+                message: "Record deleted successfully."
+            });
+        } catch (e) {
+            next(e);
+        }
+    };
+}
+
+export async function dashboardSummary(req, res, next) {
+    try {
+        const count = async table => {
+            const [rows] = await pool.query(
+                `SELECT COUNT(*) AS total FROM ${table}`
+            );
+            return Number(rows[0].total);
+        };
+
+        const [
+            students,
+            teachers,
+            parents,
+            staff,
+            classes,
+            attendance,
+            invoices,
+            payments
+        ] = await Promise.all([
+            count("students"),
+            count("teachers"),
+            count("parents"),
+            count("staff"),
+            count("school_classes"),
+            count("attendance"),
+            count("fee_invoices"),
+            count("fee_payments")
+        ]);
+
+        const [activities] = await pool.query(`
+            SELECT
+                a.id,
+                a.action_key,
+                a.details,
+                a.created_at,
+                u.first_name,
+                u.second_name
+            FROM audit_logs a
+            LEFT JOIN users u ON u.id = a.actor_user_id
+            ORDER BY a.created_at DESC
+            LIMIT 10
+        `);
+
+        return res.json({
+            success: true,
+            data: {
+                totals: {
+                    students,
+                    teachers,
+                    parents,
+                    staff,
+                    classes,
+                    attendanceRecords: attendance,
+                    invoices,
+                    payments
+                },
+                recentActivities: activities
+            }
+        });
+    } catch (e) {
+        next(e);
+    }
+}
+
+export async function reportSummary(req, res, next) {
+    try {
+        const [studentsByClass] = await pool.query(`
+            SELECT c.id, c.name, COUNT(s.id) AS total
+            FROM school_classes c
+            LEFT JOIN students s ON s.class_id = c.id
+            GROUP BY c.id, c.name
+            ORDER BY c.name
+        `);
+
+        const [attendanceSummary] = await pool.query(`
+            SELECT status, COUNT(*) AS total
+            FROM attendance
+            GROUP BY status
+        `);
+
+        const [feeSummary] = await pool.query(`
+            SELECT status, COUNT(*) AS invoices,
+                   COALESCE(SUM(amount), 0) AS amount
+            FROM fee_invoices
+            GROUP BY status
+        `);
+
+        const [paymentSummary] = await pool.query(`
+            SELECT COALESCE(SUM(amount), 0) AS total
+            FROM fee_payments
+        `);
+
+        return res.json({
+            success: true,
+            data: {
+                studentsByClass,
+                attendanceSummary,
+                feeSummary,
+                totalPaymentsReceived: paymentSummary[0].total
+            }
+        });
+    } catch (e) {
+        next(e);
+    }
+}

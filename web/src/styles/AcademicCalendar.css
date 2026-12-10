@@ -1,0 +1,768 @@
+
+.academic-calendar-page {
+    --cal-surface: #111c2e;
+    --cal-surface-2: #17243a;
+    --cal-border: rgba(148, 163, 184, .15);
+    --cal-text: #f1f5f9;
+    --cal-muted: #94a3b8;
+    --cal-accent: #38bdf8;
+    --cal-shadow: 0 12px 35px rgba(0, 0, 0, .12);
+
+    width: 100%;
+    min-width: 0;
+    padding: 8px 4px 30px;
+    color: var(--cal-text);
+    box-sizing: border-box;
+}
+
+.academic-calendar-page *,
+.academic-calendar-page *::before,
+.academic-calendar-page *::after {
+    box-sizing: border-box;
+}
+
+.academic-calendar-page.light {
+    --cal-surface: #fff;
+    --cal-surface-2: #f1f5f9;
+    --cal-border: #e2e8f0;
+    --cal-text: #172033;
+    --cal-muted: #64748b;
+    --cal-accent: #0284c7;
+    --cal-shadow: 0 8px 25px rgba(15, 23, 42, .045);
+}
+
+.academic-calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.academic-eyebrow {
+    display: block;
+    color: var(--cal-accent);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    margin-bottom: 9px;
+}
+
+.academic-calendar-header h1 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    color: var(--cal-text);
+    font-size: clamp(23px, 3vw, 30px);
+    font-weight: 750;
+}
+
+.academic-calendar-header h1 svg {
+    color: var(--cal-accent);
+}
+
+.academic-calendar-header > div:first-child > p {
+    color: var(--cal-muted);
+    font-size: 13px;
+    margin: 9px 0 0;
+}
+
+.academic-header-actions {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.academic-year-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 135px;
+}
+
+.academic-year-selector label,
+.academic-settings-fields label {
+    color: var(--cal-muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.academic-year-selector select,
+.academic-settings-fields select {
+    width: 100%;
+    min-height: 42px;
+    padding: 0 12px;
+    border: 1px solid var(--cal-border);
+    border-radius: 9px;
+    outline: none;
+    background: var(--cal-surface-2);
+    color: var(--cal-text);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.academic-year-selector select:focus,
+.academic-settings-fields select:focus {
+    border-color: var(--cal-accent);
+}
+
+.academic-settings-button,
+.academic-save-button,
+.academic-reset-button,
+.academic-cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 15px;
+    border: 1px solid var(--cal-border);
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.academic-settings-button {
+    background: var(--cal-surface);
+    color: var(--cal-text);
+}
+
+.academic-settings-button:hover,
+.academic-cancel-button:hover,
+.academic-reset-button:hover {
+    border-color: var(--cal-accent);
+}
+
+.academic-message {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 15px;
+    margin-bottom: 18px;
+    border: 1px solid var(--cal-border);
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.academic-message.success {
+    color: #34d399;
+    background: rgba(52, 211, 153, .09);
+}
+
+.academic-message.error {
+    color: #fb7185;
+    background: rgba(244, 63, 94, .09);
+}
+
+/* SETTINGS PANEL */
+
+.academic-settings-panel {
+    padding: 22px;
+    margin-bottom: 23px;
+    border: 1px solid var(--cal-border);
+    border-radius: 16px;
+    background: var(--cal-surface);
+    box-shadow: var(--cal-shadow);
+}
+
+.academic-settings-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--cal-border);
+}
+
+.academic-settings-heading > svg {
+    color: var(--cal-accent);
+}
+
+.academic-settings-heading h2 {
+    margin: 0;
+    font-size: 19px;
+    color: var(--cal-text);
+}
+
+.academic-settings-heading p {
+    color: var(--cal-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.academic-settings-block {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--cal-border);
+}
+
+.academic-settings-block h3 {
+    margin: 0 0 15px;
+    color: var(--cal-text);
+    font-size: 14px;
+}
+
+.academic-settings-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.academic-settings-fields label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.academic-config-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.academic-config-card {
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid var(--cal-border);
+    border-radius: 11px;
+    background: var(--cal-surface-2);
+}
+
+.academic-config-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 14px;
+    color: var(--cal-text);
+    font-size: 12px;
+}
+
+.academic-config-card.blue .academic-config-title {
+    color: #38bdf8;
+}
+
+.academic-config-card.purple .academic-config-title {
+    color: #a78bfa;
+}
+
+.academic-config-card.green .academic-config-title {
+    color: #34d399;
+}
+
+.academic-config-card.holiday .academic-config-title {
+    color: #fbbf24;
+}
+
+.academic-settings-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding-top: 20px;
+}
+
+.academic-reset-button,
+.academic-cancel-button {
+    color: var(--cal-muted);
+    background: transparent;
+}
+
+.academic-save-button {
+    color: white;
+    background: #059669;
+    border-color: #059669;
+}
+
+.academic-save-button:hover {
+    background: #047857;
+}
+
+/* STATUS BANNER */
+
+.academic-current-banner {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 22px;
+    margin-bottom: 22px;
+    border: 1px solid rgba(56, 189, 248, .2);
+    border-radius: 15px;
+    background:
+        linear-gradient(115deg, rgba(14, 165, 233, .12), transparent 70%),
+        var(--cal-surface);
+    box-shadow: var(--cal-shadow);
+}
+
+.academic-current-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, .13);
+}
+
+.academic-current-banner > div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.academic-current-banner > div:nth-child(2) > span {
+    color: var(--cal-muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.academic-current-banner h2 {
+    margin: 5px 0;
+    color: var(--cal-text);
+    font-size: 20px;
+}
+
+.academic-current-banner p {
+    margin: 0;
+    color: var(--cal-muted);
+    font-size: 12px;
+}
+
+.academic-live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 11px;
+    border: 1px solid var(--cal-border);
+    border-radius: 30px;
+    color: var(--cal-muted);
+    font-size: 9px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.academic-live-indicator span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34d399;
+}
+
+/* STATISTICS */
+
+.academic-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.academic-stat-card {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--cal-border);
+    border-radius: 13px;
+    background: var(--cal-surface);
+    box-shadow: var(--cal-shadow);
+}
+
+.academic-stat-card span {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--cal-muted);
+    font-size: 11px;
+}
+
+.academic-stat-card strong {
+    display: block;
+    overflow-wrap: anywhere;
+    color: var(--cal-text);
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.academic-stat-card small {
+    display: block;
+    margin-top: 7px;
+    color: var(--cal-muted);
+    font-size: 10px;
+}
+
+/* SECTIONS */
+
+.academic-section {
+    padding: 21px;
+    margin-bottom: 20px;
+    border: 1px solid var(--cal-border);
+    border-radius: 15px;
+    background: var(--cal-surface);
+    box-shadow: var(--cal-shadow);
+}
+
+.academic-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.academic-section-heading h2 {
+    margin: 0;
+    color: var(--cal-text);
+    font-size: 17px;
+}
+
+.academic-section-heading p {
+    margin: 6px 0 0;
+    color: var(--cal-muted);
+    font-size: 11px;
+}
+
+.academic-today-label {
+    padding: 6px 10px;
+    border-radius: 20px;
+    color: var(--cal-accent);
+    background: rgba(56, 189, 248, .1);
+    font-size: 9px;
+    font-weight: 800;
+}
+
+/* MONTHS */
+
+.academic-month-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.academic-month-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    min-height: 110px;
+    padding: 14px;
+    border: 1px solid var(--cal-border);
+    border-radius: 11px;
+    background: var(--cal-surface-2);
+    transition: .2s ease;
+}
+
+.academic-month-card:hover {
+    transform: translateY(-3px);
+}
+
+.academic-month-name {
+    margin-bottom: 12px;
+    color: var(--cal-muted);
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.academic-month-card strong {
+    color: var(--cal-text);
+    font-size: 13px;
+}
+
+.academic-month-card small {
+    margin-top: 5px;
+    color: var(--cal-muted);
+    font-size: 10px;
+}
+
+.academic-month-card > svg {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+}
+
+.academic-month-card.term-blue {
+    border-top: 3px solid #38bdf8;
+}
+
+.academic-month-card.term-purple {
+    border-top: 3px solid #a78bfa;
+}
+
+.academic-month-card.term-green {
+    border-top: 3px solid #34d399;
+}
+
+.academic-month-card.holiday-month {
+    border-top: 3px solid #fbbf24;
+}
+
+.academic-month-card.completed > svg {
+    color: #34d399;
+}
+
+.academic-month-card.today-month {
+    outline: 2px solid var(--cal-accent);
+    outline-offset: 2px;
+}
+
+.academic-now-dot {
+    position: absolute;
+    right: 10px;
+    bottom: 9px;
+    padding: 4px 7px;
+    border-radius: 5px;
+    color: white;
+    background: #0284c7;
+    font-size: 8px;
+    font-weight: 900;
+}
+
+/* TERMS */
+
+.academic-term-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.academic-term-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--cal-border);
+    border-radius: 11px;
+    background: var(--cal-surface-2);
+}
+
+.academic-term-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+}
+
+.academic-term-card.blue .academic-term-icon {
+    color: #38bdf8;
+    background: rgba(56, 189, 248, .12);
+}
+
+.academic-term-card.purple .academic-term-icon {
+    color: #a78bfa;
+    background: rgba(167, 139, 250, .12);
+}
+
+.academic-term-card.green .academic-term-icon {
+    color: #34d399;
+    background: rgba(52, 211, 153, .12);
+}
+
+.academic-term-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.academic-term-info h3 {
+    margin: 0 0 4px;
+    color: var(--cal-text);
+    font-size: 14px;
+}
+
+.academic-term-info p {
+    margin: 0 0 7px;
+    color: var(--cal-muted);
+    font-size: 11px;
+}
+
+.academic-term-info strong {
+    color: var(--cal-text);
+    font-size: 11px;
+}
+
+.academic-term-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 10px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.academic-term-status.completed {
+    color: #34d399;
+    background: rgba(52, 211, 153, .12);
+}
+
+.academic-term-status.active {
+    color: #38bdf8;
+    background: rgba(56, 189, 248, .12);
+}
+
+.academic-term-status.upcoming,
+.academic-term-status.holiday {
+    color: var(--cal-muted);
+    background: var(--cal-surface);
+}
+
+/* HOLIDAYS */
+
+.academic-holiday-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.academic-holiday-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid var(--cal-border);
+    border-radius: 11px;
+    background: var(--cal-surface-2);
+}
+
+.academic-holiday-card svg {
+    flex-shrink: 0;
+    color: #fbbf24;
+}
+
+.academic-holiday-card strong {
+    color: var(--cal-text);
+    font-size: 12px;
+}
+
+.academic-holiday-card p {
+    margin: 5px 0 0;
+    color: var(--cal-muted);
+    font-size: 10px;
+}
+
+/* NOTE */
+
+.academic-calendar-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 15px;
+    border: 1px solid var(--cal-border);
+    border-radius: 11px;
+    background: var(--cal-surface);
+}
+
+.academic-calendar-note svg {
+    flex-shrink: 0;
+    color: var(--cal-accent);
+}
+
+.academic-calendar-note p {
+    margin: 0;
+    color: var(--cal-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .academic-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .academic-month-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .academic-calendar-page {
+        padding: 4px 0 22px;
+    }
+
+    .academic-calendar-header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .academic-header-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .academic-year-selector {
+        width: 100%;
+    }
+
+    .academic-current-banner {
+        flex-wrap: wrap;
+        padding: 16px;
+    }
+
+    .academic-live-indicator {
+        margin-left: 55px;
+    }
+
+    .academic-section,
+    .academic-settings-panel {
+        padding: 15px;
+    }
+
+    .academic-month-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .academic-month-card {
+        min-height: 104px;
+        padding: 11px;
+    }
+
+    .academic-config-list {
+        grid-template-columns: 1fr;
+    }
+
+    .academic-term-card {
+        flex-wrap: wrap;
+    }
+
+    .academic-term-status {
+        margin-left: 56px;
+    }
+
+    .academic-holiday-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .academic-settings-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .academic-settings-actions button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 360px) {
+    .academic-stats-grid {
+        gap: 8px;
+    }
+
+    .academic-stat-card {
+        padding: 12px;
+    }
+
+    .academic-stat-card strong {
+        font-size: 19px;
+    }
+}
