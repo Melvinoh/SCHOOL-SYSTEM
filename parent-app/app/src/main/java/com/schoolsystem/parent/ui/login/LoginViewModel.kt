@@ -103,7 +103,7 @@ class LoginViewModel : ViewModel() {
 
             } catch (error: Exception) {
                 _message.value =
-                    "Unable to connect to the school server. Check that the server is running."
+                    "Unable to connect to the school server"
             } finally {
                 _loading.value = false
             }
