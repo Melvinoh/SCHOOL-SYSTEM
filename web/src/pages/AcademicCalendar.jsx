@@ -10,9 +10,15 @@ import {
     BookOpen,
     Save,
     RotateCcw,
-    ChevronDown,
     CalendarCheck,
-    AlertCircle
+    AlertCircle,
+    ChevronLeft,
+    ChevronRight,
+    CalendarRange,
+    Sparkles,
+    School,
+    X,
+    CalendarClock
 } from "lucide-react";
 
 import "../styles/AcademicCalendar.css";
@@ -77,14 +83,10 @@ function getPeriodStatus(month, year, today, terms) {
     if (year < today.year) return "completed";
     if (year > today.year) return "upcoming";
 
-    const term = getTermForMonth(month, terms);
-
     if (month < today.month) return "completed";
     if (month > today.month) return "upcoming";
 
-    if (term) return "active";
-
-    return "holiday";
+    return getTermForMonth(month, terms) ? "active" : "holiday";
 }
 
 function getTermStatus(term, year, today) {
@@ -102,8 +104,11 @@ function validateSettings(settings) {
         (a, b) => a.start - b.start
     );
 
-    if (settings.academicStart < 1 || settings.academicEnd > 12 ||
-        settings.academicStart > settings.academicEnd) {
+    if (
+        settings.academicStart < 1 ||
+        settings.academicEnd > 12 ||
+        settings.academicStart > settings.academicEnd
+    ) {
         return "The academic year dates are invalid.";
     }
 
@@ -133,7 +138,8 @@ function validateSettings(settings) {
         }
 
         const overlapsTerm = terms.some(term =>
-            holiday.start <= term.end && holiday.end >= term.start
+            holiday.start <= term.end &&
+            holiday.end >= term.start
         );
 
         if (overlapsTerm) {
@@ -157,6 +163,12 @@ function MonthSelect({ value, onChange }) {
             ))}
         </select>
     );
+}
+
+function getMonthLabel(start, end) {
+    return start === end
+        ? MONTHS[start - 1]
+        : `${MONTHS[start - 1]} – ${MONTHS[end - 1]}`;
 }
 
 export default function AcademicCalendar({ darkMode = true }) {
@@ -186,21 +198,25 @@ export default function AcademicCalendar({ darkMode = true }) {
         return () => clearInterval(timer);
     }, [today.year]);
 
+    const isCurrentYear = selectedYear === today.year;
+
     const currentMonth = selectedYear < today.year
         ? 12
         : selectedYear > today.year
             ? 0
             : today.month;
 
-    const isCurrentYear = selectedYear === today.year;
-
     const activeTerm = isCurrentYear
         ? getTermForMonth(today.month, settings.terms)
         : null;
 
     const completedTerms = settings.terms.filter(
-        term => selectedYear < today.year ||
-            (selectedYear === today.year && currentMonth > term.end)
+        term =>
+            selectedYear < today.year ||
+            (
+                selectedYear === today.year &&
+                currentMonth > term.end
+            )
     ).length;
 
     const academicYearClosed = currentMonth > settings.academicEnd;
@@ -211,25 +227,47 @@ export default function AcademicCalendar({ darkMode = true }) {
     );
 
     const currentStatus = useMemo(() => {
-        if (selectedYear < today.year) return "Academic Year Completed";
-        if (selectedYear > today.year) return "Academic Year Not Started";
+        if (selectedYear < today.year) {
+            return "Academic Year Completed";
+        }
 
-        if (activeTerm) return `${activeTerm.name} In Progress`;
+        if (selectedYear > today.year) {
+            return "Academic Year Not Started";
+        }
 
-        const holiday = getHolidayForMonth(today.month, settings.holidays);
+        if (activeTerm) {
+            return `${activeTerm.name} In Progress`;
+        }
+
+        const holiday = getHolidayForMonth(
+            today.month,
+            settings.holidays
+        );
 
         if (holiday) return holiday.name;
 
         if (academicYearClosed) return "Academic Year Closed";
 
         return "School Holiday";
-    }, [selectedYear, today, activeTerm, settings, academicYearClosed]);
+    }, [
+        selectedYear,
+        today,
+        activeTerm,
+        settings,
+        academicYearClosed
+    ]);
+
+    const termProgress = Math.round(
+        completedTerms / Math.max(settings.terms.length, 1) * 100
+    );
 
     function updateTerm(id, field, value) {
         setSettings(previous => ({
             ...previous,
             terms: previous.terms.map(term =>
-                term.id === id ? { ...term, [field]: value } : term
+                term.id === id
+                    ? { ...term, [field]: value }
+                    : term
             )
         }));
 
@@ -280,247 +318,322 @@ export default function AcademicCalendar({ darkMode = true }) {
         setSettingsOpen(false);
     }
 
+    function changeYear(direction) {
+        setSelectedYear(year =>
+            Math.min(
+                today.year + 3,
+                Math.max(today.year - 3, year + direction)
+            )
+        );
+    }
+
+    function getMonthDescription(month) {
+        const term = getTermForMonth(month, settings.terms);
+        const holiday = getHolidayForMonth(month, settings.holidays);
+
+        if (term) return term.name;
+        if (holiday) return holiday.name;
+
+        return "School break";
+    }
+
     return (
-        <div className={`academic-calendar-page ${darkMode ? "dark" : "light"}`}>
+        <main className={`academic-calendar-page ${darkMode ? "dark" : "light"}`}>
 
-            <header className="academic-calendar-header">
-                <div>
-                    <span className="academic-eyebrow">
-                        SCHOOL MANAGEMENT
-                    </span>
+            {/* PAGE INTRODUCTION */}
 
-                    <h1>
-                        <CalendarDays size={27} />
-                        Academic Calendar
-                    </h1>
+            <header className="ac-page-header">
+                <div className="ac-page-heading">
+                    <div className="ac-heading-icon">
+                        <CalendarDays size={24} />
+                    </div>
 
-                    <p>
-                        Manage academic years, terms and school holidays.
-                    </p>
+                    <div>
+                        <span className="ac-eyebrow">
+                            PCEA ACADEMY / ACADEMIC MANAGEMENT
+                        </span>
+
+                        <h1>Academic Calendar</h1>
+
+                        <p>
+                            Plan, organize and monitor the school academic year.
+                        </p>
+                    </div>
                 </div>
 
-                <div className="academic-header-actions">
-                    <div className="academic-year-selector">
-                        <label>Academic Year</label>
-
-                        <select
-                            value={selectedYear}
-                            onChange={event =>
-                                setSelectedYear(Number(event.target.value))
-                            }
+                <div className="ac-header-actions">
+                    <div className="ac-year-control">
+                        <button
+                            type="button"
+                            onClick={() => changeYear(-1)}
+                            disabled={selectedYear <= today.year - 3}
+                            aria-label="Previous year"
                         >
-                            {yearOptions.map(year => (
-                                <option key={year} value={year}>
-                                    {year}
-                                </option>
-                            ))}
-                        </select>
+                            <ChevronLeft size={17} />
+                        </button>
+
+                        <div>
+                            <small>ACADEMIC YEAR</small>
+                            <strong>{selectedYear}</strong>
+                        </div>
+
+                        <button
+                            type="button"
+                            onClick={() => changeYear(1)}
+                            disabled={selectedYear >= today.year + 3}
+                            aria-label="Next year"
+                        >
+                            <ChevronRight size={17} />
+                        </button>
                     </div>
 
                     <button
-                        className="academic-settings-button"
+                        type="button"
+                        className="ac-settings-trigger"
                         onClick={() => {
                             setSettingsOpen(!settingsOpen);
                             setError("");
                             setMessage("");
                         }}
                     >
-                        <Settings2 size={17} />
-                        {settingsOpen ? "Close Settings" : "Calendar Settings"}
+                        {settingsOpen ? <X size={17} /> : <Settings2 size={17} />}
+                        {settingsOpen ? "Close settings" : "Configure calendar"}
                     </button>
                 </div>
             </header>
 
+            {/* FEEDBACK */}
+
             {message && (
-                <div className="academic-message success">
-                    <CheckCircle2 size={17} />
-                    {message}
+                <div className="ac-feedback success">
+                    <CheckCircle2 size={18} />
+                    <span>{message}</span>
+                    <button
+                        type="button"
+                        onClick={() => setMessage("")}
+                        aria-label="Dismiss message"
+                    >
+                        <X size={16} />
+                    </button>
                 </div>
             )}
 
             {error && (
-                <div className="academic-message error">
-                    <AlertCircle size={17} />
-                    {error}
+                <div className="ac-feedback error">
+                    <AlertCircle size={18} />
+                    <span>{error}</span>
+                    <button
+                        type="button"
+                        onClick={() => setError("")}
+                        aria-label="Dismiss error"
+                    >
+                        <X size={16} />
+                    </button>
                 </div>
             )}
 
+            {/* SETTINGS */}
+
             {settingsOpen && (
-                <section className="academic-settings-panel">
-                    <div className="academic-settings-heading">
+                <section className="ac-settings-panel">
+                    <div className="ac-settings-top">
                         <div>
-                            <span className="academic-eyebrow">
-                                CONFIGURATION
-                            </span>
-                            <h2>Academic Year & Term Settings</h2>
+                            <span className="ac-eyebrow">CALENDAR CONFIGURATION</span>
+                            <h2>Academic year settings</h2>
                             <p>
-                                Configure when the school year, terms and
-                                holidays begin and end.
+                                Adjust term periods and official school holidays.
                             </p>
                         </div>
 
-                        <Settings2 size={25} />
-                    </div>
-
-                    <div className="academic-settings-block">
-                        <h3>Academic Year Duration</h3>
-
-                        <div className="academic-settings-fields">
-                            <label>
-                                Academic Year Starts
-                                <MonthSelect
-                                    value={settings.academicStart}
-                                    onChange={value =>
-                                        setSettings(previous => ({
-                                            ...previous,
-                                            academicStart: value
-                                        }))
-                                    }
-                                />
-                            </label>
-
-                            <label>
-                                Academic Year Ends
-                                <MonthSelect
-                                    value={settings.academicEnd}
-                                    onChange={value =>
-                                        setSettings(previous => ({
-                                            ...previous,
-                                            academicEnd: value
-                                        }))
-                                    }
-                                />
-                            </label>
+                        <div className="ac-settings-top-icon">
+                            <Settings2 size={24} />
                         </div>
                     </div>
 
-                    <div className="academic-settings-block">
-                        <h3>Academic Terms</h3>
-
-                        <div className="academic-config-list">
-                            {settings.terms.map(term => (
-                                <div
-                                    className={`academic-config-card ${term.color}`}
-                                    key={term.id}
-                                >
-                                    <div className="academic-config-title">
-                                        <GraduationCap size={19} />
-                                        <strong>{term.name}</strong>
-                                    </div>
-
-                                    <div className="academic-settings-fields">
-                                        <label>
-                                            Starts
-                                            <MonthSelect
-                                                value={term.start}
-                                                onChange={value =>
-                                                    updateTerm(term.id, "start", value)
-                                                }
-                                            />
-                                        </label>
-
-                                        <label>
-                                            Ends
-                                            <MonthSelect
-                                                value={term.end}
-                                                onChange={value =>
-                                                    updateTerm(term.id, "end", value)
-                                                }
-                                            />
-                                        </label>
-                                    </div>
+                    <div className="ac-settings-content">
+                        <div className="ac-settings-group">
+                            <div className="ac-settings-group-heading">
+                                <span className="ac-settings-number">01</span>
+                                <div>
+                                    <strong>Academic year duration</strong>
+                                    <small>Set the opening and closing months.</small>
                                 </div>
-                            ))}
+                            </div>
+
+                            <div className="ac-settings-fields">
+                                <label>
+                                    <span>Year begins</span>
+                                    <MonthSelect
+                                        value={settings.academicStart}
+                                        onChange={value =>
+                                            setSettings(previous => ({
+                                                ...previous,
+                                                academicStart: value
+                                            }))
+                                        }
+                                    />
+                                </label>
+
+                                <label>
+                                    <span>Year ends</span>
+                                    <MonthSelect
+                                        value={settings.academicEnd}
+                                        onChange={value =>
+                                            setSettings(previous => ({
+                                                ...previous,
+                                                academicEnd: value
+                                            }))
+                                        }
+                                    />
+                                </label>
+                            </div>
                         </div>
-                    </div>
 
-                    <div className="academic-settings-block">
-                        <h3>School Holidays</h3>
-
-                        <div className="academic-config-list">
-                            {settings.holidays.map(holiday => (
-                                <div
-                                    className="academic-config-card holiday"
-                                    key={holiday.id}
-                                >
-                                    <div className="academic-config-title">
-                                        <Sun size={19} />
-                                        <strong>{holiday.name}</strong>
-                                    </div>
-
-                                    <div className="academic-settings-fields">
-                                        <label>
-                                            Starts
-                                            <MonthSelect
-                                                value={holiday.start}
-                                                onChange={value =>
-                                                    updateHoliday(
-                                                        holiday.id,
-                                                        "start",
-                                                        value
-                                                    )
-                                                }
-                                            />
-                                        </label>
-
-                                        <label>
-                                            Ends
-                                            <MonthSelect
-                                                value={holiday.end}
-                                                onChange={value =>
-                                                    updateHoliday(
-                                                        holiday.id,
-                                                        "end",
-                                                        value
-                                                    )
-                                                }
-                                            />
-                                        </label>
-                                    </div>
+                        <div className="ac-settings-group">
+                            <div className="ac-settings-group-heading">
+                                <span className="ac-settings-number">02</span>
+                                <div>
+                                    <strong>Academic terms</strong>
+                                    <small>Configure the three teaching periods.</small>
                                 </div>
-                            ))}
+                            </div>
+
+                            <div className="ac-config-grid">
+                                {settings.terms.map(term => (
+                                    <article
+                                        className={`ac-config-card ${term.color}`}
+                                        key={term.id}
+                                    >
+                                        <div className="ac-config-card-title">
+                                            <GraduationCap size={19} />
+                                            <strong>{term.name}</strong>
+                                        </div>
+
+                                        <div className="ac-settings-fields">
+                                            <label>
+                                                <span>Starts</span>
+                                                <MonthSelect
+                                                    value={term.start}
+                                                    onChange={value =>
+                                                        updateTerm(term.id, "start", value)
+                                                    }
+                                                />
+                                            </label>
+
+                                            <label>
+                                                <span>Ends</span>
+                                                <MonthSelect
+                                                    value={term.end}
+                                                    onChange={value =>
+                                                        updateTerm(term.id, "end", value)
+                                                    }
+                                                />
+                                            </label>
+                                        </div>
+                                    </article>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="ac-settings-group">
+                            <div className="ac-settings-group-heading">
+                                <span className="ac-settings-number">03</span>
+                                <div>
+                                    <strong>School holidays</strong>
+                                    <small>Define the official school breaks.</small>
+                                </div>
+                            </div>
+
+                            <div className="ac-config-grid">
+                                {settings.holidays.map(holiday => (
+                                    <article
+                                        className="ac-config-card holiday"
+                                        key={holiday.id}
+                                    >
+                                        <div className="ac-config-card-title">
+                                            <Sun size={19} />
+                                            <strong>{holiday.name}</strong>
+                                        </div>
+
+                                        <div className="ac-settings-fields">
+                                            <label>
+                                                <span>Starts</span>
+                                                <MonthSelect
+                                                    value={holiday.start}
+                                                    onChange={value =>
+                                                        updateHoliday(
+                                                            holiday.id,
+                                                            "start",
+                                                            value
+                                                        )
+                                                    }
+                                                />
+                                            </label>
+
+                                            <label>
+                                                <span>Ends</span>
+                                                <MonthSelect
+                                                    value={holiday.end}
+                                                    onChange={value =>
+                                                        updateHoliday(
+                                                            holiday.id,
+                                                            "end",
+                                                            value
+                                                        )
+                                                    }
+                                                />
+                                            </label>
+                                        </div>
+                                    </article>
+                                ))}
+                            </div>
                         </div>
                     </div>
 
-                    <div className="academic-settings-actions">
+                    <div className="ac-settings-footer">
                         <button
-                            className="academic-reset-button"
+                            type="button"
+                            className="ac-reset-button"
                             onClick={resetSettings}
                         >
                             <RotateCcw size={16} />
-                            Reset Defaults
+                            Restore defaults
                         </button>
 
-                        <button
-                            className="academic-cancel-button"
-                            onClick={cancelSettings}
-                        >
-                            Cancel
-                        </button>
+                        <div>
+                            <button
+                                type="button"
+                                className="ac-cancel-button"
+                                onClick={cancelSettings}
+                            >
+                                Cancel
+                            </button>
 
-                        <button
-                            className="academic-save-button"
-                            onClick={saveSettings}
-                        >
-                            <Save size={16} />
-                            Save Settings
-                        </button>
+                            <button
+                                type="button"
+                                className="ac-save-button"
+                                onClick={saveSettings}
+                            >
+                                <Save size={16} />
+                                Save configuration
+                            </button>
+                        </div>
                     </div>
                 </section>
             )}
 
-            <section className="academic-current-banner">
-                <div className="academic-current-icon">
-                    {academicYearClosed
-                        ? <CheckCircle2 size={25} />
-                        : activeTerm
-                            ? <BookOpen size={25} />
-                            : <Sun size={25} />
-                    }
-                </div>
+            {/* CURRENT ACADEMIC STATUS */}
 
-                <div>
-                    <span>CURRENT ACADEMIC STATUS</span>
+            <section className="ac-hero">
+                <div className="ac-hero-decoration ac-hero-decoration-one" />
+                <div className="ac-hero-decoration ac-hero-decoration-two" />
+
+                <div className="ac-hero-main">
+                    <div className="ac-hero-label">
+                        <span className="ac-live-dot" />
+                        {isCurrentYear ? "CURRENT ACADEMIC STATUS" : "ACADEMIC YEAR OVERVIEW"}
+                    </div>
+
                     <h2>{currentStatus}</h2>
 
                     <p>
@@ -535,59 +648,122 @@ export default function AcademicCalendar({ darkMode = true }) {
                             : `${selectedYear} academic year overview`
                         }
                     </p>
+
+                    <div className="ac-hero-meta">
+                        <span><School size={15} /> PCEA Academy</span>
+                        <span><CalendarRange size={15} /> {selectedYear} School Year</span>
+                    </div>
                 </div>
 
-                <div className="academic-live-indicator">
-                    <span />
-                    {isCurrentYear ? "LIVE CALENDAR" : "YEAR VIEW"}
+                <div className="ac-hero-side">
+                    <div className="ac-hero-emblem">
+                        {activeTerm
+                            ? <BookOpen size={35} />
+                            : academicYearClosed
+                                ? <CheckCircle2 size={35} />
+                                : <Sun size={35} />
+                        }
+                    </div>
+
+                    <span>{activeTerm ? activeTerm.name : "ACADEMIC YEAR"}</span>
+                    <strong>{selectedYear}</strong>
                 </div>
             </section>
 
-            <div className="academic-stats-grid">
-                <div className="academic-stat-card">
-                    <span>Academic Year</span>
-                    <strong>{selectedYear}</strong>
-                    <small>
-                        {MONTHS[settings.academicStart - 1]} – {MONTHS[settings.academicEnd - 1]}
-                    </small>
-                </div>
+            {/* OVERVIEW METRICS */}
 
-                <div className="academic-stat-card">
-                    <span>Completed Terms</span>
-                    <strong>{completedTerms} / 3</strong>
-                    <small>Based on calendar dates</small>
-                </div>
-
-                <div className="academic-stat-card">
-                    <span>Current Term</span>
-                    <strong>{activeTerm?.name || "—"}</strong>
-                    <small>{activeTerm ? "Currently running" : currentStatus}</small>
-                </div>
-
-                <div className="academic-stat-card">
-                    <span>Term Progress</span>
-                    <strong>{Math.round(completedTerms / 3 * 100)}%</strong>
-                    <small>Completed academic terms</small>
-                </div>
-            </div>
-
-            <section className="academic-section">
-                <div className="academic-section-heading">
-                    <div>
-                        <h2>Annual Timeline</h2>
-                        <p>{selectedYear} academic year overview</p>
+            <section className="ac-overview-grid">
+                <article className="ac-overview-card">
+                    <div className="ac-overview-top">
+                        <span>Academic year</span>
+                        <div className="ac-metric-icon navy">
+                            <CalendarDays size={19} />
+                        </div>
                     </div>
 
-                    <span className="academic-today-label">
-                        {isCurrentYear ? "TODAY" : "YEAR VIEW"}
-                    </span>
+                    <strong>{selectedYear}</strong>
+
+                    <small>
+                        {getMonthLabel(settings.academicStart, settings.academicEnd)}
+                    </small>
+                </article>
+
+                <article className="ac-overview-card">
+                    <div className="ac-overview-top">
+                        <span>Completed terms</span>
+                        <div className="ac-metric-icon green">
+                            <CheckCircle2 size={19} />
+                        </div>
+                    </div>
+
+                    <strong>{completedTerms}<small className="ac-total"> / {settings.terms.length}</small></strong>
+
+                    <small>Academic periods completed</small>
+                </article>
+
+                <article className="ac-overview-card">
+                    <div className="ac-overview-top">
+                        <span>Current term</span>
+                        <div className="ac-metric-icon purple">
+                            <GraduationCap size={19} />
+                        </div>
+                    </div>
+
+                    <strong className="ac-metric-term">
+                        {activeTerm?.name || "—"}
+                    </strong>
+
+                    <small>{activeTerm ? "Currently in progress" : currentStatus}</small>
+                </article>
+
+                <article className="ac-overview-card">
+                    <div className="ac-overview-top">
+                        <span>Year progress</span>
+                        <div className="ac-metric-icon blue">
+                            <Sparkles size={19} />
+                        </div>
+                    </div>
+
+                    <strong>{termProgress}%</strong>
+
+                    <div className="ac-progress-track">
+                        <span style={{ width: `${termProgress}%` }} />
+                    </div>
+
+                    <small>Term completion progress</small>
+                </article>
+            </section>
+
+            {/* ANNUAL CALENDAR */}
+
+            <section className="ac-calendar-section">
+                <div className="ac-section-heading">
+                    <div>
+                        <span className="ac-eyebrow">YEAR AT A GLANCE</span>
+                        <h2>Academic year timeline</h2>
+                        <p>View how the school year is organized across all twelve months.</p>
+                    </div>
+
+                    <div className="ac-year-badge">
+                        <CalendarDays size={16} />
+                        {selectedYear}
+                    </div>
                 </div>
 
-                <div className="academic-month-grid">
+                <div className="ac-calendar-legend">
+                    <span><i className="legend-blue" /> Term 1</span>
+                    <span><i className="legend-purple" /> Term 2</span>
+                    <span><i className="legend-green" /> Term 3</span>
+                    <span><i className="legend-yellow" /> Holiday</span>
+                    <span><i className="legend-today" /> Current month</span>
+                </div>
+
+                <div className="ac-month-grid">
                     {MONTHS.map((month, index) => {
                         const monthNumber = index + 1;
                         const term = getTermForMonth(monthNumber, settings.terms);
                         const holiday = getHolidayForMonth(monthNumber, settings.holidays);
+
                         const status = getPeriodStatus(
                             monthNumber,
                             selectedYear,
@@ -595,144 +771,167 @@ export default function AcademicCalendar({ darkMode = true }) {
                             settings.terms
                         );
 
-                        const isToday = isCurrentYear && monthNumber === today.month;
+                        const isToday =
+                            isCurrentYear && monthNumber === today.month;
+
+                        const periodName = term?.name || holiday?.name || "School break";
 
                         return (
-                            <div
+                            <article
                                 key={month}
                                 className={[
-                                    "academic-month-card",
-                                    term ? `term-${term.color}` : "holiday-month",
+                                    "ac-month-card",
+                                    term ? `term-${term.color}` : "holiday",
                                     status,
-                                    isToday ? "today-month" : ""
+                                    isToday ? "is-today" : ""
                                 ].join(" ")}
                             >
-                                <span className="academic-month-name">
-                                    {month.slice(0, 3)}
-                                </span>
+                                <div className="ac-month-card-top">
+                                    <span className="ac-month-index">
+                                        {String(monthNumber).padStart(2, "0")}
+                                    </span>
 
-                                <strong>
-                                    {term ? term.name : "Holiday"}
-                                </strong>
+                                    {isToday ? (
+                                        <span className="ac-current-tag">TODAY</span>
+                                    ) : status === "completed" ? (
+                                        <CheckCircle2 size={16} className="ac-completed-icon" />
+                                    ) : null}
+                                </div>
+
+                                <h3>{month}</h3>
+
+                                <div className="ac-month-indicator">
+                                    <span />
+                                    {periodName}
+                                </div>
 
                                 <small>
-                                    {term
-                                        ? "School term"
-                                        : holiday?.name || "School break"
-                                    }
+                                    {term ? "Teaching period" : "School holiday"}
                                 </small>
-
-                                {status === "completed" && (
-                                    <CheckCircle2 size={15} />
-                                )}
-
-                                {isToday && (
-                                    <span className="academic-now-dot">
-                                        NOW
-                                    </span>
-                                )}
-                            </div>
+                            </article>
                         );
                     })}
                 </div>
             </section>
 
-            <section className="academic-section">
-                <div className="academic-section-heading">
-                    <div>
-                        <h2>Term Breakdown</h2>
-                        <p>Progress of all three academic terms</p>
-                    </div>
-                </div>
+            {/* TERM OVERVIEW */}
 
-                <div className="academic-term-list">
-                    {settings.terms.map(term => {
-                        const status = getPeriodStatus(
-                            today.month,
-                            selectedYear,
-                            today,
-                            [term]
-                        );
-
-                        return (
-                            <div
-                                key={term.id}
-                                className={`academic-term-card ${term.color}`}
-                            >
-                                <div className="academic-term-icon">
-                                    <GraduationCap size={23} />
-                                </div>
-
-                                <div className="academic-term-info">
-                                    <h3>{term.name}</h3>
-                                    <p>Academic term</p>
-                                    <strong>
-                                        {MONTHS[term.start - 1]} – {MONTHS[term.end - 1]}
-                                    </strong>
-                                </div>
-
-                                <div className={`academic-term-status ${status}`}>
-                                    {status === "completed" ? (
-                                        <CheckCircle2 size={16} />
-                                    ) : status === "active" ? (
-                                        <Clock3 size={16} />
-                                    ) : (
-                                        <CalendarCheck size={16} />
-                                    )}
-
-                                    {status === "completed"
-                                        ? "Completed"
-                                        : status === "active"
-                                            ? "In Progress"
-                                            : "Upcoming"
-                                    }
-                                </div>
-                            </div>
-                        );
-                    })}
-                </div>
-            </section>
-
-            <section className="academic-section">
-                <div className="academic-section-heading">
-                    <div>
-                        <h2>School Holidays</h2>
-                        <p>Scheduled school breaks</p>
-                    </div>
-                </div>
-
-                <div className="academic-holiday-grid">
-                    {settings.holidays.map(holiday => (
-                        <div
-                            className="academic-holiday-card"
-                            key={holiday.id}
-                        >
-                            <Sun size={21} />
-
-                            <div>
-                                <strong>{holiday.name}</strong>
-                                <p>
-                                    {MONTHS[holiday.start - 1]}
-                                    {holiday.start !== holiday.end
-                                        ? ` – ${MONTHS[holiday.end - 1]}`
-                                        : ""
-                                    }
-                                </p>
-                            </div>
+            <section className="ac-lower-grid">
+                <div className="ac-content-panel ac-terms-panel">
+                    <div className="ac-section-heading">
+                        <div>
+                            <span className="ac-eyebrow">TEACHING PERIODS</span>
+                            <h2>Term breakdown</h2>
+                            <p>Overview of all academic terms.</p>
                         </div>
-                    ))}
+
+                        <GraduationCap size={22} />
+                    </div>
+
+                    <div className="ac-term-list">
+                        {settings.terms.map(term => {
+                            const status = getTermStatus(
+                                term,
+                                selectedYear,
+                                today
+                            );
+
+                            return (
+                                <article
+                                    key={term.id}
+                                    className={`ac-term-item ${term.color}`}
+                                >
+                                    <div className="ac-term-symbol">
+                                        <GraduationCap size={22} />
+                                    </div>
+
+                                    <div className="ac-term-description">
+                                        <div className="ac-term-title">
+                                            <h3>{term.name}</h3>
+                                            <span className={`ac-status-pill ${status}`}>
+                                                {status === "completed"
+                                                    ? "Completed"
+                                                    : status === "active"
+                                                        ? "In progress"
+                                                        : "Upcoming"}
+                                            </span>
+                                        </div>
+
+                                        <p>{getMonthLabel(term.start, term.end)}</p>
+
+                                        <div className="ac-term-track">
+                                            <span
+                                                style={{
+                                                    width: status === "completed"
+                                                        ? "100%"
+                                                        : status === "active"
+                                                            ? "50%"
+                                                            : "0%"
+                                                }}
+                                            />
+                                        </div>
+                                    </div>
+                                </article>
+                            );
+                        })}
+                    </div>
+                </div>
+
+                {/* HOLIDAYS */}
+
+                <div className="ac-content-panel ac-holidays-panel">
+                    <div className="ac-section-heading">
+                        <div>
+                            <span className="ac-eyebrow">SCHOOL BREAKS</span>
+                            <h2>Holiday schedule</h2>
+                            <p>Configured school holiday periods.</p>
+                        </div>
+
+                        <Sun size={22} />
+                    </div>
+
+                    <div className="ac-holiday-list">
+                        {settings.holidays.map(holiday => (
+                            <article className="ac-holiday-item" key={holiday.id}>
+                                <div className="ac-holiday-symbol">
+                                    <Sun size={19} />
+                                </div>
+
+                                <div>
+                                    <strong>{holiday.name}</strong>
+                                    <p>{getMonthLabel(holiday.start, holiday.end)}</p>
+                                </div>
+
+                                <CalendarCheck size={17} className="ac-holiday-check" />
+                            </article>
+                        ))}
+                    </div>
+
+                    <div className="ac-holiday-note">
+                        <CalendarClock size={17} />
+                        <span>Holiday dates follow the configured academic calendar.</span>
+                    </div>
                 </div>
             </section>
 
-            <div className="academic-calendar-note">
-                <Clock3 size={17} />
-                <p>
-                    The calendar uses East Africa Time (Africa/Nairobi).
-                    It automatically detects the current academic year.
-                    Calendar settings currently apply to this page session.
-                </p>
-            </div>
+            {/* FOOTER */}
 
-        </div>
+            <footer className="ac-calendar-footer">
+                <div className="ac-footer-icon">
+                    <Clock3 size={17} />
+                </div>
+
+                <div>
+                    <strong>Calendar timezone: East Africa Time</strong>
+                    <p>
+                        Current date detection uses Africa/Nairobi.
+                        Calendar settings currently apply to this page session.
+                    </p>
+                </div>
+
+                <span className="ac-footer-year">{selectedYear}</span>
+            </footer>
+
+        </main>
     );
 }

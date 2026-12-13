@@ -3,9 +3,8 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-// Connect to MariaDB through its Unix socket
 const pool = mysql.createPool({
-    socketPath: "/run/mysqld/mysqld.sock",
+    socketPath: "/run/mysqld/school-test.sock",
 
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
@@ -16,15 +15,14 @@ const pool = mysql.createPool({
     queueLimit: 0
 });
 
-// Test database connection
 export async function connectDB() {
     try {
         const connection = await pool.getConnection();
 
         console.log("Database connected successfully!");
+        console.log(`Connected to database: ${process.env.DB_NAME}`);
 
         connection.release();
-
     } catch (error) {
         console.error("Database connection failed:", error.message);
         process.exit(1);

@@ -2,6 +2,7 @@ import AcademicCalendar from "./AcademicCalendar";
 import AcademicYearSettings from "./AcademicYearSettings";
 import Students from "./Students";
 import Teachers from "./Teachers";
+import Staffs from "./Staffs";
 import Parents from "./Parents";
 import Attendance from "./Attendance";
 import React, { useState, useEffect } from "react";
@@ -187,6 +188,47 @@ function Dashboard({ user, onLogout }) {
         };
     }, []);
 
+
+    useEffect(() => {
+        const container = document.querySelector(".admin-dashboard");
+        if (!container) return;
+
+        const elements = container.querySelectorAll(
+            ".welcome-section, .statistics-section, .stat-card, " +
+            ".dashboard-panel, .module-placeholder, " +
+            ".attendance-page, .academic-calendar-page, " +
+            ".academic-year-settings"
+        );
+
+        if (!("IntersectionObserver" in window)) {
+            elements.forEach(element => element.classList.add("is-visible"));
+            return;
+        }
+
+        const observer = new IntersectionObserver(
+            entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                threshold: 0.08,
+                rootMargin: "0px 0px -35px 0px"
+            }
+        );
+
+        elements.forEach((element, index) => {
+            element.classList.add("admin-reveal");
+            element.style.transitionDelay = `${Math.min(index % 5, 4) * 65}ms`;
+            observer.observe(element);
+        });
+
+        return () => observer.disconnect();
+    }, [activePage]);
+
     const permissions = user?.permissions || [];
 
     function canAccess(permission) {
@@ -247,7 +289,7 @@ function Dashboard({ user, onLogout }) {
                     <div className="brand-logo">S</div>
 
                     <div>
-                        <h2>SCHOOL<span>SYSTEM</span></h2>
+                        <h2>PCEA<span>ACADEMY</span></h2>
                         <small>MANAGEMENT PORTAL</small>
                     </div>
 

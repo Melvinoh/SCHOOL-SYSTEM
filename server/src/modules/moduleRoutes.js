@@ -3,6 +3,7 @@ import pool from "../config/database.js";
 import { authMiddleware } from "../middleware/authMiddleware.js";
 import { requirePermission } from "./permissionMiddleware.js";
 import academicRoutes from "./academicRoutes.js";
+import { createBulkTeachers } from "./teacherBulkController.js";
 
 import {
     resources,
@@ -30,6 +31,14 @@ router.get(
     "/reports/summary",
     requirePermission("view_reports"),
     reportSummary
+);
+
+
+// Bulk teacher registration. Keep the existing single-record route unchanged.
+router.post(
+    "/teachers/bulk",
+    requirePermission("create_teachers"),
+    createBulkTeachers
 );
 
 // Register CRUD routes using the resource allowlists.

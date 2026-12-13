@@ -1,0 +1,434 @@
+/* =========================================================
+   PCEA ACADEMY — UNIFIED ADMIN THEME
+   One palette, shared by every admin page and component.
+   Authentication pages remain independently light.
+========================================================= */
+
+.admin-dashboard {
+    --school-primary: #347ff0;
+    --school-primary-hover: #2468d5;
+    --school-primary-soft: rgba(52, 127, 240, .13);
+    --school-focus: rgba(52, 127, 240, .22);
+
+    --school-radius: 12px;
+    --school-radius-small: 8px;
+    --school-transition: .2s ease;
+
+    font-family: "Segoe UI", Inter, Arial, sans-serif;
+    color-scheme: dark;
+
+    --school-page: #0b1220;
+    --school-sidebar: #0e192b;
+    --school-surface: #131f33;
+    --school-surface-raised: #192941;
+    --school-surface-hover: #1d304c;
+    --school-input: #101b2d;
+
+    --school-border: #263751;
+    --school-text: #edf3fc;
+    --school-text-secondary: #a0afc4;
+    --school-text-muted: #788ba6;
+
+    --school-shadow: 0 12px 35px rgba(0, 0, 0, .18);
+    --school-table-header: #192941;
+
+    --dash-bg: var(--school-page);
+    --dash-sidebar: var(--school-sidebar);
+    --dash-card: var(--school-surface);
+    --dash-card-hover: var(--school-surface-raised);
+    --dash-border: var(--school-border);
+    --dash-text: var(--school-text);
+    --dash-muted: var(--school-text-secondary);
+    --dash-blue: var(--school-primary);
+    --dash-blue-light: #80b3ff;
+
+    min-height: 100vh;
+    background: var(--school-page);
+    color: var(--school-text);
+}
+
+.admin-dashboard.light-theme {
+    color-scheme: light;
+
+    --school-page: #f1f5fb;
+    --school-sidebar: #ffffff;
+    --school-surface: #ffffff;
+    --school-surface-raised: #f6f9fe;
+    --school-surface-hover: #edf3fc;
+    --school-input: #ffffff;
+
+    --school-border: #dce5f1;
+    --school-text: #172944;
+    --school-text-secondary: #60728d;
+    --school-text-muted: #8292a9;
+
+    --school-shadow: 0 10px 28px rgba(31, 55, 90, .07);
+    --school-table-header: #edf3fb;
+
+    --dash-bg: var(--school-page);
+    --dash-sidebar: var(--school-sidebar);
+    --dash-card: var(--school-surface);
+    --dash-card-hover: var(--school-surface-raised);
+    --dash-border: var(--school-border);
+    --dash-text: var(--school-text);
+    --dash-muted: var(--school-text-secondary);
+    --dash-blue: var(--school-primary);
+    --dash-blue-light: #347ff0;
+}
+
+/* Full application background */
+html:has(.admin-dashboard),
+body:has(.admin-dashboard),
+#root:has(.admin-dashboard) {
+    min-height: 100%;
+    background: var(--school-page, #f1f5fb);
+}
+
+.admin-dashboard,
+.admin-dashboard * {
+    box-sizing: border-box;
+}
+
+.admin-dashboard {
+    background: var(--school-page) !important;
+    color: var(--school-text);
+    transition: background var(--school-transition), color var(--school-transition);
+}
+
+.admin-dashboard .dashboard-sidebar {
+    background: var(--school-sidebar) !important;
+    color: var(--school-text) !important;
+    border-color: var(--school-border) !important;
+}
+
+.admin-dashboard .dashboard-main,
+.admin-dashboard .dashboard-content {
+    background: var(--school-page) !important;
+    color: var(--school-text) !important;
+}
+
+.admin-dashboard .dashboard-topbar {
+    background: var(--school-sidebar) !important;
+    color: var(--school-text) !important;
+    border-color: var(--school-border) !important;
+}
+
+/* All common panels and cards */
+.admin-dashboard .stat-card,
+.admin-dashboard .dashboard-panel,
+.admin-dashboard .activity-panel,
+.admin-dashboard .quick-actions-panel,
+.admin-dashboard .teacher-stat-card,
+.admin-dashboard .teacher-registration,
+.admin-dashboard .teacher-directory,
+.admin-dashboard .teacher-staff-card,
+.admin-dashboard .teacher-form-card,
+.admin-dashboard .teacher-panel,
+.admin-dashboard .teacher-table-card,
+.admin-dashboard .teacher-profile-card,
+.admin-dashboard .student-card,
+.admin-dashboard .parent-card,
+.admin-dashboard .staff-card,
+.admin-dashboard .content-card,
+.admin-dashboard .form-card,
+.admin-dashboard .settings-card,
+.admin-dashboard .analytics-card,
+.admin-dashboard .section-card,
+.admin-dashboard .panel,
+.admin-dashboard .module-placeholder,
+.admin-dashboard .modal-content,
+.admin-dashboard .dropdown-menu,
+.admin-dashboard .notification-dropdown,
+.admin-dashboard .academic-settings-page,
+.admin-dashboard .academic-calendar-page {
+    background: var(--school-surface) !important;
+    color: var(--school-text) !important;
+    border-color: var(--school-border) !important;
+    box-shadow: var(--school-shadow);
+}
+
+/* Text */
+.admin-dashboard h1,
+.admin-dashboard h2,
+.admin-dashboard h3,
+.admin-dashboard h4,
+.admin-dashboard h5,
+.admin-dashboard h6,
+.admin-dashboard strong,
+.admin-dashboard .page-title,
+.admin-dashboard .section-title,
+.admin-dashboard .card-title,
+.admin-dashboard .panel-heading,
+.admin-dashboard .section-heading {
+    color: var(--school-text);
+}
+
+.admin-dashboard p,
+.admin-dashboard label,
+.admin-dashboard small,
+.admin-dashboard .description,
+.admin-dashboard .subtitle,
+.admin-dashboard .muted-text,
+.admin-dashboard .form-description {
+    color: var(--school-text-secondary);
+}
+
+/* Navigation */
+.admin-dashboard .nav-heading {
+    color: var(--school-text-muted) !important;
+}
+
+.admin-dashboard .nav-item {
+    color: var(--school-text-secondary) !important;
+}
+
+.admin-dashboard .nav-item:hover {
+    background: var(--school-surface-hover) !important;
+    color: var(--school-text) !important;
+}
+
+.admin-dashboard .nav-item.active {
+    background: var(--school-primary-soft) !important;
+    color: var(--school-primary) !important;
+}
+
+/* Forms and controls */
+.admin-dashboard input,
+.admin-dashboard select,
+.admin-dashboard textarea,
+.admin-dashboard .form-control,
+.admin-dashboard .teacher-field input,
+.admin-dashboard .teacher-field select {
+    background: var(--school-input) !important;
+    color: var(--school-text) !important;
+    border: 1px solid var(--school-border) !important;
+    border-radius: var(--school-radius-small);
+    color-scheme: inherit;
+}
+
+.admin-dashboard input::placeholder,
+.admin-dashboard textarea::placeholder {
+    color: var(--school-text-muted) !important;
+    opacity: 1;
+}
+
+.admin-dashboard select option {
+    background: var(--school-surface);
+    color: var(--school-text);
+}
+
+.admin-dashboard input:focus,
+.admin-dashboard select:focus,
+.admin-dashboard textarea:focus {
+    outline: none !important;
+    border-color: var(--school-primary) !important;
+    box-shadow: 0 0 0 3px var(--school-focus) !important;
+}
+
+/* Buttons */
+.admin-dashboard .btn-primary,
+.admin-dashboard .primary-btn,
+.admin-dashboard .save-btn,
+.admin-dashboard .submit-btn,
+.admin-dashboard .teacher-primary-button,
+.admin-dashboard button[type="submit"] {
+    background: var(--school-primary) !important;
+    color: #ffffff !important;
+    border: 1px solid var(--school-primary) !important;
+}
+
+.admin-dashboard .btn-primary:hover,
+.admin-dashboard .primary-btn:hover,
+.admin-dashboard .save-btn:hover,
+.admin-dashboard .submit-btn:hover,
+.admin-dashboard .teacher-primary-button:hover,
+.admin-dashboard button[type="submit"]:hover {
+    background: var(--school-primary-hover) !important;
+    border-color: var(--school-primary-hover) !important;
+}
+
+.admin-dashboard .btn-secondary,
+.admin-dashboard .secondary-btn,
+.admin-dashboard .teacher-secondary-button {
+    background: var(--school-surface-raised) !important;
+    color: var(--school-text) !important;
+    border: 1px solid var(--school-border) !important;
+}
+
+.admin-dashboard button:focus-visible {
+    outline: 3px solid var(--school-focus);
+    outline-offset: 2px;
+}
+
+/* Tables */
+.admin-dashboard table {
+    width: 100%;
+    color: var(--school-text) !important;
+    background: var(--school-surface) !important;
+    border-color: var(--school-border) !important;
+}
+
+.admin-dashboard thead,
+.admin-dashboard th {
+    background: var(--school-table-header) !important;
+    color: var(--school-text) !important;
+}
+
+.admin-dashboard td,
+.admin-dashboard tr {
+    color: var(--school-text-secondary);
+    border-color: var(--school-border) !important;
+}
+
+.admin-dashboard tbody tr:hover {
+    background: var(--school-surface-hover) !important;
+}
+
+/* Dropdowns and modals */
+.admin-dashboard .dropdown-menu,
+.admin-dashboard .dropdown-content,
+.admin-dashboard .select-menu,
+.admin-dashboard .notification-dropdown,
+.admin-dashboard .user-menu,
+.admin-dashboard .popover,
+.admin-dashboard .modal,
+.admin-dashboard .modal-dialog,
+.admin-dashboard .modal-body,
+.admin-dashboard .modal-header,
+.admin-dashboard .modal-footer {
+    background: var(--school-surface) !important;
+    color: var(--school-text) !important;
+    border-color: var(--school-border) !important;
+}
+
+/* Theme controls */
+.admin-dashboard .theme-button,
+.admin-dashboard .notification-button {
+    background: var(--school-surface-raised) !important;
+    color: var(--school-text) !important;
+    border-color: var(--school-border) !important;
+}
+
+/* One blue palette for decorative statistic icons.
+   Status labels may still communicate real status. */
+.admin-dashboard .stat-icon,
+.admin-dashboard .stat-icon.green,
+.admin-dashboard .stat-icon.purple,
+.admin-dashboard .stat-icon.orange,
+.admin-dashboard .teacher-stat-icon,
+.admin-dashboard .teacher-stat-icon.green,
+.admin-dashboard .teacher-stat-icon.mint,
+.admin-dashboard .teacher-stat-icon.amber,
+.admin-dashboard .teacher-stat-icon.blue,
+.admin-dashboard .teacher-icon,
+.admin-dashboard .teacher-badge,
+.admin-dashboard .teacher-icon-box,
+.admin-dashboard .teacher-avatar-placeholder {
+    background: var(--school-primary-soft) !important;
+    color: var(--school-primary) !important;
+}
+
+/* Teacher page */
+.admin-dashboard .teacher-page {
+    min-height: 100%;
+    background: var(--school-page) !important;
+    color: var(--school-text) !important;
+}
+
+.admin-dashboard .teacher-page .teacher-hero,
+.admin-dashboard .teacher-page .teacher-registration,
+.admin-dashboard .teacher-page .teacher-directory,
+.admin-dashboard .teacher-page .teacher-stat-card,
+.admin-dashboard .teacher-page .teacher-staff-card {
+    background: var(--school-surface) !important;
+    color: var(--school-text) !important;
+    border-color: var(--school-border) !important;
+}
+
+.admin-dashboard .teacher-page .teacher-hero h1,
+.admin-dashboard .teacher-page .teacher-section-heading h2,
+.admin-dashboard .teacher-page .teacher-directory-heading h2,
+.admin-dashboard .teacher-page .teacher-staff-card h3 {
+    color: var(--school-text) !important;
+}
+
+.admin-dashboard .teacher-page .teacher-hero p,
+.admin-dashboard .teacher-page .teacher-section-heading p,
+.admin-dashboard .teacher-page .teacher-directory-heading p,
+.admin-dashboard .teacher-page .teacher-staff-role {
+    color: var(--school-text-secondary) !important;
+}
+
+.admin-dashboard .teacher-page .teacher-field label {
+    color: var(--school-text-secondary) !important;
+}
+
+.admin-dashboard .teacher-page .teacher-number-success,
+.admin-dashboard .teacher-page .teacher-alert,
+.admin-dashboard .teacher-page .teacher-empty-state {
+    background: var(--school-surface-raised) !important;
+    color: var(--school-text) !important;
+    border-color: var(--school-border) !important;
+}
+
+/* Remove old decorative green/mint/amber treatments */
+.admin-dashboard .teacher-page .green,
+.admin-dashboard .teacher-page .mint,
+.admin-dashboard .teacher-page .amber {
+    background: var(--school-primary-soft) !important;
+    color: var(--school-primary) !important;
+}
+
+/* Dividers, borders and scrollbars */
+.admin-dashboard hr,
+.admin-dashboard .divider,
+.admin-dashboard .border,
+.admin-dashboard [class*="border-"] {
+    border-color: var(--school-border);
+}
+
+.admin-dashboard * {
+    scrollbar-color: var(--school-border) transparent;
+}
+
+/* Smooth theme changes without affecting layout */
+.admin-dashboard .dashboard-sidebar,
+.admin-dashboard .dashboard-main,
+.admin-dashboard .dashboard-topbar,
+.admin-dashboard .dashboard-content,
+.admin-dashboard .stat-card,
+.admin-dashboard .dashboard-panel,
+.admin-dashboard .teacher-page,
+.admin-dashboard .teacher-stat-card,
+.admin-dashboard .teacher-registration,
+.admin-dashboard .teacher-directory,
+.admin-dashboard .teacher-staff-card {
+    transition:
+        background-color var(--school-transition),
+        color var(--school-transition),
+        border-color var(--school-transition),
+        box-shadow var(--school-transition);
+}
+
+/* Mobile safety */
+@media (max-width: 700px) {
+    .admin-dashboard .dashboard-content {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .admin-dashboard .dashboard-topbar {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .admin-dashboard .teacher-fields-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Authentication pages must remain light */
+.signup-page,
+.login-page {
+    color-scheme: light !important;
+}

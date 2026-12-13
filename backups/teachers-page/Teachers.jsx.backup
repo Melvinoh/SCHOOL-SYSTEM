@@ -1,0 +1,532 @@
+import React, { useEffect, useMemo, useState } from "react";
+import { apiRequest } from "../services/api";
+import "../styles/Teachers.css";
+
+const emptyTeacher = {
+    first_name: "",
+    second_name: "",
+    email: "",
+    phone: "",
+    gender: "",
+    specialization: "",
+    status: "active"
+};
+
+const newTeacher = () => ({ ...emptyTeacher, _key: crypto.randomUUID() });
+
+function Icon({ children }) {
+    return <span className="tp-icon" aria-hidden="true">{children}</span>;
+}
+
+function Field({ label, name, value, onChange, type = "text", options, required = false }) {
+    return (
+        <label className="tp-field">
+            <span>{label}{required && <i> *</i>}</span>
+            {options ? (
+                <select name={name} value={value || ""} onChange={onChange} required={required}>
+                    <option value="">Select {label.toLowerCase()}</option>
+                    {options.map(option => (
+                        <option key={option.value} value={option.value}>{option.label}</option>
+                    ))}
+                </select>
+            ) : (
+                <input
+                    type={type}
+                    name={name}
+                    value={value || ""}
+                    onChange={onChange}
+                    placeholder={`Enter ${label.toLowerCase()}`}
+                    required={required}
+                />
+            )}
+        </label>
+    );
+}
+
+function initials(teacher) {
+    return `${teacher.first_name?.[0] || ""}${teacher.second_name?.[0] || ""}`.toUpperCase() || "T";
+}
+
+export default function Teachers() {
+    const [teachers, setTeachers] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [saving, setSaving] = useState(false);
+    const [mode, setMode] = useState("single");
+    const [formOpen, setFormOpen] = useState(true);
+    const [form, setForm] = useState({ ...emptyTeacher });
+    const [bulkRows, setBulkRows] = useState([newTeacher()]);
+    const [search, setSearch] = useState("");
+    const [filter, setFilter] = useState("all");
+    const [message, setMessage] = useState("");
+    const [messageType, setMessageType] = useState("success");
+    const [createdNumbers, setCreatedNumbers] = useState([]);
+    const [lastCreated, setLastCreated] = useState([]);
+
+    const notify = (text, type = "success") => {
+        setMessage(text);
+        setMessageType(type);
+    };
+
+    const loadTeachers = async () => {
+        try {
+            const result = await apiRequest("/teachers");
+            setTeachers(Array.isArray(result.data) ? result.data : []);
+        } catch (error) {
+            notify(error.message || "Unable to load teachers.", "error");
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        loadTeachers();
+    }, []);
+
+    const updateSingle = event => {
+        const { name, value } = event.target;
+        setForm(current => ({ ...current, [name]: value }));
+    };
+
+    const updateBulk = (key, event) => {
+        const { name, value } = event.target;
+        setBulkRows(current => current.map(row =>
+            row._key === key ? { ...row, [name]: value } : row
+        ));
+    };
+
+    const resetMessages = () => {
+        setMessage("");
+        setCreatedNumbers([]);
+        setLastCreated([]);
+    };
+
+    const submitSingle = async event => {
+        event.preventDefault();
+        setSaving(true);
+        resetMessages();
+
+        try {
+            const result = await apiRequest("/teachers", {
+                method: "POST",
+                body: JSON.stringify(form)
+            });
+
+            const created = result.data || {};
+            setCreatedNumbers(created.employee_number ? [created] : []);
+            setLastCreated(created.employee_number ? [created] : []);
+            setForm({ ...emptyTeacher });
+            notify("Teacher registered successfully.");
+            await loadTeachers();
+        } catch (error) {
+            notify(error.message || "Teacher registration failed.", "error");
+        } finally {
+            setSaving(false);
+        }
+    };
+
+    const submitBulk = async event => {
+        event.preventDefault();
+
+        const validRows = bulkRows.map(({ _key, ...row }) => row);
+
+        if (!validRows.length) {
+            notify("Add at least one teacher before submitting.", "error");
+            return;
+        }
+
+        const invalidIndex = validRows.findIndex(row =>
+            !row.first_name.trim() || !row.second_name.trim()
+        );
+
+        if (invalidIndex !== -1) {
+            notify(`Please enter the first and second name for teacher row ${invalidIndex + 1}.`, "error");
+            return;
+        }
+
+        setSaving(true);
+        resetMessages();
+
+        try {
+            const result = await apiRequest("/teachers/bulk", {
+                method: "POST",
+                body: JSON.stringify({ teachers: validRows })
+            });
+
+            const created = result.data?.created || [];
+            setLastCreated(created);
+            setCreatedNumbers(created);
+            setBulkRows([newTeacher()]);
+            notify(result.message || `${created.length} teachers registered successfully.`);
+            await loadTeachers();
+        } catch (error) {
+            notify(error.message || "Bulk teacher registration failed.", "error");
+        } finally {
+            setSaving(false);
+        }
+    };
+
+    const copyNumber = async value => {
+        try {
+            await navigator.clipboard.writeText(value);
+            notify(`${value} copied to clipboard.`);
+        } catch {
+            notify("Clipboard access is unavailable. Select and copy the number manually.", "error");
+        }
+    };
+
+    const activeCount = teachers.filter(t => (t.status || "active").toLowerCase() === "active").length;
+    const inactiveCount = teachers.length - activeCount;
+    const specializations = new Set(teachers.map(t => t.specialization).filter(Boolean)).size;
+
+    const filteredTeachers = useMemo(() => {
+        const term = search.trim().toLowerCase();
+
+        return teachers.filter(teacher => {
+            const status = (teacher.status || "active").toLowerCase();
+            const matchesStatus = filter === "all" || status === filter;
+            const searchable = [
+                teacher.first_name,
+                teacher.second_name,
+                teacher.email,
+                teacher.phone,
+                teacher.employee_number,
+                teacher.specialization
+            ].join(" ").toLowerCase();
+
+            return matchesStatus && searchable.includes(term);
+        });
+    }, [teachers, search, filter]);
+
+    return (
+        <main className="teacher-page">
+
+            <section className="tp-hero">
+                <div>
+                    <div className="tp-eyebrow">
+                        <span>PCEA ACADEMY</span>
+                        <b>/</b>
+                        STAFF MANAGEMENT
+                    </div>
+                    <h1>Teachers <span>Management</span></h1>
+                    <p>Manage your teaching workforce, staff records and administration numbers.</p>
+                </div>
+
+                <div className="tp-hero-actions">
+                    <button className="tp-button tp-button-primary" onClick={() => setFormOpen(!formOpen)}>
+                        <Icon>{formOpen ? "−" : "+"}</Icon>
+                        {formOpen ? "Close workspace" : "Add teachers"}
+                    </button>
+                </div>
+            </section>
+
+            <section className="tp-stats">
+                <article className="tp-stat">
+                    <div className="tp-stat-icon"><Icon>♙</Icon></div>
+                    <div><span>Total teachers</span><strong>{loading ? "—" : teachers.length}</strong><small>All registered teachers</small></div>
+                    <div className="tp-stat-line" />
+                </article>
+
+                <article className="tp-stat">
+                    <div className="tp-stat-icon"><Icon>✓</Icon></div>
+                    <div><span>Active teachers</span><strong>{loading ? "—" : activeCount}</strong><small>Currently active</small></div>
+                    <div className="tp-stat-line" />
+                </article>
+
+                <article className="tp-stat">
+                    <div className="tp-stat-icon"><Icon>Ⅱ</Icon></div>
+                    <div><span>Inactive teachers</span><strong>{loading ? "—" : inactiveCount}</strong><small>Inactive staff records</small></div>
+                    <div className="tp-stat-line" />
+                </article>
+
+                <article className="tp-stat">
+                    <div className="tp-stat-icon"><Icon>▤</Icon></div>
+                    <div><span>Specializations</span><strong>{loading ? "—" : specializations}</strong><small>Different subject areas</small></div>
+                    <div className="tp-stat-line" />
+                </article>
+            </section>
+
+            {formOpen && (
+                <section className="tp-workspace">
+                    <div className="tp-workspace-heading">
+                        <div>
+                            <span className="tp-section-kicker">TEACHER ONBOARDING</span>
+                            <h2>Add teaching staff</h2>
+                            <p>Register one teacher or add several teachers together.</p>
+                        </div>
+                        <div className="tp-secure-label"><span /> SECURE REGISTRATION</div>
+                    </div>
+
+                    <div className="tp-tabs">
+                        <button
+                            className={mode === "single" ? "active" : ""}
+                            onClick={() => { setMode("single"); resetMessages(); }}
+                            type="button"
+                        >
+                            <Icon>♙</Icon>
+                            Single creation
+                        </button>
+                        <button
+                            className={mode === "bulk" ? "active" : ""}
+                            onClick={() => { setMode("bulk"); resetMessages(); }}
+                            type="button"
+                        >
+                            <Icon>▦</Icon>
+                            Bulk creation
+                            <span className="tp-tab-count">{bulkRows.length}</span>
+                        </button>
+                    </div>
+
+                    {message && (
+                        <div className={`tp-alert ${messageType}`}>
+                            <span>{messageType === "error" ? "!" : "✓"}</span>
+                            {message}
+                        </div>
+                    )}
+
+                    {createdNumbers.length > 0 && (
+                        <div className="tp-created-panel">
+                            <div className="tp-created-heading">
+                                <div>
+                                    <span className="tp-section-kicker">REGISTRATION COMPLETE</span>
+                                    <h3>{createdNumbers.length} administration number{createdNumbers.length === 1 ? "" : "s"} generated</h3>
+                                    <p>Keep these numbers safe and share each one with its respective teacher.</p>
+                                </div>
+                                <span className="tp-created-check">✓</span>
+                            </div>
+
+                            <div className="tp-created-list">
+                                {createdNumbers.map((teacher, index) => (
+                                    <div className="tp-created-row" key={teacher.id || teacher.employee_number || index}>
+                                        <div>
+                                            <strong>{teacher.first_name} {teacher.second_name}</strong>
+                                            <span>{teacher.employee_number}</span>
+                                        </div>
+                                        <button type="button" onClick={() => copyNumber(teacher.employee_number)}>Copy number</button>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {mode === "single" ? (
+                        <form className="tp-form" onSubmit={submitSingle}>
+                            <div className="tp-form-section">
+                                <div className="tp-form-section-heading">
+                                    <span>01</span>
+                                    <div><h3>Personal information</h3><p>Enter the teacher's identity details.</p></div>
+                                </div>
+                                <div className="tp-fields">
+                                    <Field label="First name" name="first_name" value={form.first_name} onChange={updateSingle} required />
+                                    <Field label="Second name" name="second_name" value={form.second_name} onChange={updateSingle} required />
+                                    <Field label="Gender" name="gender" value={form.gender} onChange={updateSingle} options={[
+                                        { value: "Male", label: "Male" },
+                                        { value: "Female", label: "Female" },
+                                        { value: "Other", label: "Other" }
+                                    ]} />
+                                </div>
+                            </div>
+
+                            <div className="tp-form-section">
+                                <div className="tp-form-section-heading">
+                                    <span>02</span>
+                                    <div><h3>Contact information</h3><p>Contact details for school communication.</p></div>
+                                </div>
+                                <div className="tp-fields">
+                                    <Field label="Email address" name="email" type="email" value={form.email} onChange={updateSingle} />
+                                    <Field label="Phone number" name="phone" value={form.phone} onChange={updateSingle} />
+                                </div>
+                            </div>
+
+                            <div className="tp-form-section">
+                                <div className="tp-form-section-heading">
+                                    <span>03</span>
+                                    <div><h3>Employment information</h3><p>Assign the teacher's professional details.</p></div>
+                                </div>
+                                <div className="tp-fields">
+                                    <Field label="Specialization / subject" name="specialization" value={form.specialization} onChange={updateSingle} />
+                                    <Field label="Employment status" name="status" value={form.status} onChange={updateSingle} options={[
+                                        { value: "active", label: "Active" },
+                                        { value: "inactive", label: "Inactive" }
+                                    ]} />
+                                </div>
+                            </div>
+
+                            <div className="tp-form-footer">
+                                <span>Fields marked with * are required.</span>
+                                <div>
+                                    <button type="button" className="tp-button tp-button-quiet" onClick={() => { setForm({ ...emptyTeacher }); resetMessages(); }}>Clear form</button>
+                                    <button type="submit" className="tp-button tp-button-primary" disabled={saving}>
+                                        {saving ? "Registering..." : "Register teacher →"}
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    ) : (
+                        <form className="tp-bulk-form" onSubmit={submitBulk}>
+                            <div className="tp-bulk-intro">
+                                <div className="tp-bulk-symbol">▦</div>
+                                <div>
+                                    <h3>Bulk teacher registration</h3>
+                                    <p>Add multiple teachers below. Each row becomes a separate teacher record.</p>
+                                </div>
+                                <div className="tp-bulk-limit">MAXIMUM 100 PER BATCH</div>
+                            </div>
+
+                            <div className="tp-bulk-table-wrap">
+                                <table className="tp-bulk-table">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>First name *</th>
+                                            <th>Second name *</th>
+                                            <th>Gender</th>
+                                            <th>Email</th>
+                                            <th>Phone</th>
+                                            <th>Specialization</th>
+                                            <th>Status</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {bulkRows.map((row, index) => (
+                                            <tr key={row._key}>
+                                                <td className="tp-row-number">{String(index + 1).padStart(2, "0")}</td>
+                                                {["first_name", "second_name"].map(name => (
+                                                    <td key={name}>
+                                                        <input
+                                                            name={name}
+                                                            value={row[name]}
+                                                            onChange={event => updateBulk(row._key, event)}
+                                                            placeholder={name === "first_name" ? "First name" : "Second name"}
+                                                            required
+                                                        />
+                                                    </td>
+                                                ))}
+                                                <td>
+                                                    <select name="gender" value={row.gender} onChange={event => updateBulk(row._key, event)}>
+                                                        <option value="">Select</option>
+                                                        <option value="Male">Male</option>
+                                                        <option value="Female">Female</option>
+                                                        <option value="Other">Other</option>
+                                                    </select>
+                                                </td>
+                                                <td><input type="email" name="email" value={row.email} onChange={event => updateBulk(row._key, event)} placeholder="Email" /></td>
+                                                <td><input name="phone" value={row.phone} onChange={event => updateBulk(row._key, event)} placeholder="Phone" /></td>
+                                                <td><input name="specialization" value={row.specialization} onChange={event => updateBulk(row._key, event)} placeholder="Subject" /></td>
+                                                <td>
+                                                    <select name="status" value={row.status} onChange={event => updateBulk(row._key, event)}>
+                                                        <option value="active">Active</option>
+                                                        <option value="inactive">Inactive</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <button
+                                                        className="tp-remove-row"
+                                                        type="button"
+                                                        title="Remove row"
+                                                        disabled={bulkRows.length === 1}
+                                                        onClick={() => setBulkRows(rows => rows.filter(item => item._key !== row._key))}
+                                                    >×</button>
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div className="tp-bulk-actions">
+                                <button
+                                    className="tp-button tp-button-quiet"
+                                    type="button"
+                                    disabled={bulkRows.length >= 100}
+                                    onClick={() => setBulkRows(rows => [...rows, newTeacher()])}
+                                >＋ Add another row</button>
+
+                                <span>{bulkRows.length} / 100 teachers in this batch</span>
+                            </div>
+
+                            <div className="tp-bulk-note">
+                                <span>i</span>
+                                <p>Administration numbers are generated automatically by the server after each teacher is saved. Do not enter employee numbers manually.</p>
+                            </div>
+
+                            <div className="tp-form-footer">
+                                <span>First name and second name are required for every row.</span>
+                                <div>
+                                    <button type="button" className="tp-button tp-button-quiet" onClick={() => setBulkRows([newTeacher()])}>Reset rows</button>
+                                    <button type="submit" className="tp-button tp-button-primary" disabled={saving}>
+                                        {saving ? "Creating teachers..." : `Create ${bulkRows.length} teacher${bulkRows.length === 1 ? "" : "s"} →`}
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    )}
+                </section>
+            )}
+
+            <section className="tp-directory">
+                <div className="tp-directory-heading">
+                    <div>
+                        <span className="tp-section-kicker">PEOPLE DIRECTORY</span>
+                        <h2>Teaching staff</h2>
+                        <p>Search and review teachers registered in PCEA Academy.</p>
+                    </div>
+                    <div className="tp-directory-count">{teachers.length} <span>STAFF</span></div>
+                </div>
+
+                <div className="tp-toolbar">
+                    <div className="tp-search">
+                        <span>⌕</span>
+                        <input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search name, number, email or subject..." />
+                    </div>
+                    <select value={filter} onChange={event => setFilter(event.target.value)} aria-label="Filter teacher status">
+                        <option value="all">All statuses</option>
+                        <option value="active">Active only</option>
+                        <option value="inactive">Inactive only</option>
+                    </select>
+                </div>
+
+                {loading ? (
+                    <div className="tp-empty"><div className="tp-loader" /><p>Loading teaching staff...</p></div>
+                ) : filteredTeachers.length === 0 ? (
+                    <div className="tp-empty">
+                        <div className="tp-empty-icon">♙</div>
+                        <h3>{teachers.length ? "No matching teachers" : "No teachers registered yet"}</h3>
+                        <p>{teachers.length ? "Try changing your search or status filter." : "Your teaching staff records will appear here after registration."}</p>
+                    </div>
+                ) : (
+                    <div className="tp-teacher-grid">
+                        {filteredTeachers.map(teacher => (
+                            <article className="tp-teacher-card" key={teacher.id}>
+                                <div className="tp-card-top">
+                                    <div className="tp-avatar">{initials(teacher)}</div>
+                                    <span className={`tp-status ${(teacher.status || "active").toLowerCase()}`}>
+                                        {(teacher.status || "active").toLowerCase()}
+                                    </span>
+                                </div>
+
+                                <h3>{teacher.first_name} {teacher.second_name}</h3>
+                                <p className="tp-specialization">{teacher.specialization || "Specialization not provided"}</p>
+
+                                <div className="tp-card-divider" />
+
+                                <div className="tp-card-detail">
+                                    <span>ADMINISTRATION NUMBER</span>
+                                    <strong>{teacher.employee_number || "Not assigned"}</strong>
+                                </div>
+                                <div className="tp-card-detail">
+                                    <span>PHONE NUMBER</span>
+                                    <strong>{teacher.phone || "Not provided"}</strong>
+                                </div>
+                                <div className="tp-card-detail">
+                                    <span>EMAIL ADDRESS</span>
+                                    <strong>{teacher.email || "Not provided"}</strong>
+                                </div>
+                            </article>
+                        ))}
+                    </div>
+                )}
+            </section>
+        </main>
+    );
+}
