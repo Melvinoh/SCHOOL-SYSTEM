@@ -11,6 +11,7 @@ import { KnowledgeGraph } from "./knowledge-graph.js";
 import { KnowledgeVerifier } from "./knowledge-verifier.js";
 import { GraphAnswerer } from "./graph-answerer.js";
 import { KnowledgeGraphLearner } from "./knowledge-graph-learner.js";
+import { generalKnowledge } from "./general-knowledge.js";
 
 export class ScratchAgent {
     constructor(model = null, options = {}) {
@@ -37,6 +38,7 @@ export class ScratchAgent {
             maxDocuments: options.maxDocuments ?? 500,
             filePath: options.knowledgeBasePath
         });
+        this.builtInKnowledgePromise = null;
         this.knowledgeRetriever = new KnowledgeRetriever(
             this.knowledgeBase
         );
@@ -117,6 +119,48 @@ export class ScratchAgent {
 
     async ingestDocument(filePath) {
         return await this.documentIngestion.ingestFile(filePath);
+    }
+
+    async ensureBuiltInKnowledge() {
+        if (!this.builtInKnowledgePromise) {
+            this.builtInKnowledgePromise = (async () => {
+                await this.knowledgeBase.ready;
+
+                const existing = await this.knowledgeBase.list();
+                const existingTitles = new Set(
+                    existing.map(item => item.title.trim().toLowerCase())
+                );
+
+                let added = 0;
+
+                for (const item of generalKnowledge) {
+                    const title = item.title.trim().toLowerCase();
+
+                    if (existingTitles.has(title)) {
+                        continue;
+                    }
+
+                    await this.knowledgeBase.add(
+                        item.title,
+                        item.content
+                    );
+
+                    existingTitles.add(title);
+                    added++;
+                }
+
+                return {
+                    success: true,
+                    total: generalKnowledge.length,
+                    added
+                };
+            })().catch(error => {
+                this.builtInKnowledgePromise = null;
+                throw error;
+            });
+        }
+
+        return await this.builtInKnowledgePromise;
     }
 
     async retrieveKnowledge(query, limit = 5) {

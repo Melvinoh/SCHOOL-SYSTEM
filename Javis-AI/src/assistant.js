@@ -28,6 +28,8 @@ export class ScratchAssistant {
             };
         }
 
+        await this.agent.ensureBuiltInKnowledge();
+
         const learned = await this.agent.learnFromMessage(input);
 
         const selected = this.agent.toolSelector.select(input);
