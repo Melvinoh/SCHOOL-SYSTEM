@@ -1,0 +1,8 @@
+a transformer uses attention to process language.
+neural networks learn by adjusting their weights.
+javascript can be used to build machine learning systems.
+a language model predicts what comes next.
+training and validation measure different things.
+a tokenizer converts characters into numbers.
+good training data contains useful language patterns.
+scratch ai is an experimental language model.

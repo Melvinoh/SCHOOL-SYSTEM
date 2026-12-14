@@ -1,0 +1,149 @@
+export class ProgrammingResponder {
+    respond(message) {
+        const text = String(message).trim().toLowerCase();
+
+        if (/^(to )?code[.!?]*$/.test(text) ||
+            /^(i want to code|teach me coding|learn programming)[.!?]*$/.test(text)) {
+            return `I'd be happy to help you learn programming!
+
+We can start with these four technologies:
+
+1. HTML - builds the structure of web pages.
+2. CSS - controls colors, layouts and appearance.
+3. JavaScript - makes web pages interactive.
+4. Python - useful for backend development, automation and AI.
+
+Which one would you like to start with?`;
+        }
+
+        if (/\bhtml\b/.test(text)) {
+            return `HTML stands for HyperText Markup Language.
+
+It is the standard language used to structure web pages.
+
+HTML allows you to create:
+- Headings and paragraphs
+- Images and links
+- Buttons and forms
+- Tables and lists
+- Page sections
+
+Here is a simple HTML example:
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First Website</title>
+</head>
+<body>
+    <h1>Hello, World!</h1>
+    <p>I am learning HTML.</p>
+    <button>Click Me</button>
+</body>
+</html>
+
+Explanation:
+- <!DOCTYPE html> declares an HTML5 document.
+- <html> contains the entire page.
+- <head> contains page information.
+- <title> sets the browser tab title.
+- <body> contains visible page content.
+- <h1> creates a main heading.
+- <p> creates a paragraph.
+- <button> creates a button.
+
+HTML provides structure. CSS provides styling, and JavaScript provides behavior.`;
+        }
+
+        if (/\bcss\b|cascading style sheets|stylesheet/.test(text)) {
+            return `CSS stands for Cascading Style Sheets.
+
+CSS controls how HTML elements look on a web page.
+
+You can use CSS to control:
+- Colors and backgrounds
+- Fonts and text sizes
+- Spacing and borders
+- Flexbox and Grid layouts
+- Responsive designs
+
+Example:
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+}
+
+h1 {
+    color: blue;
+}
+
+button {
+    background: black;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+}
+
+CSS works together with HTML to create attractive websites.`;
+        }
+
+        if (/\bjavascript\b|\bjs\b/.test(text)) {
+            return `JavaScript is a programming language used to make websites interactive.
+
+It can:
+- Respond to button clicks
+- Validate forms
+- Update page content
+- Communicate with servers
+- Build applications and backend services
+
+Example:
+
+const button = document.querySelector("button");
+
+button.addEventListener("click", () => {
+    alert("Hello from JavaScript!");
+});
+
+JavaScript can run in browsers and, using Node.js, on servers.`;
+        }
+
+        if (/\bpython\b/.test(text)) {
+            return `Python is a general-purpose programming language known for its readable syntax.
+
+It is commonly used for:
+- Artificial intelligence and machine learning
+- Backend development
+- Automation
+- Data analysis
+- Cybersecurity tools
+
+Example:
+
+name = "SCRATCH-AI"
+
+print("Hello, " + name)
+
+Python uses indentation to organize code blocks.`;
+        }
+
+        if (/\b(website|web page|webpage)\b/.test(text) &&
+            /\b(create|build|make|code|develop)\b/.test(text)) {
+            return `To build a website, you generally need three technologies:
+
+1. HTML for the page structure.
+2. CSS for the design.
+3. JavaScript for interaction.
+
+You can put all three in one HTML file while learning.
+
+Tell me what kind of website you want to build, and we can create it step by step.`;
+        }
+
+        return null;
+    }
+}

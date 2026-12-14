@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101014">
+    <title>SCRATCH-AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>SCRATCH-AI</h2>
+                <span>Intelligence from scratch</span>
+            </div>
+        </div>
+
+        <button class="new-chat" id="newChat">
+            <span>＋</span> New conversation
+        </button>
+
+        <div class="side-heading">YOUR CONVERSATIONS</div>
+        <div class="chat-list" id="chatList"></div>
+
+        <div class="sidebar-bottom">
+            <div class="engine-status">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>Local AI Engine</strong>
+                    <small id="connectionStatus">Connecting...</small>
+                </div>
+            </div>
+            <div class="version">SCRATCH-AI · v1.0</div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <button class="icon-button menu-button" id="menuButton">☰</button>
+            <div class="mobile-brand">SCRATCH-AI</div>
+            <div class="topbar-right">
+                <span class="model-label">
+                    <span class="status-dot"></span>
+                    Local model
+                </span>
+            </div>
+        </header>
+
+        <section class="conversation" id="conversation">
+
+            <div class="welcome" id="welcome">
+                <div class="welcome-symbol">✳</div>
+                <p class="eyebrow">YOUR PERSONAL AI ENGINE</p>
+                <h1>Think beyond<br><span>the ordinary.</span></h1>
+                <p class="welcome-description">
+                    I'm SCRATCH-AI. Ask questions, explore ideas,
+                    and discover what your knowledge engine can do.
+                </p>
+
+                <div class="suggestions">
+                    <button class="suggestion" data-prompt="Explain how artificial intelligence works.">
+                        <span>✧</span>
+                        <strong>Explore AI</strong>
+                        <small>How does artificial intelligence work?</small>
+                    </button>
+
+                    <button class="suggestion" data-prompt="Explain how knowledge graphs work.">
+                        <span>⌘</span>
+                        <strong>Knowledge graphs</strong>
+                        <small>Understand connected information.</small>
+                    </button>
+
+                    <button class="suggestion" data-prompt="What is machine learning?">
+                        <span>◈</span>
+                        <strong>Machine learning</strong>
+                        <small>Explore how machines learn.</small>
+                    </button>
+
+                    <button class="suggestion" data-prompt="What can you do with your knowledge base?">
+                        <span>◎</span>
+                        <strong>Your capabilities</strong>
+                        <small>Discover the SCRATCH-AI engine.</small>
+                    </button>
+                </div>
+            </div>
+
+            <div class="messages" id="messages"></div>
+
+        </section>
+
+        <footer class="composer-area">
+            <form class="composer" id="chatForm">
+                <textarea
+                    id="messageInput"
+                    placeholder="Message SCRATCH-AI..."
+                    rows="1"
+                    autocomplete="off"
+                ></textarea>
+
+                <button type="submit" id="sendButton" aria-label="Send message">
+                    ↑
+                </button>
+            </form>
+
+            <p class="disclaimer">
+                SCRATCH-AI is experimental. Verify important information.
+            </p>
+        </footer>
+
+    </main>
+</div>
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

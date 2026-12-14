@@ -1,0 +1,251 @@
+const $ = id => document.getElementById(id);
+
+const STORAGE_KEY = "scratch-ai-conversations-v1";
+const THEME_KEY = "scratch-ai-theme-v1";
+
+let chats = loadChats();
+let currentChatId = null;
+let busy = false;
+
+function loadChats() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        return Array.isArray(saved) ? saved : [];
+    } catch {
+        return [];
+    }
+}
+
+function saveChats() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(chats));
+}
+
+function createChat() {
+    const chat = {
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+        title: "New chat",
+        messages: [],
+        createdAt: Date.now()
+    };
+
+    chats.unshift(chat);
+    currentChatId = chat.id;
+    saveChats();
+    render();
+    $("messageInput").focus();
+}
+
+function getCurrentChat() {
+    return chats.find(chat => chat.id === currentChatId);
+}
+
+function renderChatList() {
+    const list = $("chatList");
+    list.replaceChildren();
+
+    chats.forEach(chat => {
+        const item = document.createElement("div");
+        item.className = "chat-item" + (chat.id === currentChatId ? " active" : "");
+
+        const title = document.createElement("span");
+        title.className = "chat-title";
+        title.textContent = chat.title;
+
+        const remove = document.createElement("button");
+        remove.className = "delete-chat";
+        remove.textContent = "×";
+        remove.title = "Delete conversation";
+        remove.setAttribute("aria-label", "Delete conversation");
+        remove.addEventListener("click", event => {
+            event.stopPropagation();
+            deleteChat(chat.id);
+        });
+
+        item.append(title, remove);
+        item.addEventListener("click", () => {
+            currentChatId = chat.id;
+            render();
+            closeSidebar();
+        });
+
+        list.append(item);
+    });
+}
+
+function deleteChat(id) {
+    chats = chats.filter(chat => chat.id !== id);
+
+    if (currentChatId === id) {
+        currentChatId = chats[0]?.id || null;
+    }
+
+    saveChats();
+    render();
+}
+
+function renderMessages() {
+    const container = $("messages");
+    container.replaceChildren();
+
+    const chat = getCurrentChat();
+    const messages = chat?.messages || [];
+
+    $("welcome").classList.toggle("hidden", messages.length > 0);
+
+    messages.forEach(message => {
+        const row = document.createElement("div");
+        row.className = "message " + message.role;
+
+        if (message.role === "assistant") {
+            const avatar = document.createElement("div");
+            avatar.className = "assistant-avatar";
+            avatar.textContent = "S";
+            row.append(avatar);
+        }
+
+        const content = document.createElement("div");
+        content.className = "message-content";
+        content.textContent = message.content;
+        row.append(content);
+        container.append(row);
+    });
+
+    $("conversation").scrollTop = $("conversation").scrollHeight;
+}
+
+function render() {
+    renderChatList();
+    renderMessages();
+}
+
+function addMessage(role, content) {
+    const chat = getCurrentChat();
+    if (!chat) return;
+
+    chat.messages.push({ role, content });
+
+    if (role === "user" && chat.title === "New chat") {
+        chat.title = content.slice(0, 38) + (content.length > 38 ? "..." : "");
+    }
+
+    saveChats();
+    render();
+}
+
+async function sendMessage(text) {
+    const message = text.trim();
+    if (!message || busy) return;
+
+    if (!getCurrentChat()) createChat();
+
+    const chat = getCurrentChat();
+    const conversationId = chat.id;
+
+    addMessage("user", message);
+    $("messageInput").value = "";
+    resizeInput();
+
+    busy = true;
+    $("sendButton").disabled = true;
+    $("typing").classList.remove("hidden");
+    $("conversation").scrollTop = $("conversation").scrollHeight;
+
+    try {
+        const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                message,
+                conversationId
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || data.success === false) {
+            throw new Error(data.error || data.message || `Server error: ${response.status}`);
+        }
+
+        const answer = data.answer || data.response || "The assistant returned an empty response.";
+        addMessage("assistant", answer);
+
+    } catch (error) {
+        addMessage(
+            "assistant",
+            "I couldn't connect to the SCRATCH-AI backend.\n\n" +
+            "Please check that the server is running on port 3002 and try again.\n\n" +
+            "Details: " + error.message
+        );
+    } finally {
+        busy = false;
+        $("sendButton").disabled = false;
+        $("typing").classList.add("hidden");
+        $("messageInput").focus();
+    }
+}
+
+function resizeInput() {
+    const input = $("messageInput");
+    input.style.height = "auto";
+    input.style.height = Math.min(input.scrollHeight, 180) + "px";
+}
+
+function applyTheme(theme) {
+    document.body.classList.toggle("light", theme === "light");
+    $("themeIcon").textContent = theme === "light" ? "☾" : "☀";
+    $("themeLabel").textContent = theme === "light" ? "Dark mode" : "Light mode";
+    localStorage.setItem(THEME_KEY, theme);
+}
+
+function openSidebar() {
+    $("sidebar").classList.add("open");
+    $("sidebarOverlay").classList.add("show");
+}
+
+function closeSidebar() {
+    $("sidebar").classList.remove("open");
+    $("sidebarOverlay").classList.remove("show");
+}
+
+$("newChat").addEventListener("click", () => {
+    createChat();
+    closeSidebar();
+});
+
+$("chatForm").addEventListener("submit", event => {
+    event.preventDefault();
+    sendMessage($("messageInput").value);
+});
+
+$("messageInput").addEventListener("input", resizeInput);
+
+$("messageInput").addEventListener("keydown", event => {
+    if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        $("chatForm").requestSubmit();
+    }
+});
+
+$("themeToggle").addEventListener("click", () => {
+    applyTheme(document.body.classList.contains("light") ? "dark" : "light");
+});
+
+$("openSidebar").addEventListener("click", openSidebar);
+$("closeSidebar").addEventListener("click", closeSidebar);
+$("sidebarOverlay").addEventListener("click", closeSidebar);
+
+document.querySelectorAll(".suggestion").forEach(button => {
+    button.addEventListener("click", () => {
+        sendMessage(button.dataset.prompt);
+    });
+});
+
+applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+
+if (chats.length) {
+    currentChatId = chats[0].id;
+} else {
+    createChat();
+}
+
+render();

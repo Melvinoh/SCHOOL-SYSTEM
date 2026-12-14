@@ -1,0 +1,281 @@
+const $ = id => document.getElementById(id);
+
+let chats = JSON.parse(localStorage.getItem("scratchChats") || "[]");
+let currentChat = null;
+let sending = false;
+
+function saveChats() {
+    localStorage.setItem("scratchChats", JSON.stringify(chats));
+}
+
+function createChat() {
+    const chat = {
+        id: crypto.randomUUID(),
+        title: "New conversation",
+        messages: []
+    };
+
+    chats.unshift(chat);
+    currentChat = chat.id;
+
+    saveChats();
+    renderChatList();
+    renderMessages();
+
+    $("messageInput").focus();
+    closeSidebar();
+}
+
+function getCurrentChat() {
+    return chats.find(chat => chat.id === currentChat);
+}
+
+function renderChatList() {
+    $("chatList").replaceChildren();
+
+    chats.forEach(chat => {
+        const item = document.createElement("div");
+        item.className = "chat-item" +
+            (chat.id === currentChat ? " active" : "");
+
+        const title = document.createElement("span");
+        title.textContent = "◷  " + chat.title;
+
+        const remove = document.createElement("button");
+        remove.className = "delete-chat";
+        remove.textContent = "×";
+        remove.title = "Delete conversation";
+
+        remove.addEventListener("click", event => {
+            event.stopPropagation();
+
+            chats = chats.filter(c => c.id !== chat.id);
+
+            if (currentChat === chat.id) {
+                currentChat = null;
+            }
+
+            saveChats();
+            renderChatList();
+            renderMessages();
+        });
+
+        item.append(title, remove);
+
+        item.addEventListener("click", () => {
+            currentChat = chat.id;
+            renderChatList();
+            renderMessages();
+            closeSidebar();
+        });
+
+        $("chatList").appendChild(item);
+    });
+}
+
+function addMessage(role, content, source = null) {
+    const wrapper = document.createElement("div");
+    wrapper.className = `message ${role}`;
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = role === "user" ? "Y" : "S";
+
+    const body = document.createElement("div");
+    body.className = "message-content";
+
+    const name = document.createElement("div");
+    name.className = "message-role";
+    name.textContent = role === "user" ? "You" : "SCRATCH-AI";
+
+    const text = document.createElement("div");
+    text.textContent = content;
+
+    body.append(name, text);
+
+    if (source) {
+        const label = document.createElement("div");
+        label.className = "source-label";
+        label.textContent = "Source: " + source;
+        body.appendChild(label);
+    }
+
+    wrapper.append(avatar, body);
+    $("messages").appendChild(wrapper);
+
+    $("conversation").scrollTop =
+        $("conversation").scrollHeight;
+}
+
+function renderMessages() {
+    $("messages").replaceChildren();
+
+    const chat = getCurrentChat();
+    const welcome = $("welcome");
+
+    welcome.style.display =
+        chat && chat.messages.length ? "none" : "block";
+
+    if (!chat) return;
+
+    chat.messages.forEach(message => {
+        addMessage(
+            message.role,
+            message.content,
+            message.source
+        );
+    });
+}
+
+async function sendMessage(message) {
+    if (sending || !message.trim()) return;
+
+    if (!currentChat) createChat();
+
+    const chat = getCurrentChat();
+
+    chat.messages.push({
+        role: "user",
+        content: message
+    });
+
+    if (chat.messages.length === 1) {
+        chat.title = message.slice(0, 35);
+    }
+
+    saveChats();
+    renderChatList();
+    renderMessages();
+
+    sending = true;
+    $("sendButton").disabled = true;
+
+    const loading = document.createElement("div");
+    loading.className = "message assistant";
+    loading.id = "loadingMessage";
+    loading.innerHTML =
+        '<div class="avatar">S</div>' +
+        '<div class="message-content">SCRATCH-AI is thinking...</div>';
+
+    $("messages").appendChild(loading);
+
+    try {
+        const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message,
+                conversationId: currentChat
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.error || data.answer ||
+                "The AI server returned an error.");
+        }
+
+        const answer = data.answer || "No answer was returned.";
+
+        chat.messages.push({
+            role: "assistant",
+            content: answer,
+            source: data.source
+        });
+
+        saveChats();
+
+    } catch (error) {
+        chat.messages.push({
+            role: "assistant",
+            content: "Connection error: " + error.message +
+                "\n\nMake sure the SCRATCH-AI server is running."
+        });
+
+        saveChats();
+
+    } finally {
+        sending = false;
+        $("sendButton").disabled = false;
+        renderMessages();
+        renderChatList();
+    }
+}
+
+$("chatForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const input = $("messageInput");
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    input.value = "";
+    input.style.height = "auto";
+
+    sendMessage(message);
+});
+
+$("messageInput").addEventListener("input", event => {
+    event.target.style.height = "auto";
+    event.target.style.height =
+        Math.min(event.target.scrollHeight, 150) + "px";
+});
+
+$("messageInput").addEventListener("keydown", event => {
+    if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        $("chatForm").requestSubmit();
+    }
+});
+
+$("newChat").addEventListener("click", createChat);
+
+document.querySelectorAll(".suggestion").forEach(button => {
+    button.addEventListener("click", () => {
+        sendMessage(button.dataset.prompt);
+    });
+});
+
+function closeSidebar() {
+    $("sidebar").classList.remove("open");
+    $("mobileOverlay").classList.remove("visible");
+}
+
+$("menuButton").addEventListener("click", () => {
+    $("sidebar").classList.toggle("open");
+    $("mobileOverlay").classList.toggle("visible");
+});
+
+$("mobileOverlay").addEventListener("click", closeSidebar);
+
+async function checkConnection() {
+    try {
+        const response = await fetch("/api/health");
+        const data = await response.json();
+
+        $("connectionStatus").textContent =
+            data.success ? "Engine available" : "Engine unavailable";
+
+        document.querySelectorAll(".status-dot").forEach(dot => {
+            dot.style.background =
+                data.success ? "#4ade80" : "#f87171";
+        });
+
+    } catch {
+        $("connectionStatus").textContent = "Server offline";
+    }
+}
+
+renderChatList();
+
+if (chats.length > 0) {
+    currentChat = chats[0].id;
+}
+
+renderChatList();
+renderMessages();
+checkConnection();

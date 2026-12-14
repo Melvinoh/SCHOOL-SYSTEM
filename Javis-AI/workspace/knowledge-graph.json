@@ -1,0 +1,69 @@
+{
+  "nodes": [
+    {
+      "id": "node_1794131185696_m42rex",
+      "name": "JavaScript",
+      "type": "concept",
+      "description": "",
+      "createdAt": "2026-11-08T09:46:25.696Z"
+    },
+    {
+      "id": "node_1794131185698_nbw7bq",
+      "name": "programming language used to build interactive websites",
+      "type": "concept",
+      "description": "",
+      "createdAt": "2026-11-08T09:46:25.698Z"
+    },
+    {
+      "id": "node_1794131190124_63ra5q",
+      "name": "A closure keeps access to those variables even after the outer function",
+      "type": "concept",
+      "description": "",
+      "createdAt": "2026-11-08T09:46:30.124Z"
+    },
+    {
+      "id": "node_1794131190125_pajqa5",
+      "name": "finished",
+      "type": "concept",
+      "description": "",
+      "createdAt": "2026-11-08T09:46:30.125Z"
+    },
+    {
+      "id": "node_1794135623756_9x6fpp",
+      "name": "A closure is created when a function is defined inside another function and",
+      "type": "concept",
+      "description": "",
+      "createdAt": "2026-11-08T11:00:23.756Z"
+    },
+    {
+      "id": "node_1794135623758_l9co11",
+      "name": "variables from the outer function",
+      "type": "concept",
+      "description": "",
+      "createdAt": "2026-11-08T11:00:23.758Z"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_1794131185699_nsjscu",
+      "from": "node_1794131185696_m42rex",
+      "to": "node_1794131185698_nbw7bq",
+      "relation": "is a",
+      "createdAt": "2026-11-08T09:46:25.699Z"
+    },
+    {
+      "id": "edge_1794131190127_3rep8c",
+      "from": "node_1794131190124_63ra5q",
+      "to": "node_1794131190125_pajqa5",
+      "relation": "has",
+      "createdAt": "2026-11-08T09:46:30.127Z"
+    },
+    {
+      "id": "edge_1794135623761_8sjmaf",
+      "from": "node_1794135623756_9x6fpp",
+      "to": "node_1794135623758_l9co11",
+      "relation": "uses",
+      "createdAt": "2026-11-08T11:00:23.761Z"
+    }
+  ]
+}

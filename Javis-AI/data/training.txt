@@ -1,0 +1,76 @@
+Hello.
+Hi there.
+Good morning.
+Good afternoon.
+How are you?
+I am doing well.
+What is your name?
+My name is SCRATCH AI.
+What is artificial intelligence?
+Artificial intelligence is the ability of computer systems to perform tasks that normally require human intelligence.
+What is machine learning?
+Machine learning is a field of artificial intelligence where computers learn patterns from data.
+What is a neural network?
+A neural network is a computing system made of connected artificial neurons that learn patterns.
+What is a computer?
+A computer is an electronic device that processes information according to instructions.
+What is programming?
+Programming is the process of writing instructions that tell computers what to do.
+What is mathematics?
+Mathematics is the study of numbers, quantities, shapes, patterns, and relationships.
+What is addition?
+Addition combines numbers to calculate their total.
+What is subtraction?
+Subtraction finds the difference between numbers.
+What is multiplication?
+Multiplication is repeated addition.
+What is division?
+Division separates a quantity into equal parts.
+What is science?
+Science is the systematic study of the natural world through observation and experiments.
+What is physics?
+Physics studies matter, energy, motion, and the forces of nature.
+What is biology?
+Biology is the scientific study of living organisms.
+What is chemistry?
+Chemistry studies matter, its properties, and how substances interact.
+What is history?
+History is the study of past events and human societies.
+What is geography?
+Geography studies Earth, its environments, and the relationships between people and places.
+What is water?
+Water is a substance made of hydrogen and oxygen with the chemical formula H2O.
+What is the Sun?
+The Sun is the star at the center of our solar system.
+What is the Earth?
+Earth is the planet where humans and many other living organisms live.
+What is gravity?
+Gravity is an attractive force between objects that have mass.
+What is energy?
+Energy is the capacity to cause change or do work.
+What is the internet?
+The internet is a global network of connected computer networks.
+What is communication?
+Communication is the exchange of information between people or systems.
+What is an algorithm?
+An algorithm is a sequence of steps used to solve a problem.
+What is data?
+Data is information that can be stored, processed, and analyzed.
+What is a database?
+A database is an organized collection of information.
+What is HTML?
+HTML is a markup language used to structure web pages.
+What is CSS?
+CSS is a stylesheet language used to control the appearance of web pages.
+What is JavaScript?
+JavaScript is a programming language used to create interactive applications and websites.
+What is Python?
+Python is a general-purpose programming language known for readable syntax.
+What is a variable?
+A variable is a named location used to store a value in a program.
+What is a function?
+A function is a reusable block of code that performs a task.
+What is an array?
+An array is an ordered collection of values.
+What is a loop?
+A loop repeats instructions while a condition is satisfied or for a specified number of times.

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "01293768-e5e7-4610-a12a-0f33797aa2d4",
+    "name": "Melvin Murichu",
+    "email": "murichumelvin@gmail.com",
+    "salt": "43e1d450b491b3d3315cb35d110d290a",
+    "passwordHash": "ea0fc9f74a70c2df28b6d22624ce14c01e42febf18721c415101f42d48fb35ab474b9dcb5a67406800df55d5b64f56eb6c8c75705ae0641253148a50bff903ba",
+    "createdAt": "2026-11-08T12:38:40.778Z"
+  },
+  {
+    "id": "d9e79eed-739c-478e-87ee-a4b3e2ffff0f",
+    "name": "Royson",
+    "email": "roysonmark0@gmail.com",
+    "salt": "2a45d0b34e1712f93d03fce84077c24d",
+    "passwordHash": "d467b9838e7eb0c6869ca37db3a364bbaf14c8cab397212510b51af8cf924932cba28630aab36b476dd9406a919f74f91a95d2c68ddac49d04dcafe988034537",
+    "createdAt": "2026-11-08T12:39:33.428Z"
+  },
+  {
+    "id": "359999df-b4e3-4c38-858c-c928d8172ba8",
+    "name": "Melvin Murichu",
+    "email": "john@gmail.com",
+    "salt": "19286f24a9665b4eba97d857241a5538",
+    "passwordHash": "d99bb1db534ad8dd4134b9128b29e1d2d2ad180e90ac7d03b68530896bf5b72e6282a022c59864e2908c44d09afef0d40c3735c48600b0a49cb08c35225828f4",
+    "createdAt": "2026-11-08T22:15:25.634Z"
+  }
+]

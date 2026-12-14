@@ -1,0 +1,22 @@
+[
+  {
+    "role": "user",
+    "content": "Explain JavaScript closures",
+    "timestamp": 1797260359084
+  },
+  {
+    "role": "assistant",
+    "content": "DOCUMENT EVIDENCE:\nJavaScript closures allow functions to remember variables from their outer scope.\n\nJavaScript arrays store collections of values.",
+    "timestamp": 1797260359097
+  },
+  {
+    "role": "user",
+    "content": "hello",
+    "timestamp": 1797260399532
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "timestamp": 1797260399543
+  }
+]

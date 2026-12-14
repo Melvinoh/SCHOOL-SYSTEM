@@ -1,0 +1,8 @@
+hello world.
+scratch ai is learning.
+scratch ai is built with javascript.
+a transformer learns patterns in text.
+language models predict the next character.
+training improves model parameters.
+hello scratch ai.
+javascript is a programming language.

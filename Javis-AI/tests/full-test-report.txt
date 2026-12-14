@@ -1,0 +1,1305 @@
+SCRATCH-AI AGENT INGESTION TEST
+
+Agent document ingestion: PASS
+Agent knowledge retrieval: PASS
+Agent ingestion test cleanup: PASS
+
+AGENT INGESTION TEST: PASS
+SCRATCH-AI AGENT PERSISTENT MEMORY TEST
+
+Memory saving: PASS
+Context retrieval: PASS
+Memory persistence: PASS
+Memory clearing: PASS
+
+AGENT PERSISTENT MEMORY TEST: PASS
+SCRATCH-AI AGENT TEST
+Tokenizer trained!
+Vocabulary size: 99
+
+Testing conversation memory...
+Memory entries: 2
+
+Testing task management...
+Task completed: true
+
+Testing response generation...
+Agent response: u>^u^>^^;u
+
+SCRATCH-AI AGENT TEST: PASS
+SCRATCH-AI AGENT TOOLS TEST
+Calculation: 100
+Time: 2026-11-08T11:56:18.597Z
+Files: [
+  'demo.txt',
+  'documents',
+  'knowledge-graph.json',
+  'knowledge.json',
+  'memory.json',
+  'test.txt'
+]
+Approval required: true
+
+AGENT TOOLS TEST: PASS
+SCRATCH-AI ANSWER BUILDER TEST
+
+Answer construction: PASS
+Duplicate removal: PASS
+Passage filtering: PASS
+Source tracking: PASS
+Unknown-answer protection: PASS
+
+ANSWER BUILDER TEST: PASS
+SCRATCH-AI ASSISTANT KNOWLEDGE TEST
+
+Knowledge storage: PASS
+Knowledge search: PASS
+Assistant knowledge integration: PASS
+Knowledge cleanup: PASS
+
+ASSISTANT KNOWLEDGE TEST: PASS
+SCRATCH-AI UNIFIED ASSISTANT TEST
+
+Memory integration: PASS
+Tool integration: PASS
+Tool approval protection: PASS
+
+UNIFIED ASSISTANT TEST: PASS
+SCRATCH-AI SELF-ATTENTION TEST
+
+Input embeddings:
+[
+  [ 0.2, 0.4, 0.1, 0.8 ],
+  [ 0.5, 0.3, 0.7, 0.2 ],
+  [ 0.9, 0.1, 0.4, 0.6 ]
+]
+
+Attention weights:
+Position 0: [ '1.0000', '0.0000', '0.0000' ]
+Position 1: [ '0.5077', '0.4923', '0.0000' ]
+Position 2: [ '0.2949', '0.3503', '0.3548' ]
+
+Attention output:
+[ '0.0322', '0.4861', '0.1631', '0.3983' ]
+[ '-0.1676', '0.5403', '0.5769', '0.2778' ]
+[ '-0.2761', '0.7345', '0.6987', '0.2607' ]
+
+Checking attention probabilities:
+Position 0 sum: 1.0000
+Position 1 sum: 1.0000
+Position 2 sum: 1.0000
+
+Checking causal masking:
+PASS: Future positions are masked.
+SCRATCH-AI CONFIDENCE TEST
+
+High confidence: PASS
+Medium confidence: PASS
+Low confidence: PASS
+Unknown-answer protection: PASS
+
+CONFIDENCE TEST: PASS
+SCRATCH-AI CONTRADICTION TEST
+
+Opposite statements: PASS
+Agreement recognition: PASS
+Multiple document conflict detection: PASS
+Conflict source tracking: PASS
+
+CONTRADICTION TEST: PASS
+SCRATCH-AI CONVERSATION CONTEXT TEST
+
+Initial topic retrieval: PASS
+Follow-up topic resolution: PASS
+Follow-up knowledge retrieval: PASS
+Topic retention: PASS
+Context clearing: PASS
+
+CONVERSATION CONTEXT TEST: PASS
+SCRATCH-AI FOLLOW-UP EXPANSION TEST
+
+Give me an example.: PASS
+Why is that important?: PASS
+Explain it further.: PASS
+What does it remember?: PASS
+How does it work?: PASS
+Topic preservation: PASS
+
+FOLLOW-UP EXPANSION TEST: PASS
+SCRATCH-AI DOCUMENT INGESTION TEST
+
+Markdown reading: PASS
+Knowledge Base storage: PASS
+Workspace security: PASS
+
+DOCUMENT INGESTION TEST: PASS
+Tokenizer trained!
+Vocabulary size: 99
+Original text:
+Hello
+
+Token IDs:
+[ 34, 5, 12, 12, 15 ]
+
+Embedding vectors:
+Token 34: [
+  -0.01713137003823331,
+  0.016812668991950577,
+  0.0990176678784956,
+  0.09947895001906548
+]
+Token 5: [
+  0.007302535754931606,
+  0.007499159310754622,
+  -0.09310307427575376,
+  -0.07736893615317426
+]
+Token 12: [
+  0.07078612081549777,
+  0.022646585340910644,
+  -0.06307493661138511,
+  0.080056889892917
+]
+Token 12: [
+  0.07078612081549777,
+  0.022646585340910644,
+  -0.06307493661138511,
+  0.080056889892917
+]
+Token 15: [
+  -0.07532301330843966,
+  -0.046251690663112126,
+  0.08778480692104684,
+  0.03771603152563019
+]
+
+Embedding dimensions:
+4
+SCRATCH-AI ENTITY EXTRACTION TEST
+
+Entity extraction: PASS
+Relationship extraction: PASS
+Relationship identification: PASS
+Duplicate relationship prevention: PASS
+Empty input protection: PASS
+
+ENTITY EXTRACTOR TEST: PASS
+SCRATCH-AI EVIDENCE FORMATTER TEST
+
+Normal answer formatting: PASS
+Conflict warning: PASS
+Conflict source attribution: PASS
+Evidence verification advice: PASS
+
+EVIDENCE FORMATTER TEST: PASS
+SCRATCH-AI FFN BACKPROPAGATION TEST
+
+Calculating gradients...
+Input gradients: 2
+W1 gradient dimensions: 4 x 8
+W2 gradient dimensions: 8 x 4
+
+Weights updated successfully.
+FFN BACKPROPAGATION TEST: PASS
+SCRATCH AI FEED-FORWARD GRADIENT TEST
+W1 gradient [0][0]: PASS
+W1 gradient [0][1]: PASS
+W1 gradient [0][2]: PASS
+W1 gradient [0][3]: PASS
+W1 gradient [1][0]: PASS
+W1 gradient [1][1]: PASS
+W1 gradient [1][2]: PASS
+W1 gradient [1][3]: PASS
+W1 gradient [2][0]: PASS
+W1 gradient [2][1]: PASS
+W1 gradient [2][2]: PASS
+W1 gradient [2][3]: PASS
+W2 gradient [0][0]: PASS
+W2 gradient [0][1]: PASS
+W2 gradient [0][2]: PASS
+W2 gradient [1][0]: PASS
+W2 gradient [1][1]: PASS
+W2 gradient [1][2]: PASS
+W2 gradient [2][0]: PASS
+W2 gradient [2][1]: PASS
+W2 gradient [2][2]: PASS
+W2 gradient [3][0]: PASS
+W2 gradient [3][1]: PASS
+W2 gradient [3][2]: PASS
+b1 gradient [0]: PASS
+b1 gradient [1]: PASS
+b1 gradient [2]: PASS
+b1 gradient [3]: PASS
+b2 gradient [0]: PASS
+b2 gradient [1]: PASS
+b2 gradient [2]: PASS
+Input gradient [0][0]: PASS
+Input gradient [0][1]: PASS
+Input gradient [0][2]: PASS
+Input gradient [1][0]: PASS
+Input gradient [1][1]: PASS
+Input gradient [1][2]: PASS
+
+FEED-FORWARD GRADIENT TEST: PASS
+SCRATCH-AI FEED-FORWARD NETWORK
+
+Input:
+[
+  [ 0.2, 0.4, 0.1, 0.8 ],
+  [ 0.5, 0.3, 0.7, 0.2 ],
+  [ 0.9, 0.1, 0.4, 0.6 ]
+]
+
+Hidden layer output:
+[
+  '0.0000', '0.1431',
+  '0.0000', '0.0000',
+  '0.0000', '0.3277',
+  '0.1968', '0.0000'
+]
+[
+  '0.0000', '0.2848',
+  '0.2444', '0.5156',
+  '0.5380', '0.0043',
+  '0.1540', '0.0000'
+]
+[
+  '0.0000', '0.4278',
+  '0.1668', '0.4644',
+  '0.2365', '0.0000',
+  '0.2765', '0.0000'
+]
+
+Final output:
+[ '-0.0932', '-0.1257', '0.3027', '0.2928' ]
+[ '-0.0459', '0.0063', '-0.0869', '0.4731' ]
+[ '-0.3306', '-0.0042', '0.1820', '0.4545' ]
+
+Output shape check:
+PASS
+
+Numerical values check:
+PASS
+SCRATCH-AI FOLDER INGESTION TEST
+
+Documents found: 3
+Documents imported: 3
+Documents skipped: 0
+Recursive folder scanning: PASS
+Knowledge retrieval: PASS
+Nested folder ingestion: PASS
+Repeated import skipped: 3
+Duplicate prevention: PASS
+
+FOLDER INGESTION TEST: PASS
+SCRATCH AI FULL TRANSFORMER TRAINING TEST
+Tokenizer trained!
+Vocabulary size: 99
+Language engine initialization: PASS
+Sequence training: PASS
+Transformer layer 1 updates: PASS
+Transformer layer 2 updates: PASS
+Token embedding updates: PASS
+Language model head updates: PASS
+Training loss calculation: PASS
+Final loss: 4.5289
+
+SCRATCH AI FULL TRANSFORMER TRAINING TEST: PASS
+INITIALIZING SCRATCH-AI
+Tokenizer trained!
+Vocabulary size: 99
+
+Prompt: hello
+
+Generated text:
+hellos~t
+
+GENERATION TEST: PASS
+SCRATCH-AI GRAPH ANSWERER TEST
+
+Knowledge lookup: PASS
+Connected fact generation: PASS
+Readable answer generation: PASS
+Multi-step knowledge answering: PASS
+Unknown knowledge protection: PASS
+Disconnected entity handling: PASS
+
+GRAPH ANSWERER TEST: PASS
+SCRATCH-AI GRAPH CONTEXT TEST
+
+Initial graph question: PASS
+Graph topic memory: PASS
+Pronoun-based follow-up: PASS
+Contextual graph reasoning: PASS
+
+GRAPH CONTEXT TEST: PASS
+SCRATCH-AI GRAPH-ENABLED ASSISTANT TEST
+
+Assistant graph learning: PASS
+Relationship integration: PASS
+Graph-based question answering: PASS
+Readable graph answers: PASS
+Persistent assistant knowledge: PASS
+
+GRAPH-ENABLED ASSISTANT TEST: PASS
+SCRATCH-AI GRAPH EXPLORER TEST
+
+Starting entity detection: PASS
+Multi-step traversal: PASS
+Direct relationship traversal: PASS
+Relationship path tracking: PASS
+Traversal depth control: PASS
+Unknown entity protection: PASS
+Invalid depth protection: PASS
+
+GRAPH EXPLORER TEST: PASS
+SCRATCH-AI GRAPH INFERENCE TEST
+
+Knowledge preparation: PASS
+Entity inference: PASS
+Indirect relationship discovery: PASS
+Evidence path preservation: PASS
+Direct fact exclusion: PASS
+Inference explanation: PASS
+
+GRAPH INFERENCE TEST: PASS
+SCRATCH-AI INFERENCE INTEGRATION TEST
+
+Knowledge graph preparation: PASS
+Assistant inference access: PASS
+Indirect knowledge discovery: PASS
+Inference response integration: PASS
+Inference answer generation: PASS
+Inference labels preserved: PASS
+
+GRAPH INTEGRATION INFERENCE TEST: PASS
+SCRATCH-AI MULTI-HOP REASONING TEST
+
+Knowledge chain creation: PASS
+Three-step connection discovery: PASS
+Relationship path reconstruction: PASS
+Multi-hop answer generation: PASS
+Assistant reasoning integration: PASS
+
+MULTI-HOP REASONING TEST: PASS
+SCRATCH AI INVALID CHECKPOINT TEST
+
+Invalid checkpoint format rejected: PASS
+Unsupported checkpoint version rejected: PASS
+Corrupted JSON rejected: PASS
+
+SCRATCH AI INVALID CHECKPOINT TEST: PASS
+SCRATCH-AI KNOWLEDGE BASE TEST
+
+Document storage: PASS
+Duplicate prevention: PASS
+Knowledge search: PASS
+Persistent storage: PASS
+Document deletion: PASS
+
+KNOWLEDGE BASE TEST: PASS
+SCRATCH-AI KNOWLEDGE GRAPH LEARNER TEST
+
+Automatic entity storage: PASS
+Automatic relationship storage: PASS
+Knowledge graph recall: PASS
+Repeated learning protection: PASS
+Unknown entity protection: PASS
+Persistent learning: PASS
+
+KNOWLEDGE GRAPH LEARNER TEST: PASS
+SCRATCH-AI KNOWLEDGE GRAPH TEST
+
+Entity creation: PASS
+Duplicate prevention: PASS
+Relationship creation: PASS
+Relationship retrieval: PASS
+Entity search: PASS
+Persistent graph storage: PASS
+Graph structure: PASS
+
+KNOWLEDGE GRAPH TEST: PASS
+Direct fact collection: PASS
+Contradiction detection: PASS
+Conflict status: PASS
+Inference classification: PASS
+Unverified information handling: PASS
+
+KNOWLEDGE VERIFIER TEST: PASS
+SCRATCH LANGUAGE ENGINE TEST
+Tokenizer trained!
+Vocabulary size: 99
+Tokenizer and vocabulary: PASS
+Embedding and positional encoding: PASS
+Transformer processing: PASS
+Language model prediction: PASS
+Text generation pipeline: PASS
+
+SCRATCH LANGUAGE ENGINE TEST: PASS
+SCRATCH AI LANGUAGE MODEL GRADIENT TEST
+Weight gradient [0][0]: PASS
+  Analytical: 0.12741754
+  Numerical:  0.12741754
+  Difference: 2.933e-12
+Weight gradient [0][1]: PASS
+  Analytical: 0.08498454
+  Numerical:  0.08498454
+  Difference: 3.202e-12
+Weight gradient [0][2]: PASS
+  Analytical: -0.30273206
+  Numerical:  -0.30273206
+  Difference: 4.387e-12
+Weight gradient [0][3]: PASS
+  Analytical: 0.09032998
+  Numerical:  0.09032998
+  Difference: 4.656e-12
+Weight gradient [1][0]: PASS
+  Analytical: -0.09556315
+  Numerical:  -0.09556315
+  Difference: 7.751e-12
+Weight gradient [1][1]: PASS
+  Analytical: -0.06373841
+  Numerical:  -0.06373841
+  Difference: 1.148e-11
+Weight gradient [1][2]: PASS
+  Analytical: 0.22704905
+  Numerical:  0.22704905
+  Difference: 2.261e-12
+Weight gradient [1][3]: PASS
+  Analytical: -0.06774748
+  Numerical:  -0.06774748
+  Difference: 1.182e-11
+Weight gradient [2][0]: PASS
+  Analytical: 0.22298069
+  Numerical:  0.22298069
+  Difference: 4.192e-13
+Weight gradient [2][1]: PASS
+  Analytical: 0.14872295
+  Numerical:  0.14872295
+  Difference: 2.827e-12
+Weight gradient [2][2]: PASS
+  Analytical: -0.52978111
+  Numerical:  -0.52978111
+  Difference: 2.126e-12
+Weight gradient [2][3]: PASS
+  Analytical: 0.15807746
+  Numerical:  0.15807746
+  Difference: 5.372e-12
+Bias gradient [0]: PASS
+  Analytical: 0.31854385
+  Numerical:  0.31854385
+  Difference: 1.487e-11
+Bias gradient [1]: PASS
+  Analytical: 0.21246136
+  Numerical:  0.21246136
+  Difference: 2.453e-12
+Bias gradient [2]: PASS
+  Analytical: -0.75683016
+  Numerical:  -0.75683016
+  Difference: 1.351e-13
+Bias gradient [3]: PASS
+  Analytical: 0.22582495
+  Numerical:  0.22582495
+  Difference: 6.088e-12
+Input gradient [0]: PASS
+  Analytical: -0.22719220
+  Numerical:  -0.22719220
+  Difference: 5.296e-13
+Input gradient [1]: PASS
+  Analytical: 0.13813590
+  Numerical:  0.13813590
+  Difference: 1.193e-12
+Input gradient [2]: PASS
+  Analytical: 0.23737054
+  Numerical:  0.23737054
+  Difference: 2.814e-12
+
+LANGUAGE MODEL GRADIENT TEST: PASS
+SCRATCH-AI LANGUAGE MODEL HEAD
+
+Position 0
+Predicted token ID: 2
+Probability sum: 1.0000
+
+Position 1
+Predicted token ID: 5
+Probability sum: 1.0000
+
+Test: PASS
+SCRATCH AI LAYER NORMALIZATION GRADIENT TEST
+Gamma gradient [0]: PASS
+Gamma gradient [1]: PASS
+Gamma gradient [2]: PASS
+Beta gradient [0]: PASS
+Beta gradient [1]: PASS
+Beta gradient [2]: PASS
+Input gradient [0][0]: PASS
+Input gradient [0][1]: PASS
+Input gradient [0][2]: PASS
+Input gradient [1][0]: PASS
+Input gradient [1][1]: PASS
+Input gradient [1][2]: PASS
+
+LAYER NORMALIZATION GRADIENT TEST: PASS
+LAYER NORMALIZATION TRAINING TEST
+Forward propagation: PASS
+Backward propagation: PASS
+Trainable gamma and beta: PASS
+Residual connection: PASS
+
+LAYER NORMALIZATION TRAINING TEST: PASS
+SCRATCH-AI LEARNING TEST
+
+Fact extraction: PASS
+Duplicate prevention: PASS
+JavaScript recall: PASS
+Project recall: PASS
+
+LEARNING TEST: PASS
+Matrix A:
+1.00  2.00
+3.00  4.00
+
+Matrix B:
+5.00  6.00
+7.00  8.00
+
+Multiplication A x B:
+19.00  22.00
+43.00  50.00
+
+Transpose of A:
+1.00  3.00
+2.00  4.00
+SCRATCH-AI MEMORY TEST
+
+Conversation memory:
+user: Hello
+assistant: Hello there
+user: My project is SCRATCH-AI
+
+Generated context:
+assistant: Hello there
+user: My project is SCRATCH-AI
+assistant: Nice project!
+user: What is my project?
+
+MEMORY TEST: PASS
+SCRATCH AI MODEL CHECKPOINT TEST
+
+Tokenizer trained!
+Vocabulary size: 99
+Original model initialized: PASS
+Checkpoint saved: PASS
+Checkpoint loaded: PASS
+Tokenizer vocabulary restored: PASS
+All model parameters restored: PASS
+Predictions identical after restoration: PASS
+Text generation identical: PASS
+
+SCRATCH AI MODEL CHECKPOINT TEST: PASS
+SCRATCH-AI MULTI-DOCUMENT REASONING TEST
+
+Evidence synthesis: PASS
+Multiple document integration: PASS
+Multi-document detection: PASS
+Evidence grouping: PASS
+Duplicate removal: PASS
+Source preservation: PASS
+Empty evidence protection: PASS
+
+MULTI-DOCUMENT REASONING TEST: PASS
+SCRATCH AI MULTI-HEAD ATTENTION GRADIENT TEST
+Output weight [0][0]: PASS
+Output weight [0][1]: PASS
+Output weight [0][2]: PASS
+Output weight [0][3]: PASS
+Output weight [1][0]: PASS
+Output weight [1][1]: PASS
+Output weight [1][2]: PASS
+Output weight [1][3]: PASS
+Output weight [2][0]: PASS
+Output weight [2][1]: PASS
+Output weight [2][2]: PASS
+Output weight [2][3]: PASS
+Output weight [3][0]: PASS
+Output weight [3][1]: PASS
+Output weight [3][2]: PASS
+Output weight [3][3]: PASS
+Head 0 Wq [0][0]: PASS
+Head 0 Wq [0][1]: PASS
+Head 0 Wq [1][0]: PASS
+Head 0 Wq [1][1]: PASS
+Head 0 Wq [2][0]: PASS
+Head 0 Wq [2][1]: PASS
+Head 0 Wq [3][0]: PASS
+Head 0 Wq [3][1]: PASS
+Head 0 Wk [0][0]: PASS
+Head 0 Wk [0][1]: PASS
+Head 0 Wk [1][0]: PASS
+Head 0 Wk [1][1]: PASS
+Head 0 Wk [2][0]: PASS
+Head 0 Wk [2][1]: PASS
+Head 0 Wk [3][0]: PASS
+Head 0 Wk [3][1]: PASS
+Head 0 Wv [0][0]: PASS
+Head 0 Wv [0][1]: PASS
+Head 0 Wv [1][0]: PASS
+Head 0 Wv [1][1]: PASS
+Head 0 Wv [2][0]: PASS
+Head 0 Wv [2][1]: PASS
+Head 0 Wv [3][0]: PASS
+Head 0 Wv [3][1]: PASS
+Head 1 Wq [0][0]: PASS
+Head 1 Wq [0][1]: PASS
+Head 1 Wq [1][0]: PASS
+Head 1 Wq [1][1]: PASS
+Head 1 Wq [2][0]: PASS
+Head 1 Wq [2][1]: PASS
+Head 1 Wq [3][0]: PASS
+Head 1 Wq [3][1]: PASS
+Head 1 Wk [0][0]: PASS
+Head 1 Wk [0][1]: PASS
+Head 1 Wk [1][0]: PASS
+Head 1 Wk [1][1]: PASS
+Head 1 Wk [2][0]: PASS
+Head 1 Wk [2][1]: PASS
+Head 1 Wk [3][0]: PASS
+Head 1 Wk [3][1]: PASS
+Head 1 Wv [0][0]: PASS
+Head 1 Wv [0][1]: PASS
+Head 1 Wv [1][0]: PASS
+Head 1 Wv [1][1]: PASS
+Head 1 Wv [2][0]: PASS
+Head 1 Wv [2][1]: PASS
+Head 1 Wv [3][0]: PASS
+Head 1 Wv [3][1]: PASS
+Input gradient [0][0]: PASS
+Input gradient [0][1]: PASS
+Input gradient [0][2]: PASS
+Input gradient [0][3]: PASS
+Input gradient [1][0]: PASS
+Input gradient [1][1]: PASS
+Input gradient [1][2]: PASS
+Input gradient [1][3]: PASS
+
+MULTI-HEAD ATTENTION GRADIENT TEST: PASS
+MULTI-HEAD ATTENTION TRAINING TEST
+Multi-head forward propagation: PASS
+Multi-head gradient propagation: PASS
+Output projection updates: PASS
+Individual attention head updates: PASS
+
+MULTI-HEAD ATTENTION TRAINING TEST: PASS
+SCRATCH-AI MULTI-HEAD ATTENTION
+
+Number of heads:
+2
+
+Head size:
+2
+
+Attention weights:
+
+HEAD 1
+Position 0: [ '1.0000', '0.0000', '0.0000' ]
+Position 1: [ '0.4992', '0.5008', '0.0000' ]
+Position 2: [ '0.3614', '0.3219', '0.3167' ]
+
+HEAD 2
+Position 0: [ '1.0000', '0.0000', '0.0000' ]
+Position 1: [ '0.4734', '0.5266', '0.0000' ]
+Position 2: [ '0.4010', '0.3193', '0.2797' ]
+
+Combined head output:
+[ '-0.6188', '-0.1117', '-1.0509', '0.3139' ]
+[ '-0.6041', '-0.2617', '-1.1942', '-0.2978' ]
+[ '-0.6528', '-0.3586', '-1.2703', '-0.3199' ]
+
+Final projected output:
+[ '-0.2518', '1.2054', '0.5530', '-0.8818' ]
+[ '-0.5857', '1.3009', '0.6764', '-0.6331' ]
+[ '-0.6182', '1.4547', '0.6837', '-0.7143' ]
+
+Output shape check:
+PASS
+
+Causal masking check:
+PASS
+Inputs: [ 2, 3 ]
+Weights: [ 0.09811062510926116, -0.7887911548258655 ]
+Bias: 0
+Neuron output: 0
+SCRATCH-AI BACKPROPAGATION TEST
+
+Calculating gradients...
+Loss: 1.9249
+Input gradient: [
+  0.28525310596119247,
+  -0.5932387841773973,
+  0.6689913759500055,
+  -0.8564900865042834
+]
+Weight gradient dimensions: 4 x 6
+Bias gradient size: 6
+
+BACKPROPAGATION TEST: PASS
+SCRATCH-AI PERSISTENT MEMORY TEST
+
+Saved memory:
+user: Hello
+assistant: Hello there
+user: My project is SCRATCH-AI
+
+Recovered after restart:
+assistant: Hello there
+user: My project is SCRATCH-AI
+assistant: Nice project!
+
+Recovered context:
+assistant: Hello there
+user: My project is SCRATCH-AI
+assistant: Nice project!
+user: What is my project?
+assistant:
+
+PERSISTENT MEMORY TEST: PASS
+SCRATCH-AI TASK PLANNER TEST
+
+Goal: Build a JavaScript AI chatbot
+
+Generated steps:
+1. Understand the project requirements
+2. Design the project structure
+3. Implement the required components
+4. Test the implementation
+5. Review and improve the result
+
+Executing plan...
+Working on: Understand the project requirements
+Progress: 20%
+Working on: Design the project structure
+Progress: 40%
+Working on: Implement the required components
+Progress: 60%
+Working on: Test the implementation
+Progress: 80%
+Working on: Review and improve the result
+Progress: 100%
+
+Final status: completed
+
+PLANNER TEST: PASS
+Tokenizer trained!
+Vocabulary size: 99
+Original text:
+Hello
+
+Token IDs:
+[ 34, 5, 12, 12, 15 ]
+
+Original embeddings:
+[ '-0.0852', '-0.0617', '0.0703', '0.0629' ]
+[ '0.0925', '-0.0511', '-0.0419', '0.0307' ]
+[ '-0.0174', '0.0436', '-0.0888', '-0.0907' ]
+[ '-0.0174', '0.0436', '-0.0888', '-0.0907' ]
+[ '-0.0561', '-0.0175', '0.0550', '-0.0959' ]
+
+Positional encodings:
+[ '0.0000', '1.0000', '0.0000', '1.0000' ]
+[ '0.8415', '0.5403', '0.0100', '1.0000' ]
+[ '0.9093', '-0.4161', '0.0200', '0.9998' ]
+[ '0.1411', '-0.9900', '0.0300', '0.9996' ]
+[ '-0.7568', '-0.6536', '0.0400', '0.9992' ]
+
+Final positioned embeddings:
+[ '-0.0852', '0.9383', '0.0703', '1.0629' ]
+[ '0.9340', '0.4892', '-0.0319', '1.0306' ]
+[ '0.8919', '-0.3725', '-0.0688', '0.9091' ]
+[ '0.1237', '-0.9464', '-0.0588', '0.9089' ]
+[ '-0.8129', '-0.6711', '0.0950', '0.9033' ]
+SCRATCH-AI RAG TEST
+
+Knowledge storage: PASS
+Relevant passage retrieval: PASS
+Source references: PASS
+Assistant RAG integration: PASS
+Test cleanup: PASS
+
+RAG TEST: PASS
+SCRATCH AI SAMPLING GENERATION TEST
+
+Saved model loaded: PASS
+Next-character probabilities: PASS
+Temperature and top-k sampling: PASS
+Sampled text generation: PASS
+
+Generated output:
+hellodsllldiaslgrg ttin inin ss t l
+
+SCRATCH AI SAMPLING GENERATION TEST: PASS
+INITIALIZING SCRATCH-AI...
+
+Tokenizer trained!
+Vocabulary size: 99
+
+VOCABULARY SIZE:
+99
+
+INPUT:
+Hello
+
+NEXT TOKEN PREDICTION:
+Predicted token: :
+Predicted token ID: 69
+
+PROBABILITIES:
+<UNK>: 0.0150
+a: 0.0046
+b: 0.0192
+c: 0.0082
+d: 0.0040
+e: 0.0061
+f: 0.0106
+g: 0.0074
+h: 0.0121
+i: 0.0196
+j: 0.0112
+k: 0.0109
+l: 0.0068
+m: 0.0108
+n: 0.0043
+o: 0.0091
+p: 0.0118
+q: 0.0144
+r: 0.0140
+s: 0.0077
+t: 0.0050
+u: 0.0054
+v: 0.0077
+w: 0.0088
+x: 0.0148
+y: 0.0115
+z: 0.0091
+A: 0.0099
+B: 0.0060
+C: 0.0047
+D: 0.0227
+E: 0.0230
+F: 0.0211
+G: 0.0091
+H: 0.0102
+I: 0.0044
+J: 0.0071
+K: 0.0172
+L: 0.0082
+M: 0.0144
+N: 0.0215
+O: 0.0134
+P: 0.0041
+Q: 0.0079
+R: 0.0086
+S: 0.0093
+T: 0.0059
+U: 0.0043
+V: 0.0064
+W: 0.0130
+X: 0.0090
+Y: 0.0075
+Z: 0.0084
+0: 0.0079
+1: 0.0110
+2: 0.0055
+3: 0.0127
+4: 0.0112
+5: 0.0084
+6: 0.0051
+7: 0.0121
+8: 0.0216
+9: 0.0065
+ : 0.0096
+.: 0.0093
+,: 0.0078
+!: 0.0040
+?: 0.0168
+;: 0.0079
+:: 0.0269
+': 0.0034
+": 0.0049
+-: 0.0262
+(: 0.0141
+): 0.0062
+[: 0.0081
+]: 0.0079
+{: 0.0066
+}: 0.0070
+<: 0.0051
+>: 0.0183
+/: 0.0060
+@: 0.0103
+#: 0.0050
+$: 0.0140
+%: 0.0139
+^: 0.0139
+&: 0.0036
+*: 0.0099
+_: 0.0108
++: 0.0078
+=: 0.0112
+\: 0.0048
+|: 0.0104
+~: 0.0110
+`: 0.0050
+	: 0.0065
+
+: 0.0065
+: 0.0101
+
+SCRATCH-AI TEST: PASS
+SCRATCH AI SELF-ATTENTION GRADIENT TEST
+Wq gradient [0][0]: PASS
+Wq gradient [0][1]: PASS
+Wq gradient [1][0]: PASS
+Wq gradient [1][1]: PASS
+Wq gradient [2][0]: PASS
+Wq gradient [2][1]: PASS
+Wk gradient [0][0]: PASS
+Wk gradient [0][1]: PASS
+Wk gradient [1][0]: PASS
+Wk gradient [1][1]: PASS
+Wk gradient [2][0]: PASS
+Wk gradient [2][1]: PASS
+Wv gradient [0][0]: PASS
+Wv gradient [0][1]: PASS
+Wv gradient [1][0]: PASS
+Wv gradient [1][1]: PASS
+Wv gradient [2][0]: PASS
+Wv gradient [2][1]: PASS
+Input gradient [0][0]: PASS
+Input gradient [0][1]: PASS
+Input gradient [0][2]: PASS
+Input gradient [1][0]: PASS
+Input gradient [1][1]: PASS
+Input gradient [1][2]: PASS
+Input gradient [2][0]: PASS
+Input gradient [2][1]: PASS
+Input gradient [2][2]: PASS
+
+SELF-ATTENTION GRADIENT TEST: PASS
+SELF ATTENTION TRAINING TEST
+Attention forward propagation: PASS
+Causal masking: PASS
+Query, Key and Value gradients: PASS
+Input gradient propagation: PASS
+Q, K and V weight updates: PASS
+
+SELF ATTENTION TRAINING TEST: PASS
+SCRATCH-AI SEMANTIC SEARCH TEST
+
+Corpus training: PASS
+Text embedding: PASS
+Related text similarity: PASS
+Relevant document retrieval: PASS
+Top result: Website Building
+Similarity: 0.5318
+
+SEMANTIC SEARCH TEST: PASS
+SCRATCH AI SEQUENCE TRAINER TEST
+Tokenizer trained!
+Vocabulary size: 99
+Language engine initialization: PASS
+Next-character training: PASS
+Training epochs: 5
+Examples per epoch: 63
+Final loss: 3.2967
+
+Training history:
+Epoch 1: loss = 4.3890
+Epoch 2: loss = 3.9130
+Epoch 3: loss = 3.6271
+Epoch 4: loss = 3.4337
+Epoch 5: loss = 3.2967
+
+SCRATCH AI SEQUENCE TRAINER TEST: PASS
+Tokenizer trained!
+Vocabulary size: 99
+
+TEXT GENERATOR SAMPLING TEST
+
+Low temperature:
+hello;|SSOzz|HSH|zHQlH|||
+
+High temperature:
+helloyC5!(;HzQ)O|CCzHH|HH
+
+TEXT GENERATOR SAMPLING TEST: PASS
+
+SCRATCH-AI TOKENIZER TEST
+
+Tokenizer trained!
+Vocabulary size: 99
+Standard vocabulary: PASS
+Unknown token: PASS
+Token encoding: PASS
+Token decoding: PASS
+Unknown character handling: PASS
+Tokenizer trained!
+Vocabulary size: 100
+Additional vocabulary learning: PASS
+
+TOKENIZER TEST: PASS
+SCRATCH-AI TOOL SELECTOR TEST
+
+User: What is 25 * 4?
+Selected: calculator
+
+User: What time is it?
+Selected: get_time
+
+User: Show me my files
+Selected: list_files
+
+User: Read notes.txt
+Selected: read_file
+
+User: Write file notes.txt with content Hello SCRATCH-AI
+Selected: write_file
+
+User: Delete notes.txt
+Selected: delete_file
+
+TOOL SELECTOR TEST: PASS
+SCRATCH-AI TOOL SYSTEM TEST
+Calculator: 30
+Current time: 2026-11-08T11:57:31.412Z
+File content: Hello from SCRATCH-AI
+Workspace files: [
+  'demo.txt',
+  'documents',
+  'knowledge-graph.json',
+  'knowledge.json',
+  'memory.json',
+  'test.txt'
+]
+
+TOOLS TEST: PASS
+SCRATCH AI TRAINED CHECKPOINT TEST
+
+Tokenizer trained!
+Vocabulary size: 99
+
+Language engine initialized: PASS
+Model training: PASS
+Training epochs: 3
+Final training loss: 4.1791
+Trainable parameters changed: PASS
+Trained model saved: PASS
+Trained model restored: PASS
+Every trained parameter restored exactly: PASS
+Trained predictions preserved: PASS
+Generated text preserved: PASS
+
+SCRATCH AI TRAINED CHECKPOINT TEST: PASS
+SCRATCH AI TRANSFORMER BLOCK GRADIENT TEST
+Attention output weight [0][0]: PASS
+Attention output weight [0][1]: PASS
+Attention output weight [0][2]: PASS
+Attention output weight [0][3]: PASS
+Attention output weight [1][0]: PASS
+Attention output weight [1][1]: PASS
+Attention output weight [1][2]: PASS
+Attention output weight [1][3]: PASS
+Attention output weight [2][0]: PASS
+Attention output weight [2][1]: PASS
+Attention output weight [2][2]: PASS
+Attention output weight [2][3]: PASS
+Attention output weight [3][0]: PASS
+Attention output weight [3][1]: PASS
+Attention output weight [3][2]: PASS
+Attention output weight [3][3]: PASS
+Head 0 Wq [0][0]: PASS
+Head 0 Wq [0][1]: PASS
+Head 0 Wq [1][0]: PASS
+Head 0 Wq [1][1]: PASS
+Head 0 Wq [2][0]: PASS
+Head 0 Wq [2][1]: PASS
+Head 0 Wq [3][0]: PASS
+Head 0 Wq [3][1]: PASS
+Head 0 Wk [0][0]: PASS
+Head 0 Wk [0][1]: PASS
+Head 0 Wk [1][0]: PASS
+Head 0 Wk [1][1]: PASS
+Head 0 Wk [2][0]: PASS
+Head 0 Wk [2][1]: PASS
+Head 0 Wk [3][0]: PASS
+Head 0 Wk [3][1]: PASS
+Head 0 Wv [0][0]: PASS
+Head 0 Wv [0][1]: PASS
+Head 0 Wv [1][0]: PASS
+Head 0 Wv [1][1]: PASS
+Head 0 Wv [2][0]: PASS
+Head 0 Wv [2][1]: PASS
+Head 0 Wv [3][0]: PASS
+Head 0 Wv [3][1]: PASS
+Head 1 Wq [0][0]: PASS
+Head 1 Wq [0][1]: PASS
+Head 1 Wq [1][0]: PASS
+Head 1 Wq [1][1]: PASS
+Head 1 Wq [2][0]: PASS
+Head 1 Wq [2][1]: PASS
+Head 1 Wq [3][0]: PASS
+Head 1 Wq [3][1]: PASS
+Head 1 Wk [0][0]: PASS
+Head 1 Wk [0][1]: PASS
+Head 1 Wk [1][0]: PASS
+Head 1 Wk [1][1]: PASS
+Head 1 Wk [2][0]: PASS
+Head 1 Wk [2][1]: PASS
+Head 1 Wk [3][0]: PASS
+Head 1 Wk [3][1]: PASS
+Head 1 Wv [0][0]: PASS
+Head 1 Wv [0][1]: PASS
+Head 1 Wv [1][0]: PASS
+Head 1 Wv [1][1]: PASS
+Head 1 Wv [2][0]: PASS
+Head 1 Wv [2][1]: PASS
+Head 1 Wv [3][0]: PASS
+Head 1 Wv [3][1]: PASS
+Feed-forward W1 [0][0]: PASS
+Feed-forward W1 [0][1]: PASS
+Feed-forward W1 [0][2]: PASS
+Feed-forward W1 [0][3]: PASS
+Feed-forward W1 [0][4]: PASS
+Feed-forward W1 [1][0]: PASS
+Feed-forward W1 [1][1]: PASS
+Feed-forward W1 [1][2]: PASS
+Feed-forward W1 [1][3]: PASS
+Feed-forward W1 [1][4]: PASS
+Feed-forward W1 [2][0]: PASS
+Feed-forward W1 [2][1]: PASS
+Feed-forward W1 [2][2]: PASS
+Feed-forward W1 [2][3]: PASS
+Feed-forward W1 [2][4]: PASS
+Feed-forward W1 [3][0]: PASS
+Feed-forward W1 [3][1]: PASS
+Feed-forward W1 [3][2]: PASS
+Feed-forward W1 [3][3]: PASS
+Feed-forward W1 [3][4]: PASS
+Feed-forward W2 [0][0]: PASS
+Feed-forward W2 [0][1]: PASS
+Feed-forward W2 [0][2]: PASS
+Feed-forward W2 [0][3]: PASS
+Feed-forward W2 [1][0]: PASS
+Feed-forward W2 [1][1]: PASS
+Feed-forward W2 [1][2]: PASS
+Feed-forward W2 [1][3]: PASS
+Feed-forward W2 [2][0]: PASS
+Feed-forward W2 [2][1]: PASS
+Feed-forward W2 [2][2]: PASS
+Feed-forward W2 [2][3]: PASS
+Feed-forward W2 [3][0]: PASS
+Feed-forward W2 [3][1]: PASS
+Feed-forward W2 [3][2]: PASS
+Feed-forward W2 [3][3]: PASS
+Feed-forward W2 [4][0]: PASS
+Feed-forward W2 [4][1]: PASS
+Feed-forward W2 [4][2]: PASS
+Feed-forward W2 [4][3]: PASS
+Feed-forward b1 [0]: PASS
+Feed-forward b1 [1]: PASS
+Feed-forward b1 [2]: PASS
+Feed-forward b1 [3]: PASS
+Feed-forward b1 [4]: PASS
+Feed-forward b2 [0]: PASS
+Feed-forward b2 [1]: PASS
+Feed-forward b2 [2]: PASS
+Feed-forward b2 [3]: PASS
+Norm1 gamma [0]: PASS
+Norm1 gamma [1]: PASS
+Norm1 gamma [2]: PASS
+Norm1 gamma [3]: PASS
+Norm1 beta [0]: PASS
+Norm1 beta [1]: PASS
+Norm1 beta [2]: PASS
+Norm1 beta [3]: PASS
+Norm2 gamma [0]: PASS
+Norm2 gamma [1]: PASS
+Norm2 gamma [2]: PASS
+Norm2 gamma [3]: PASS
+Norm2 beta [0]: PASS
+Norm2 beta [1]: PASS
+Norm2 beta [2]: PASS
+Norm2 beta [3]: PASS
+Input gradient [0][0]: PASS
+Input gradient [0][1]: PASS
+Input gradient [0][2]: PASS
+Input gradient [0][3]: PASS
+Input gradient [1][0]: PASS
+Input gradient [1][1]: PASS
+Input gradient [1][2]: PASS
+Input gradient [1][3]: PASS
+
+TRANSFORMER BLOCK GRADIENT TEST: PASS
+SCRATCH-AI TRANSFORMER BLOCK
+
+Output:
+[ '0.9975', '0.8986', '-1.3952', '-0.5010' ]
+[ '1.2721', '0.6696', '-0.8157', '-1.1260' ]
+[ '1.5659', '0.1031', '-1.1034', '-0.5656' ]
+
+Transformer block test: PASS
+TRANSFORMER BLOCK TRAINING TEST
+Transformer forward propagation: PASS
+Residual and attention gradient propagation: PASS
+Feed-forward parameter updates: PASS
+Normalization parameter updates: PASS
+
+TRANSFORMER BLOCK TRAINING TEST: PASS
+SCRATCH AI FULL TRANSFORMER GRADIENT TEST
+
+Verifying Layer 0...
+
+Verifying Layer 1...
+
+Verifying original input gradients...
+
+Total gradient checks: 266
+Passed: 266
+
+FULL TRANSFORMER GRADIENT TEST: PASS
+SCRATCH-AI MULTI-LAYER TRANSFORMER
+
+Transformer layers: 3
+
+Output:
+[ '-1.0865', '-0.9005', '0.8625', '1.1245' ]
+[ '-0.6143', '-1.3027', '1.1685', '0.7485' ]
+[ '-0.0617', '-1.6077', '0.9301', '0.7392' ]
+
+Model test: PASS
+SCRATCH-AI UNIFIED ASSISTANT TEST
+
+Document-only answering: PASS
+Graph-only answering: PASS
+Combined document and graph answering: PASS
+
+UNIFIED ASSISTANT TEST: PASS
+SCRATCH AI VALIDATION TRAINING TEST
+
+Tokenizer trained!
+Vocabulary size: 99
+Language engine initialized: PASS
+Validation loss calculation: PASS
+Validation does not update parameters: PASS
+
+Training and validation history:
+Epoch 1: training loss = 4.4335, validation loss = 4.3338
+Epoch 2: training loss = 4.2003, validation loss = 4.1215
+Epoch 3: training loss = 3.9865, validation loss = 3.9104
+Epoch 4: training loss = 3.7832, validation loss = 3.7118
+Epoch 5: training loss = 3.6017, validation loss = 3.5395
+
+Final training loss: 3.6017
+Final validation loss: 3.5395
+
+SCRATCH AI VALIDATION TRAINING TEST: PASS

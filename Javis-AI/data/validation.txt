@@ -1,0 +1,16 @@
+What is artificial intelligence?
+Artificial intelligence enables machines to perform tasks that usually require human intelligence.
+What is machine learning?
+Machine learning allows computers to learn patterns from examples.
+What is a neural network?
+A neural network is a model made of interconnected computational units.
+What is physics?
+Physics is the study of matter, energy, motion, and forces.
+What is biology?
+Biology is the study of living things.
+What is chemistry?
+Chemistry studies substances and their interactions.
+What is an algorithm?
+An algorithm is a series of instructions for solving a problem.
+What is a database?
+A database stores organized information.

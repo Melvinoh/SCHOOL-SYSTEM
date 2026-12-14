@@ -1,0 +1,232 @@
+import http from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { randomUUID } from "node:crypto";
+
+import { ScratchAgent } from "./src/agent.js";
+import { GraphEnabledAssistant } from "./src/graph-enabled-assistant.js";
+import { ModelCheckpoint } from "./src/model-checkpoint.js";
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const FRONTEND = path.join(ROOT, "frontend");
+const WORKSPACE = path.join(ROOT, "workspace");
+
+const PORT = Number(process.env.PORT || 3000);
+const HOST = "127.0.0.1";
+
+await fs.promises.mkdir(WORKSPACE, { recursive: true });
+
+// Restore the trained Transformer from its persistent checkpoint.
+const MODEL_PATH = path.join(ROOT, "models", "scratch-ai.json");
+
+console.log("Loading trained language model...");
+const model = await ModelCheckpoint.load(MODEL_PATH);
+
+console.log("Trained language model loaded.");
+console.log("Vocabulary size:", model.tokenizer.vocab.length);
+console.log("Transformer layers:", model.numberOfLayers);
+
+// One shared agent stores the model, persistent knowledge and memories.
+const agent = new ScratchAgent(model, {
+    name: "SCRATCH-AI",
+    memoryPath: path.join(WORKSPACE, "memory.json"),
+    knowledgeBasePath: path.join(WORKSPACE, "knowledge.json"),
+    knowledgeGraphPath: path.join(WORKSPACE, "knowledge-graph.json")
+});
+
+// Each conversation gets its own assistant context.
+const conversations = new Map();
+
+function getAssistant(conversationId) {
+    if (!conversations.has(conversationId)) {
+        conversations.set(
+            conversationId,
+            new GraphEnabledAssistant(agent)
+        );
+    }
+
+    return conversations.get(conversationId);
+}
+
+function sendJSON(response, status, data) {
+    response.writeHead(status, {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "no-store"
+    });
+
+    response.end(JSON.stringify(data));
+}
+
+function readJSON(request) {
+    return new Promise((resolve, reject) => {
+        let body = "";
+        let size = 0;
+
+        request.on("data", chunk => {
+            size += chunk.length;
+
+            if (size > 1024 * 1024) {
+                reject(new Error("Request body is too large."));
+                request.destroy();
+                return;
+            }
+
+            body += chunk.toString();
+        });
+
+        request.on("end", () => {
+            try {
+                resolve(JSON.parse(body || "{}"));
+            } catch {
+                reject(new Error("Invalid JSON request."));
+            }
+        });
+
+        request.on("error", reject);
+    });
+}
+
+const contentTypes = {
+    ".html": "text/html; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".js": "text/javascript; charset=utf-8",
+    ".json": "application/json; charset=utf-8",
+    ".svg": "image/svg+xml"
+};
+
+async function serveFrontend(request, response, pathname) {
+    const requestedPath =
+        pathname === "/" ? "/index.html" : pathname;
+
+    const filePath = path.resolve(
+        FRONTEND,
+        "." + decodeURIComponent(requestedPath)
+    );
+
+    if (!filePath.startsWith(FRONTEND + path.sep)) {
+        sendJSON(response, 403, {
+            success: false,
+            error: "Access denied."
+        });
+        return;
+    }
+
+    try {
+        const file = await fs.promises.readFile(filePath);
+        const extension = path.extname(filePath);
+
+        response.writeHead(200, {
+            "Content-Type":
+                contentTypes[extension] || "application/octet-stream",
+            "Cache-Control": "no-cache"
+        });
+
+        response.end(request.method === "HEAD" ? undefined : file);
+    } catch {
+        sendJSON(response, 404, {
+            success: false,
+            error: "File not found."
+        });
+    }
+}
+
+const server = http.createServer(async (request, response) => {
+    try {
+        const url = new URL(
+            request.url,
+            `http://${request.headers.host || "localhost"}`
+        );
+
+        const pathname = decodeURIComponent(url.pathname);
+
+        // Engine health check.
+        if (pathname === "/api/health" && request.method === "GET") {
+            sendJSON(response, 200, {
+                success: true,
+                name: "SCRATCH-AI",
+                status: "online"
+            });
+            return;
+        }
+
+        // Main chat endpoint.
+        if (pathname === "/api/chat" && request.method === "POST") {
+            const body = await readJSON(request);
+
+            const message = String(body.message || "").trim();
+
+            if (!message) {
+                sendJSON(response, 400, {
+                    success: false,
+                    error: "Message cannot be empty."
+                });
+                return;
+            }
+
+            if (message.length > 10000) {
+                sendJSON(response, 400, {
+                    success: false,
+                    error: "Message is too long."
+                });
+                return;
+            }
+
+            const conversationId =
+                typeof body.conversationId === "string" &&
+                body.conversationId.length <= 100
+                    ? body.conversationId
+                    : randomUUID();
+
+            const assistant = getAssistant(conversationId);
+
+            const result = await assistant.process(message);
+
+            sendJSON(response, 200, {
+                ...result,
+                conversationId
+            });
+
+            return;
+        }
+
+        // Serve frontend files.
+        if (
+            request.method === "GET" ||
+            request.method === "HEAD"
+        ) {
+            await serveFrontend(request, response, pathname);
+            return;
+        }
+
+        sendJSON(response, 405, {
+            success: false,
+            error: "Method not allowed."
+        });
+
+    } catch (error) {
+        console.error("Server error:", error);
+
+        if (!response.headersSent) {
+            sendJSON(response, 500, {
+                success: false,
+                error: error.message || "Internal server error."
+            });
+        }
+    }
+});
+
+await agent.knowledgeGraph.ready;
+
+server.listen(PORT, HOST, () => {
+    console.log("");
+    console.log("==================================");
+    console.log("       SCRATCH-AI SERVER");
+    console.log("==================================");
+    console.log(`Frontend: http://${HOST}:${PORT}`);
+    console.log(`API:      http://${HOST}:${PORT}/api/chat`);
+    console.log("Engine:   GraphEnabledAssistant");
+    console.log("Status:   ONLINE");
+    console.log("==================================");
+    console.log("");
+});

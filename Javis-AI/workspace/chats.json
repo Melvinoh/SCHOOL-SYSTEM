@@ -1,0 +1,303 @@
+{
+  "01293768-e5e7-4610-a12a-0f33797aa2d4": [],
+  "d9e79eed-739c-478e-87ee-a4b3e2ffff0f": [
+    {
+      "id": "1db7ae91-58a0-403e-8618-379920a66f9d",
+      "title": "Hi",
+      "createdAt": "2026-11-08T14:00:14.248Z",
+      "updatedAt": "2026-11-08T14:00:32.917Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi",
+          "timestamp": "2026-11-08T14:00:14.249Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello! I'm SCRATCH-AI. How can I help you today?",
+          "timestamp": "2026-11-08T14:00:14.269Z"
+        },
+        {
+          "role": "user",
+          "content": "My name is roy",
+          "timestamp": "2026-11-08T14:00:22.189Z"
+        },
+        {
+          "role": "assistant",
+          "content": "roy",
+          "timestamp": "2026-11-08T14:00:22.202Z"
+        },
+        {
+          "role": "user",
+          "content": "Yes that's my name",
+          "timestamp": "2026-11-08T14:00:32.526Z"
+        },
+        {
+          "role": "assistant",
+          "content": "ereres atin l ten an ng t tin mas.\ns tes inton mes",
+          "timestamp": "2026-11-08T14:00:32.917Z"
+        }
+      ]
+    },
+    {
+      "id": "16040b7e-55ae-4e41-b6a6-0dccd05bf0bb",
+      "title": "Hi What is PHP",
+      "createdAt": "2026-11-08T13:09:21.196Z",
+      "updatedAt": "2026-11-08T13:09:57.590Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi What is PHP",
+          "timestamp": "2026-11-08T13:09:21.197Z"
+        },
+        {
+          "role": "assistant",
+          "content": "as as intrarmons t meres in as.\nareleran t ns mele",
+          "timestamp": "2026-11-08T13:09:21.537Z"
+        },
+        {
+          "role": "user",
+          "content": "PHP",
+          "timestamp": "2026-11-08T13:09:33.653Z"
+        },
+        {
+          "role": "assistant",
+          "content": "atores tin in at telelarararme anins.\nang tel inse",
+          "timestamp": "2026-11-08T13:09:33.887Z"
+        },
+        {
+          "role": "user",
+          "content": "HTML",
+          "timestamp": "2026-11-08T13:09:47.105Z"
+        },
+        {
+          "role": "assistant",
+          "content": "HTML stands for HyperText Markup Language.\n\nIt is the standard language used to structure web pages.\n\nHTML allows you to create:\n- Headings and paragraphs\n- Images and links\n- Buttons and forms\n- Tables and lists\n- Page sections\n\nHere is a simple HTML example:\n\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>My First Website</title>\n</head>\n<body>\n    <h1>Hello, World!</h1>\n    <p>I am learning HTML.</p>\n    <button>Click Me</button>\n</body>\n</html>\n\nExplanation:\n- <!DOCTYPE html> declares an HTML5 document.\n- <html> contains the entire page.\n- <head> contains page information.\n- <title> sets the browser tab title.\n- <body> contains visible page content.\n- <h1> creates a main heading.\n- <p> creates a paragraph.\n- <button> creates a button.\n\nHTML provides structure. CSS provides styling, and JavaScript provides behavior.",
+          "timestamp": "2026-11-08T13:09:47.115Z"
+        },
+        {
+          "role": "user",
+          "content": "RUST",
+          "timestamp": "2026-11-08T13:09:57.346Z"
+        },
+        {
+          "role": "assistant",
+          "content": "s ararng lars t tes.\nans.\narat t l ng lola me nins",
+          "timestamp": "2026-11-08T13:09:57.590Z"
+        }
+      ]
+    },
+    {
+      "id": "50addda7-3e59-4ce3-ad3d-a2135d5d61fb",
+      "title": "Hi",
+      "createdAt": "2026-11-08T12:52:44.066Z",
+      "updatedAt": "2026-11-08T12:54:51.455Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi",
+          "timestamp": "2026-11-08T12:52:44.067Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello! I'm SCRATCH-AI. How can I help you today?",
+          "timestamp": "2026-11-08T12:52:44.172Z"
+        },
+        {
+          "role": "user",
+          "content": "What is HT.L",
+          "timestamp": "2026-11-08T12:52:57.699Z"
+        },
+        {
+          "role": "assistant",
+          "content": "aterara lasel ares mode n l aninse telente teng ar",
+          "timestamp": "2026-11-08T12:52:58.068Z"
+        },
+        {
+          "role": "user",
+          "content": "HTML",
+          "timestamp": "2026-11-08T12:53:11.644Z"
+        },
+        {
+          "role": "assistant",
+          "content": "HTML stands for HyperText Markup Language.\n\nIt is the standard language used to structure web pages.\n\nHTML allows you to create:\n- Headings and paragraphs\n- Images and links\n- Buttons and forms\n- Tables and lists\n- Page sections\n\nHere is a simple HTML example:\n\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>My First Website</title>\n</head>\n<body>\n    <h1>Hello, World!</h1>\n    <p>I am learning HTML.</p>\n    <button>Click Me</button>\n</body>\n</html>\n\nExplanation:\n- <!DOCTYPE html> declares an HTML5 document.\n- <html> contains the entire page.\n- <head> contains page information.\n- <title> sets the browser tab title.\n- <body> contains visible page content.\n- <h1> creates a main heading.\n- <p> creates a paragraph.\n- <button> creates a button.\n\nHTML provides structure. CSS provides styling, and JavaScript provides behavior.",
+          "timestamp": "2026-11-08T12:53:11.663Z"
+        },
+        {
+          "role": "user",
+          "content": "CSS",
+          "timestamp": "2026-11-08T12:53:31.178Z"
+        },
+        {
+          "role": "assistant",
+          "content": "CSS stands for Cascading Style Sheets.\n\nCSS controls how HTML elements look on a web page.\n\nYou can use CSS to control:\n- Colors and backgrounds\n- Fonts and text sizes\n- Spacing and borders\n- Flexbox and Grid layouts\n- Responsive designs\n\nExample:\n\nbody {\n    font-family: Arial, sans-serif;\n    background: #f0f0f0;\n}\n\nh1 {\n    color: blue;\n}\n\nbutton {\n    background: black;\n    color: white;\n    padding: 10px 20px;\n    border: none;\n    border-radius: 6px;\n}\n\nCSS works together with HTML to create attractive websites.",
+          "timestamp": "2026-11-08T12:53:31.190Z"
+        },
+        {
+          "role": "user",
+          "content": "PHP",
+          "timestamp": "2026-11-08T12:53:52.172Z"
+        },
+        {
+          "role": "assistant",
+          "content": "s torn at a angre l a ne n ns t nens ns ns tes t t",
+          "timestamp": "2026-11-08T12:53:52.456Z"
+        },
+        {
+          "role": "user",
+          "content": "Teach me step by step about: a story book",
+          "timestamp": "2026-11-08T12:54:37.624Z"
+        },
+        {
+          "role": "assistant",
+          "content": "erarerans ans.\ns ng aning ins te le to\nan to\ns mel",
+          "timestamp": "2026-11-08T12:54:37.878Z"
+        },
+        {
+          "role": "user",
+          "content": "Help me write and explain code for: html",
+          "timestamp": "2026-11-08T12:54:51.447Z"
+        },
+        {
+          "role": "assistant",
+          "content": "HTML stands for HyperText Markup Language.\n\nIt is the standard language used to structure web pages.\n\nHTML allows you to create:\n- Headings and paragraphs\n- Images and links\n- Buttons and forms\n- Tables and lists\n- Page sections\n\nHere is a simple HTML example:\n\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>My First Website</title>\n</head>\n<body>\n    <h1>Hello, World!</h1>\n    <p>I am learning HTML.</p>\n    <button>Click Me</button>\n</body>\n</html>\n\nExplanation:\n- <!DOCTYPE html> declares an HTML5 document.\n- <html> contains the entire page.\n- <head> contains page information.\n- <title> sets the browser tab title.\n- <body> contains visible page content.\n- <h1> creates a main heading.\n- <p> creates a paragraph.\n- <button> creates a button.\n\nHTML provides structure. CSS provides styling, and JavaScript provides behavior.",
+          "timestamp": "2026-11-08T12:54:51.455Z"
+        }
+      ]
+    },
+    {
+      "id": "19000ece-65e5-40e6-812f-515cbc32cc7b",
+      "title": "What is my name",
+      "createdAt": "2026-11-08T12:43:35.610Z",
+      "updatedAt": "2026-11-08T12:43:35.925Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What is my name",
+          "timestamp": "2026-11-08T12:43:35.610Z"
+        },
+        {
+          "role": "assistant",
+          "content": "es ten pla lut t ple tin lationes.\ng marare ngelen",
+          "timestamp": "2026-11-08T12:43:35.925Z"
+        }
+      ]
+    },
+    {
+      "id": "b462113e-c52b-4d45-b19d-cfa84967d2fa",
+      "title": "What are you",
+      "createdAt": "2026-11-08T12:42:50.330Z",
+      "updatedAt": "2026-11-08T12:43:19.879Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What are you",
+          "timestamp": "2026-11-08T12:42:50.330Z"
+        },
+        {
+          "role": "assistant",
+          "content": "I'm SCRATCH-AI, an experimental AI system built from scratch using JavaScript. I can work with knowledge, memory, and reasoning.",
+          "timestamp": "2026-11-08T12:42:50.338Z"
+        },
+        {
+          "role": "user",
+          "content": "My name is roy",
+          "timestamp": "2026-11-08T12:43:05.924Z"
+        },
+        {
+          "role": "assistant",
+          "content": "roy",
+          "timestamp": "2026-11-08T12:43:05.949Z"
+        },
+        {
+          "role": "user",
+          "content": "Yes that's my name",
+          "timestamp": "2026-11-08T12:43:19.618Z"
+        },
+        {
+          "role": "assistant",
+          "content": "ans te a intr men ang at ans ne mons.\nmore monte m",
+          "timestamp": "2026-11-08T12:43:19.879Z"
+        }
+      ]
+    },
+    {
+      "id": "3468f9f4-a8fc-4d22-b43a-ba90154ae89c",
+      "title": "Hi",
+      "createdAt": "2026-11-08T12:41:25.912Z",
+      "updatedAt": "2026-11-08T12:41:59.963Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi",
+          "timestamp": "2026-11-08T12:41:25.912Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello! I'm SCRATCH-AI. How can I help you today?",
+          "timestamp": "2026-11-08T12:41:26.025Z"
+        },
+        {
+          "role": "user",
+          "content": "How are you",
+          "timestamp": "2026-11-08T12:41:35.305Z"
+        },
+        {
+          "role": "assistant",
+          "content": "I'm doing well and ready to help! What would you like to talk about?",
+          "timestamp": "2026-11-08T12:41:35.330Z"
+        },
+        {
+          "role": "user",
+          "content": "To code",
+          "timestamp": "2026-11-08T12:41:46.367Z"
+        },
+        {
+          "role": "assistant",
+          "content": "stif a tiods.\nl ans ton telen l nera ne n teng are",
+          "timestamp": "2026-11-08T12:41:46.749Z"
+        },
+        {
+          "role": "user",
+          "content": "Html",
+          "timestamp": "2026-11-08T12:41:59.670Z"
+        },
+        {
+          "role": "assistant",
+          "content": "at tere te l lars arars tode la morerantera arns n",
+          "timestamp": "2026-11-08T12:41:59.963Z"
+        }
+      ]
+    }
+  ],
+  "359999df-b4e3-4c38-858c-c928d8172ba8": [
+    {
+      "id": "ecaca0d4-6df8-4df4-b073-705e0a8c1d02",
+      "title": "Hi",
+      "createdAt": "2026-11-08T22:15:46.074Z",
+      "updatedAt": "2026-11-08T22:16:15.411Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi",
+          "timestamp": "2026-11-08T22:15:46.074Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello! I'm SCRATCH-AI. How can I help you today?",
+          "timestamp": "2026-11-08T22:15:46.184Z"
+        },
+        {
+          "role": "user",
+          "content": "Write s poem for me",
+          "timestamp": "2026-11-08T22:16:15.371Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Programming loops (General)\n\nA loop repeats a block of instructions. Common types include for loops and while loops. Loops are useful for processing lists, repeating calculations and automating repetitive tasks.\n\nWould you like an example or a small exercise on this topic?",
+          "timestamp": "2026-11-08T22:16:15.411Z"
+        }
+      ]
+    }
+  ]
+}

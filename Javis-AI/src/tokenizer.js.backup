@@ -1,0 +1,66 @@
+export class Tokenizer {
+    constructor() {
+        this.vocab = [];
+        this.tokenToId = new Map();
+    }
+
+    train(text) {
+        const standardCharacters =
+            "abcdefghijklmnopqrstuvwxyz" +
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZ" +
+            "0123456789" +
+            " .,!?;:'\"-()[]{}<>/@#$%^&*_+=\\|~`" +
+            "\t\n\r";
+
+        const characters = [
+            ...new Set([
+                ...Array.from(standardCharacters),
+                ...Array.from(String(text))
+            ])
+        ];
+
+        this.setVocabulary(["<UNK>", ...characters]);
+
+        console.log("Tokenizer trained!");
+        console.log("Vocabulary size:", this.vocab.length);
+
+        return {
+            success: true,
+            vocabularySize: this.vocab.length
+        };
+    }
+
+    setVocabulary(vocabulary) {
+        if (
+            !Array.isArray(vocabulary) ||
+            vocabulary.length < 2 ||
+            vocabulary[0] !== "<UNK>" ||
+            new Set(vocabulary).size !== vocabulary.length
+        ) {
+            throw new Error("Invalid tokenizer vocabulary");
+        }
+
+        this.vocab = [...vocabulary];
+
+        this.tokenToId = new Map(
+            this.vocab.map((token, index) => [
+                token,
+                index
+            ])
+        );
+
+        return true;
+    }
+
+    encode(text) {
+        return Array.from(String(text)).map(character =>
+            this.tokenToId.get(character) ?? 0
+        );
+    }
+
+    decode(tokens) {
+        return tokens.map(id =>
+            this.vocab[id] ?? "<UNK>"
+        ).join("");
+    }
+}

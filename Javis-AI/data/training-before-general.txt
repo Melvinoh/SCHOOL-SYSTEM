@@ -1,0 +1,47 @@
+hello world.
+hello scratch ai.
+scratch ai is learning language.
+scratch ai is built with javascript.
+javascript is a programming language.
+programming is the process of writing instructions.
+a computer follows instructions to perform tasks.
+a variable stores information in a program.
+a function performs a specific task.
+an array stores a collection of values.
+a loop repeats instructions.
+an object stores related information.
+artificial intelligence allows computers to perform intelligent tasks.
+machine learning allows computers to learn from data.
+a neural network contains connected layers of neurons.
+a neuron receives inputs and produces an output.
+weights control the strength of connections.
+bias values help adjust neural network outputs.
+training changes model parameters.
+a model learns patterns from examples.
+a language model predicts the next character or token.
+a transformer processes sequences using attention.
+self attention helps a model understand relationships between tokens.
+multi head attention learns different relationships.
+positional encoding provides information about token positions.
+feed forward networks transform representations.
+layer normalization helps stabilize training.
+backpropagation calculates gradients.
+gradient descent updates model parameters.
+a learning rate controls the size of updates.
+training data teaches a model.
+validation data measures how well a model generalizes.
+low training loss does not guarantee good language generation.
+a good model should learn useful patterns.
+javascript can implement neural networks.
+node js runs javascript outside the browser.
+scratch ai uses javascript to implement a transformer.
+scratch ai learns by predicting the next character.
+the model saves its parameters in a checkpoint.
+a checkpoint allows the model to be loaded later.
+the tokenizer converts text into token identifiers.
+embeddings convert token identifiers into vectors.
+a vector contains numerical values.
+matrix operations are important in neural networks.
+attention uses queries keys and values.
+the model generates text one character at a time.
+more useful training examples can improve language learning.

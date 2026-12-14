@@ -1,0 +1,4 @@
+scratch ai learns language patterns.
+transformers process sequences of characters.
+javascript can build neural networks.
+a language model predicts the next character.

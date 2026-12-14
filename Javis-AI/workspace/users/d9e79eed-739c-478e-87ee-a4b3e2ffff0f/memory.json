@@ -1,0 +1,337 @@
+[
+  {
+    "role": "user",
+    "content": "Hi",
+    "timestamp": 1794141686006
+  },
+  {
+    "role": "assistant",
+    "content": "Hello! I'm SCRATCH-AI. How can I help you today?",
+    "timestamp": 1794141686022
+  },
+  {
+    "role": "user",
+    "content": "How are you",
+    "timestamp": 1794141695317
+  },
+  {
+    "role": "assistant",
+    "content": "I'm doing well and ready to help! What would you like to talk about?",
+    "timestamp": 1794141695322
+  },
+  {
+    "role": "user",
+    "content": "To code",
+    "timestamp": 1794141706721
+  },
+  {
+    "role": "assistant",
+    "content": "stif a tiods.\nl ans ton telen l nera ne n teng are",
+    "timestamp": 1794141706730
+  },
+  {
+    "role": "user",
+    "content": "To code",
+    "timestamp": 1794141706736
+  },
+  {
+    "role": "assistant",
+    "content": "stif a tiods.\nl ans ton telen l nera ne n teng are",
+    "timestamp": 1794141706747
+  },
+  {
+    "role": "user",
+    "content": "Html",
+    "timestamp": 1794141719958
+  },
+  {
+    "role": "assistant",
+    "content": "at tere te l lars arars tode la morerantera arns n",
+    "timestamp": 1794141719960
+  },
+  {
+    "role": "user",
+    "content": "Html",
+    "timestamp": 1794141719961
+  },
+  {
+    "role": "assistant",
+    "content": "at tere te l lars arars tode la morerantera arns n",
+    "timestamp": 1794141719962
+  },
+  {
+    "role": "user",
+    "content": "What are you",
+    "timestamp": 1794141770331
+  },
+  {
+    "role": "assistant",
+    "content": "I'm SCRATCH-AI, an experimental AI system built from scratch using JavaScript. I can work with knowledge, memory, and reasoning.",
+    "timestamp": 1794141770334
+  },
+  {
+    "role": "memory",
+    "content": "roy",
+    "timestamp": 1794141785926
+  },
+  {
+    "role": "user",
+    "content": "My name is roy",
+    "timestamp": 1794141785934
+  },
+  {
+    "role": "assistant",
+    "content": "roy",
+    "timestamp": 1794141785939
+  },
+  {
+    "role": "user",
+    "content": "Yes that's my name",
+    "timestamp": 1794141799873
+  },
+  {
+    "role": "assistant",
+    "content": "ans te a intr men ang at ans ne mons.\nmore monte m",
+    "timestamp": 1794141799874
+  },
+  {
+    "role": "user",
+    "content": "Yes that's my name",
+    "timestamp": 1794141799876
+  },
+  {
+    "role": "assistant",
+    "content": "ans te a intr men ang at ans ne mons.\nmore monte m",
+    "timestamp": 1794141799877
+  },
+  {
+    "role": "user",
+    "content": "What is my name",
+    "timestamp": 1794141815915
+  },
+  {
+    "role": "assistant",
+    "content": "es ten pla lut t ple tin lationes.\ng marare ngelen",
+    "timestamp": 1794141815918
+  },
+  {
+    "role": "user",
+    "content": "What is my name",
+    "timestamp": 1794141815923
+  },
+  {
+    "role": "assistant",
+    "content": "es ten pla lut t ple tin lationes.\ng marare ngelen",
+    "timestamp": 1794141815924
+  },
+  {
+    "role": "user",
+    "content": "Hi",
+    "timestamp": 1794142364159
+  },
+  {
+    "role": "assistant",
+    "content": "Hello! I'm SCRATCH-AI. How can I help you today?",
+    "timestamp": 1794142364170
+  },
+  {
+    "role": "user",
+    "content": "What is HT.L",
+    "timestamp": 1794142378060
+  },
+  {
+    "role": "assistant",
+    "content": "aterara lasel ares mode n l aninse telente teng ar",
+    "timestamp": 1794142378062
+  },
+  {
+    "role": "user",
+    "content": "What is HT.L",
+    "timestamp": 1794142378065
+  },
+  {
+    "role": "assistant",
+    "content": "aterara lasel ares mode n l aninse telente teng ar",
+    "timestamp": 1794142378067
+  },
+  {
+    "role": "user",
+    "content": "HTML",
+    "timestamp": 1794142391647
+  },
+  {
+    "role": "assistant",
+    "content": "HTML stands for HyperText Markup Language.\n\nIt is the standard language used to structure web pages.\n\nHTML allows you to create:\n- Headings and paragraphs\n- Images and links\n- Buttons and forms\n- Tables and lists\n- Page sections\n\nHere is a simple HTML example:\n\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>My First Website</title>\n</head>\n<body>\n    <h1>Hello, World!</h1>\n    <p>I am learning HTML.</p>\n    <button>Click Me</button>\n</body>\n</html>\n\nExplanation:\n- <!DOCTYPE html> declares an HTML5 document.\n- <html> contains the entire page.\n- <head> contains page information.\n- <title> sets the browser tab title.\n- <body> contains visible page content.\n- <h1> creates a main heading.\n- <p> creates a paragraph.\n- <button> creates a button.\n\nHTML provides structure. CSS provides styling, and JavaScript provides behavior.",
+    "timestamp": 1794142391652
+  },
+  {
+    "role": "user",
+    "content": "CSS",
+    "timestamp": 1794142411181
+  },
+  {
+    "role": "assistant",
+    "content": "CSS stands for Cascading Style Sheets.\n\nCSS controls how HTML elements look on a web page.\n\nYou can use CSS to control:\n- Colors and backgrounds\n- Fonts and text sizes\n- Spacing and borders\n- Flexbox and Grid layouts\n- Responsive designs\n\nExample:\n\nbody {\n    font-family: Arial, sans-serif;\n    background: #f0f0f0;\n}\n\nh1 {\n    color: blue;\n}\n\nbutton {\n    background: black;\n    color: white;\n    padding: 10px 20px;\n    border: none;\n    border-radius: 6px;\n}\n\nCSS works together with HTML to create attractive websites.",
+    "timestamp": 1794142411185
+  },
+  {
+    "role": "user",
+    "content": "PHP",
+    "timestamp": 1794142432445
+  },
+  {
+    "role": "assistant",
+    "content": "s torn at a angre l a ne n ns t nens ns ns tes t t",
+    "timestamp": 1794142432449
+  },
+  {
+    "role": "user",
+    "content": "PHP",
+    "timestamp": 1794142432450
+  },
+  {
+    "role": "assistant",
+    "content": "s torn at a angre l a ne n ns t nens ns ns tes t t",
+    "timestamp": 1794142432453
+  },
+  {
+    "role": "user",
+    "content": "Teach me step by step about: a story book",
+    "timestamp": 1794142477847
+  },
+  {
+    "role": "assistant",
+    "content": "erarerans ans.\ns ng aning ins te le to\nan to\ns mel",
+    "timestamp": 1794142477859
+  },
+  {
+    "role": "user",
+    "content": "Teach me step by step about: a story book",
+    "timestamp": 1794142477865
+  },
+  {
+    "role": "assistant",
+    "content": "erarerans ans.\ns ng aning ins te le to\nan to\ns mel",
+    "timestamp": 1794142477877
+  },
+  {
+    "role": "user",
+    "content": "Help me write and explain code for: html",
+    "timestamp": 1794142491448
+  },
+  {
+    "role": "assistant",
+    "content": "HTML stands for HyperText Markup Language.\n\nIt is the standard language used to structure web pages.\n\nHTML allows you to create:\n- Headings and paragraphs\n- Images and links\n- Buttons and forms\n- Tables and lists\n- Page sections\n\nHere is a simple HTML example:\n\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>My First Website</title>\n</head>\n<body>\n    <h1>Hello, World!</h1>\n    <p>I am learning HTML.</p>\n    <button>Click Me</button>\n</body>\n</html>\n\nExplanation:\n- <!DOCTYPE html> declares an HTML5 document.\n- <html> contains the entire page.\n- <head> contains page information.\n- <title> sets the browser tab title.\n- <body> contains visible page content.\n- <h1> creates a main heading.\n- <p> creates a paragraph.\n- <button> creates a button.\n\nHTML provides structure. CSS provides styling, and JavaScript provides behavior.",
+    "timestamp": 1794142491451
+  },
+  {
+    "role": "user",
+    "content": "Hi What is PHP",
+    "timestamp": 1794143361526
+  },
+  {
+    "role": "assistant",
+    "content": "as as intrarmons t meres in as.\nareleran t ns mele",
+    "timestamp": 1794143361532
+  },
+  {
+    "role": "user",
+    "content": "Hi What is PHP",
+    "timestamp": 1794143361533
+  },
+  {
+    "role": "assistant",
+    "content": "as as intrarmons t meres in as.\nareleran t ns mele",
+    "timestamp": 1794143361534
+  },
+  {
+    "role": "user",
+    "content": "PHP",
+    "timestamp": 1794143373880
+  },
+  {
+    "role": "assistant",
+    "content": "atores tin in at telelarararme anins.\nang tel inse",
+    "timestamp": 1794143373882
+  },
+  {
+    "role": "user",
+    "content": "PHP",
+    "timestamp": 1794143373884
+  },
+  {
+    "role": "assistant",
+    "content": "atores tin in at telelarararme anins.\nang tel inse",
+    "timestamp": 1794143373885
+  },
+  {
+    "role": "user",
+    "content": "HTML",
+    "timestamp": 1794143387106
+  },
+  {
+    "role": "assistant",
+    "content": "HTML stands for HyperText Markup Language.\n\nIt is the standard language used to structure web pages.\n\nHTML allows you to create:\n- Headings and paragraphs\n- Images and links\n- Buttons and forms\n- Tables and lists\n- Page sections\n\nHere is a simple HTML example:\n\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>My First Website</title>\n</head>\n<body>\n    <h1>Hello, World!</h1>\n    <p>I am learning HTML.</p>\n    <button>Click Me</button>\n</body>\n</html>\n\nExplanation:\n- <!DOCTYPE html> declares an HTML5 document.\n- <html> contains the entire page.\n- <head> contains page information.\n- <title> sets the browser tab title.\n- <body> contains visible page content.\n- <h1> creates a main heading.\n- <p> creates a paragraph.\n- <button> creates a button.\n\nHTML provides structure. CSS provides styling, and JavaScript provides behavior.",
+    "timestamp": 1794143387110
+  },
+  {
+    "role": "user",
+    "content": "RUST",
+    "timestamp": 1794143397580
+  },
+  {
+    "role": "assistant",
+    "content": "s ararng lars t tes.\nans.\narat t l ng lola me nins",
+    "timestamp": 1794143397584
+  },
+  {
+    "role": "user",
+    "content": "RUST",
+    "timestamp": 1794143397586
+  },
+  {
+    "role": "assistant",
+    "content": "s ararng lars t tes.\nans.\narat t l ng lola me nins",
+    "timestamp": 1794143397588
+  },
+  {
+    "role": "user",
+    "content": "Hi",
+    "timestamp": 1794146414253
+  },
+  {
+    "role": "assistant",
+    "content": "Hello! I'm SCRATCH-AI. How can I help you today?",
+    "timestamp": 1794146414264
+  },
+  {
+    "role": "user",
+    "content": "My name is roy",
+    "timestamp": 1794146422194
+  },
+  {
+    "role": "assistant",
+    "content": "roy",
+    "timestamp": 1794146422198
+  },
+  {
+    "role": "user",
+    "content": "Yes that's my name",
+    "timestamp": 1794146432907
+  },
+  {
+    "role": "assistant",
+    "content": "ereres atin l ten an ng t tin mas.\ns tes inton mes",
+    "timestamp": 1794146432909
+  },
+  {
+    "role": "user",
+    "content": "Yes that's my name",
+    "timestamp": 1794146432912
+  },
+  {
+    "role": "assistant",
+    "content": "ereres atin l ten an ng t tin mas.\ns tes inton mes",
+    "timestamp": 1794146432914
+  }
+]

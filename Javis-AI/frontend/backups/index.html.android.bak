@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#212121">
+    <title>SCRATCH-AI</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-top">
+                <div class="brand">
+                    <div class="brand-icon">S</div>
+                    <span>SCRATCH-AI</span>
+                </div>
+                <button class="icon-btn mobile-close" id="closeSidebar" aria-label="Close sidebar">✕</button>
+            </div>
+
+            <button class="new-chat-btn" id="newChat">
+                <span>＋</span> New chat
+            </button>
+
+            <div class="history-heading">Your conversations</div>
+            <div class="chat-list" id="chatList"></div>
+
+            <div class="sidebar-bottom">
+                <button class="sidebar-action" id="themeToggle">
+                    <span id="themeIcon">☀</span>
+                    <span id="themeLabel">Light mode</span>
+                </button>
+                <div class="profile">
+                    <div class="profile-avatar">S</div>
+                    <div>
+                        <strong>SCRATCH-AI</strong>
+                        <small>Independent AI project</small>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <button class="icon-btn menu-btn" id="openSidebar" aria-label="Open sidebar">☰</button>
+                <div class="mobile-brand">SCRATCH-AI</div>
+                <div class="model-label"><span class="status-dot"></span> Local AI</div>
+            </header>
+
+            <section class="conversation" id="conversation">
+                <div class="welcome" id="welcome">
+                    <div class="welcome-logo">S</div>
+                    <h1>What can I help you with?</h1>
+                    <p>Your independent AI assistant, built from scratch.</p>
+
+                    <div class="suggestions">
+                        <button class="suggestion" data-prompt="Explain how neural networks learn.">
+                            <span>◈</span>
+                            <strong>Learn AI</strong>
+                            <small>Explain neural networks</small>
+                        </button>
+                        <button class="suggestion" data-prompt="Teach me JavaScript from the beginning.">
+                            <span>⌘</span>
+                            <strong>Learn programming</strong>
+                            <small>Start with JavaScript</small>
+                        </button>
+                        <button class="suggestion" data-prompt="What is a Transformer model?">
+                            <span>◇</span>
+                            <strong>Explore Transformers</strong>
+                            <small>Understand the architecture</small>
+                        </button>
+                        <button class="suggestion" data-prompt="How can I build an AI assistant?">
+                            <span>✧</span>
+                            <strong>Build AI</strong>
+                            <small>Explore AI development</small>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="messages" id="messages"></div>
+                <div class="typing hidden" id="typing">
+                    <div class="assistant-avatar">S</div>
+                    <div class="typing-dots"><i></i><i></i><i></i></div>
+                </div>
+            </section>
+
+            <footer class="composer-area">
+                <form class="composer" id="chatForm">
+                    <textarea id="messageInput" rows="1"
+                        placeholder="Message SCRATCH-AI..."
+                        aria-label="Message SCRATCH-AI"></textarea>
+                    <button class="send-btn" id="sendButton" type="submit" aria-label="Send message">↑</button>
+                </form>
+                <p class="disclaimer">SCRATCH-AI is an experimental AI model. Its responses may be inaccurate.</p>
+            </footer>
+        </main>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <script src="/app.js"></script>
+</body>
+</html>
