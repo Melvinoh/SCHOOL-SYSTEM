@@ -248,7 +248,17 @@ export default function Administrators({ darkMode = false }) {
                                     </td>
                                     <td><span className={`ad-status ${String(a.account_status || "").toLowerCase()}`}>{a.account_status || "Unknown"}</span></td>
                                     <td>{a.created_at ? new Date(a.created_at).toLocaleDateString() : "—"}</td>
-                                    <td><button className="ad-action" onClick={() => openEdit(a)} title="Manage permissions"><SlidersHorizontal size={17}/></button></td>
+                                    <td>
+                                        {Number(a.is_main_admin) === 1 ? (
+                                            <span className="ad-protected" title="Main Administrator permissions cannot be changed">
+                                                <LockKeyhole size={14}/> Protected
+                                            </span>
+                                        ) : (
+                                            <button className="ad-action" onClick={() => openEdit(a)} title="Manage permissions">
+                                                <SlidersHorizontal size={17}/>
+                                            </button>
+                                        )}
+                                    </td>
                                 </tr>
                             ))}
                         </tbody>
