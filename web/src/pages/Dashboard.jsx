@@ -5,6 +5,7 @@ import Staffs from "./Staffs";
 import Administrators from "./Administrators";
 import Parents from "./Parents";
 import Attendance from "./Attendance";
+import JavisAI from "./JavisAI.jsx";
 import React, { useState, useEffect } from "react";
 import { apiRequest } from "../services/api";
 import DashboardAnalytics from "../components/DashboardAnalytics";
@@ -35,7 +36,8 @@ import {
     X,
     Calendar,
     ChartColumn,
-    Activity
+    Activity,
+    Bot
 } from "lucide-react";
 
 const navigation = [
@@ -43,6 +45,7 @@ const navigation = [
         title: "MAIN MENU",
         items: [
             { name: "Dashboard", icon: LayoutDashboard, permission: null },
+            { name: "Javis AI", icon: Bot, permission: null },
             { name: "Students", icon: GraduationCap, permission: ["create_students", "delete_students"] },
             { name: "Staffs", icon: BriefcaseBusiness, permission: ["view_teachers", "view_staff"] },
             { name: "Parents", icon: Users, permission: ["create_parents", "delete_parents"] },
@@ -74,7 +77,7 @@ const navigation = [
         items: [
             { name: "Permissions", icon: ShieldCheck, permission: ["manage_permissions"] },
             { name: "Audit Logs", icon: ScrollText, permission: ["view_audit_logs"] },
-            { name: "School Settings", icon: Settings, permission: ["manage_school_settings"] }
+            { name: "School Settings", icon: Settings, permission: ["manage_permissions"] }
         ]
     }
 ];
@@ -426,7 +429,9 @@ function Dashboard({ user, onLogout }) {
 
                 <div className="dashboard-content">
 
-                    {activePage === "Dashboard" ? (
+                    {activePage === "Javis AI" ? (
+                        <JavisAI />
+                    ) : activePage === "Dashboard" ? (
                         <>
 
                             <section className="welcome-section">

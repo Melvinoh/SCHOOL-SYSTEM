@@ -12,10 +12,20 @@ async function request(endpoint, options = {}) {
         }
     });
 
-    const result = await response.json().catch(() => ({
-        success: false,
-        message: "The server returned an invalid response."
-    }));
+    const contentType = response.headers.get("content-type") || "";
+    const responseText = await response.text();
+
+    let result;
+
+    try {
+        result = JSON.parse(responseText);
+    } catch {
+        throw new Error(
+            `Invalid server response. HTTP ${response.status}. ` +
+            `Content-Type: ${contentType}. ` +
+            `Response: ${responseText.slice(0, 300)}`
+        );
+    }
 
     if (!response.ok || result.success === false) {
         throw new Error(result.message || `Request failed (${response.status}).`);
