@@ -2,9 +2,12 @@ export class TextGenerator {
     constructor(model) {
         if (
             !model ||
-            typeof model.predictNext !== "function"
+            typeof model.predictNext !== "function" ||
+            !model.tokenizer ||
+            typeof model.tokenizer.encode !== "function" ||
+            typeof model.tokenizer.decode !== "function"
         ) {
-            throw new Error("A valid language model is required");
+            throw new Error("A valid language model with a tokenizer is required");
         }
 
         this.model = model;
@@ -13,53 +16,58 @@ export class TextGenerator {
     sampleToken(probabilities, options = {}) {
         const temperature = options.temperature ?? 0.8;
         const topK = options.topK ?? 5;
+        const repetitionPenalty = options.repetitionPenalty ?? 1.15;
 
-        if (
-            !Number.isFinite(temperature) ||
-            temperature <= 0
-        ) {
+        if (!Number.isFinite(temperature) || temperature <= 0) {
             throw new Error("Temperature must be positive");
         }
 
-        if (
-            !Number.isInteger(topK) ||
-            topK < 1
-        ) {
+        if (!Number.isInteger(topK) || topK < 1) {
             throw new Error("topK must be a positive integer");
         }
 
-        if (!Array.isArray(probabilities)) {
+        if (!Number.isFinite(repetitionPenalty) || repetitionPenalty < 1) {
+            throw new Error("repetitionPenalty must be at least 1");
+        }
+
+        if (!Array.isArray(probabilities) || !probabilities.length) {
             throw new Error("Invalid probability distribution");
         }
+
+        const recent = new Set(options.recentTokenIds ?? []);
 
         const candidates = probabilities
             .map((probability, tokenId) => ({
                 tokenId,
-                probability
+                probability: recent.has(tokenId)
+                    ? probability / repetitionPenalty
+                    : probability
             }))
             .filter(item =>
                 Number.isFinite(item.probability) &&
-                item.probability > 0
+                item.probability > 0 &&
+                ![0, 1, 2].includes(item.tokenId)
             )
-            .sort((a, b) =>
-                b.probability - a.probability
-            )
+            .sort((a, b) => b.probability - a.probability)
             .slice(0, topK);
 
-        if (candidates.length === 0) {
+        if (!candidates.length) {
             throw new Error("No valid token probabilities");
         }
 
+        if (options.greedy === true) {
+            return candidates[0].tokenId;
+        }
+
         const weights = candidates.map(item =>
-            Math.exp(
-                Math.log(item.probability) / temperature
-            )
+            Math.pow(item.probability, 1 / temperature)
         );
 
-        const total = weights.reduce(
-            (sum, weight) => sum + weight,
-            0
-        );
+        const total = weights.reduce((sum, weight) => sum + weight, 0);
+
+        if (!Number.isFinite(total) || total <= 0) {
+            return candidates[0].tokenId;
+        }
 
         let random = Math.random() * total;
 
@@ -80,20 +88,14 @@ export class TextGenerator {
             maxTokens = options.maxTokens ?? 50;
         }
 
-        if (
-            !Number.isInteger(maxTokens) ||
-            maxTokens < 0
-        ) {
+        if (!Number.isInteger(maxTokens) || maxTokens < 0) {
             throw new Error("maxTokens must be a non-negative integer");
         }
 
         const temperature = options.temperature ?? 0.8;
         const topK = options.topK ?? 5;
 
-        if (
-            !Number.isFinite(temperature) ||
-            temperature <= 0
-        ) {
+        if (!Number.isFinite(temperature) || temperature <= 0) {
             throw new Error("Temperature must be positive");
         }
 
@@ -101,18 +103,28 @@ export class TextGenerator {
             throw new Error("topK must be a positive integer");
         }
 
-        let text = String(prompt ?? "");
+        const originalPrompt = String(prompt ?? "");
 
-        if (!text.trim()) {
+        if (!originalPrompt.trim()) {
             throw new Error("Prompt cannot be empty");
         }
 
-        for (let i = 0; i < maxTokens; i++) {
-            const input = [...text].slice(
-                -this.model.maxLength
-            ).join("");
+        const tokenizer = this.model.tokenizer;
+        const contextIds = tokenizer.encode(originalPrompt);
 
-            const prediction = this.model.predictNext(input);
+        if (!contextIds.length) {
+            throw new Error("Prompt did not produce any tokens");
+        }
+
+        const generatedIds = [];
+        const recentTokenIds = [];
+        const maxLength = this.model.maxLength ?? 128;
+        const repetitionWindow = options.repetitionWindow ?? 12;
+
+        for (let i = 0; i < maxTokens; i++) {
+            const currentContext = contextIds.slice(-maxLength);
+            const contextText = tokenizer.decode(currentContext);
+            const prediction = this.model.predictNext(contextText);
 
             if (
                 !prediction ||
@@ -123,18 +135,49 @@ export class TextGenerator {
 
             const tokenId = this.sampleToken(
                 prediction.probabilities,
-                { temperature, topK }
+                {
+                    temperature,
+                    topK,
+                    greedy: options.greedy,
+                    repetitionPenalty: options.repetitionPenalty,
+                    recentTokenIds: recentTokenIds.slice(-repetitionWindow)
+                }
             );
 
-            const token = this.model.tokenizer.decode([tokenId]);
+            // Stop at the tokenizer's end-of-sequence token.
+            if (tokenId === 3) {
+                break;
+            }
+
+            const token = tokenizer.getToken
+                ? tokenizer.getToken(tokenId)
+                : tokenizer.vocab[tokenId];
 
             if (!token || token === "<UNK>") {
                 break;
             }
 
-            text += token;
+            generatedIds.push(tokenId);
+            contextIds.push(tokenId);
+            recentTokenIds.push(tokenId);
         }
 
-        return text;
+        if (!generatedIds.length) {
+            return originalPrompt;
+        }
+
+        // Decode the whole sequence together so word spacing is preserved.
+        const continuation = tokenizer.decode(generatedIds);
+
+        if (!continuation) {
+            return originalPrompt;
+        }
+
+        const needsSpace =
+            !/\s$/.test(originalPrompt) &&
+            !/^[.,!?;:%)}\]]/.test(continuation) &&
+            !/[([{\/]$/.test(originalPrompt);
+
+        return originalPrompt + (needsSpace ? " " : "") + continuation;
     }
 }
