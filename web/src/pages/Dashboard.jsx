@@ -1,8 +1,8 @@
 import AcademicCalendar from "./AcademicCalendar";
 import AcademicYearSettings from "./AcademicYearSettings";
 import Students from "./Students";
-import Teachers from "./Teachers";
 import Staffs from "./Staffs";
+import Administrators from "./Administrators";
 import Parents from "./Parents";
 import Attendance from "./Attendance";
 import React, { useState, useEffect } from "react";
@@ -44,10 +44,9 @@ const navigation = [
         items: [
             { name: "Dashboard", icon: LayoutDashboard, permission: null },
             { name: "Students", icon: GraduationCap, permission: ["create_students", "delete_students"] },
-            { name: "Teachers", icon: BriefcaseBusiness, permission: ["create_teachers", "delete_teachers"] },
+            { name: "Staffs", icon: BriefcaseBusiness, permission: ["view_teachers", "view_staff"] },
             { name: "Parents", icon: Users, permission: ["create_parents", "delete_parents"] },
-            { name: "Staff", icon: ShieldCheck, permission: ["create_staff", "delete_staff"] },
-            { name: "Administrators", icon: Users, permission: ["create_admins", "delete_admins"] }
+            { name: "Administrators", icon: ShieldCheck, permission: ["view_administrators"] }
         ]
     },
     {
@@ -250,9 +249,9 @@ function Dashboard({ user, onLogout }) {
             icon: Plus
         },
         {
-            label: "Create Teacher",
-            permission: "create_teachers",
-            page: "Teachers",
+            label: "Manage Staff",
+            permission: "view_staff",
+            page: "Staffs",
             icon: Plus
         },
         {
@@ -578,10 +577,12 @@ function Dashboard({ user, onLogout }) {
                         <AcademicCalendar darkMode={darkMode} />
                     ) : activePage === "Students" ? (
                         <Students />
-                    ) : activePage === "Teachers" ? (
-                        <Teachers />
+                    ) : activePage === "Staffs" ? (
+                        <Staffs darkMode={darkMode} />
                     ) : activePage === "Parents" ? (
                         <Parents />
+                    ) : activePage === "Administrators" ? (
+                        <Administrators darkMode={darkMode} />
                     ) : (
                         <section className="module-placeholder">
                             <div className="module-placeholder-icon">
