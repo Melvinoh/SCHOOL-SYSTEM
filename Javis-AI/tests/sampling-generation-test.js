@@ -13,7 +13,7 @@ const prediction = engine.predictNext("hello");
 
 assert.ok(prediction.probabilities.length > 0);
 
-console.log("Next-character probabilities: PASS");
+console.log("Next-token probabilities: PASS");
 
 const sampledId = engine.sampleNextToken(
     prediction.probabilities,
@@ -36,7 +36,16 @@ const output = engine.generate("hello", {
 });
 
 assert.ok(output.startsWith("hello"));
-assert.ok(Array.from(output).length <= 35);
+const promptTokenCount =
+    engine.tokenizer.encode("hello").length;
+
+const generatedTokenCount =
+    engine.tokenizer.encode(output).length;
+
+assert.ok(
+    generatedTokenCount <= promptTokenCount + 30,
+    "Generation exceeded the requested token limit"
+);
 
 console.log("Sampled text generation: PASS");
 console.log("\nGenerated output:");

@@ -1,0 +1,97 @@
+[
+  {
+    "role": "user",
+    "content": "Hi",
+    "timestamp": 1797263644071
+  },
+  {
+    "role": "assistant",
+    "content": "Hello! I'm SCRATCH-AI. How can I help you today?",
+    "timestamp": 1797263644081
+  },
+  {
+    "role": "user",
+    "content": "How are you",
+    "timestamp": 1797263649178
+  },
+  {
+    "role": "assistant",
+    "content": "I'm doing well and ready to help! What would you like to talk about?",
+    "timestamp": 1797263649193
+  },
+  {
+    "role": "memory",
+    "content": "roy",
+    "timestamp": 1797263660320
+  },
+  {
+    "role": "user",
+    "content": "My name is roy",
+    "timestamp": 1797263660367
+  },
+  {
+    "role": "assistant",
+    "content": "roy",
+    "timestamp": 1797263660376
+  },
+  {
+    "role": "user",
+    "content": "Yes",
+    "timestamp": 1797263664186
+  },
+  {
+    "role": "assistant",
+    "content": "is?iswhatisais.isaa..iswhatisiswhat.?aisaisa.a.isisais.isaisaisis?is?a..whatwhat?whatwhat",
+    "timestamp": 1797263664195
+  },
+  {
+    "role": "user",
+    "content": "Yes",
+    "timestamp": 1797263664204
+  },
+  {
+    "role": "assistant",
+    "content": "is?iswhatisais.isaa..iswhatisiswhat.?aisaisa.a.isisais.isaisaisis?is?a..whatwhat?whatwhat",
+    "timestamp": 1797263664216
+  },
+  {
+    "role": "user",
+    "content": "What's your name",
+    "timestamp": 1797263675823
+  },
+  {
+    "role": "assistant",
+    "content": "aisis?awhatwhatais.isa?aisisa?whataisaisisisisisisiswhatisisisiswhatisisisisaiswhatisisawhatawhatwhata",
+    "timestamp": 1797263675826
+  },
+  {
+    "role": "user",
+    "content": "What's your name",
+    "timestamp": 1797263675830
+  },
+  {
+    "role": "assistant",
+    "content": "aisis?awhatwhatais.isa?aisisa?whataisaisisisisisisiswhatisisisiswhatisisisisaiswhatisisawhatawhatwhata",
+    "timestamp": 1797263675833
+  },
+  {
+    "role": "user",
+    "content": "Teach me a difficult topic step by step, with examples.",
+    "timestamp": 1797263693522
+  },
+  {
+    "role": "assistant",
+    "content": "iswhataa.?..isiswhatiswhatisisiswhatawhat..isaaa.isa?whatwhat.whata?iswhat?what?.isisisiswhatisis??",
+    "timestamp": 1797263693525
+  },
+  {
+    "role": "user",
+    "content": "Teach me a difficult topic step by step, with examples.",
+    "timestamp": 1797263693527
+  },
+  {
+    "role": "assistant",
+    "content": "iswhataa.?..isiswhatiswhatisisiswhatawhat..isaaa.isa?whatwhat.whata?iswhat?what?.isisisiswhatisis??",
+    "timestamp": 1797263693529
+  }
+]

@@ -2,126 +2,189 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#212121">
-    <title>SCRATCH-AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#090b14">
+    <meta name="description" content="SCRATCH-AI personal intelligent assistant">
+    <title>SCRATCH-AI — Your AI Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <div class="app-shell">
 
-    <header class="topbar">
-        <div class="top-left">
-            <button class="header-icon" id="openSidebar" aria-label="Open menu">
-                <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-            </button>
-            <button class="brand-button" id="brandButton">
-                SCRATCH-AI <span class="chevron">⌄</span>
-            </button>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+            <a class="brand" href="/">
+                <span class="brand-logo">S</span>
+                <span class="brand-name">SCRATCH<span>-AI</span></span>
+            </a>
+            <button class="icon-button sidebar-close" id="closeSidebar" aria-label="Close sidebar">×</button>
         </div>
-        <div class="top-right">
-            <button class="header-icon" id="newChat" aria-label="New chat">
-                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-            </button>
-            <button class="header-icon" id="topMore" aria-label="More options">
-                <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
-            </button>
-        </div>
-    </header>
 
-    <main class="main-area" id="mainArea">
-        <section class="welcome" id="welcome">
-            <h1>Where should we begin?</h1>
+        <button class="new-chat-button" id="sidebarNewChat">
+            <span>＋</span> New conversation
+            <kbd>⌘ K</kbd>
+        </button>
+
+        <div class="sidebar-tools">
+            <button class="side-link" id="searchChats">
+                <span class="side-icon">⌕</span> Search conversations
+            </button>
+            <button class="side-link" id="libraryButton">
+                <span class="side-icon">▤</span> Knowledge library
+                <span class="coming-soon">SOON</span>
+            </button>
+        </div>
+
+        <div class="history-heading">
+            <span>YOUR WORKSPACE</span>
+            <span class="history-count" id="chatCount">0</span>
+        </div>
+
+        <div class="chat-history" id="chatList"></div>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <span>Workspace ready</span>
+            </div>
+
+            <button class="side-link theme-button" id="themeToggle">
+                <span class="side-icon" id="themeIcon">☼</span>
+                <span id="themeLabel">Light appearance</span>
+                <span class="theme-shortcut">◐</span>
+            </button>
+
+            <div class="account-row">
+                <div class="account-avatar">S</div>
+                <div class="account-info">
+                    <strong>SCRATCH-AI</strong>
+                    <small>Personal assistant</small>
+                </div>
+                <span class="account-more">•••</span>
+            </div>
+        </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main class="main-panel">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="icon-button mobile-menu" id="openSidebar" aria-label="Open sidebar">☰</button>
+                <div class="breadcrumb">
+                    <span>Workspace</span>
+                    <span class="breadcrumb-separator">/</span>
+                    <strong id="currentTitle">New conversation</strong>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="connection-indicator">
+                    <span class="status-dot"></span>
+                    <span>Local AI</span>
+                </div>
+                <button class="icon-button" id="newChat" aria-label="New chat" title="New conversation">＋</button>
+                <button class="icon-button" id="topMore" aria-label="Conversation options" title="More options">•••</button>
+            </div>
+        </header>
+
+        <section class="main-area" id="mainArea">
+            <div class="welcome" id="welcome">
+                <div class="welcome-orb">
+                    <div class="orb-inner">S</div>
+                    <span class="orb-ring ring-one"></span>
+                    <span class="orb-ring ring-two"></span>
+                </div>
+
+                <div class="welcome-eyebrow">
+                    <span class="status-dot"></span> YOUR PERSONAL AI ASSISTANT
+                </div>
+
+                <h1>Think bigger.<br><span>Let's build something.</span></h1>
+                <p class="welcome-description">
+                    Ask questions, explore ideas, solve problems and create with SCRATCH-AI.
+                </p>
+
+                <div class="suggestion-grid">
+                    <button class="suggestion-card" data-prompt="Explain how artificial intelligence works in simple terms.">
+                        <span class="suggestion-icon purple">✳</span>
+                        <strong>Explore AI</strong>
+                        <small>Understand artificial intelligence</small>
+                        <span class="suggestion-arrow">↗</span>
+                    </button>
+                    <button class="suggestion-card" data-prompt="Help me plan and build a modern software project step by step.">
+                        <span class="suggestion-icon blue">⌘</span>
+                        <strong>Build something</strong>
+                        <small>Plan a software project</small>
+                        <span class="suggestion-arrow">↗</span>
+                    </button>
+                    <button class="suggestion-card" data-prompt="Teach me a difficult topic step by step, with examples.">
+                        <span class="suggestion-icon cyan">◇</span>
+                        <strong>Learn something</strong>
+                        <small>Get a step-by-step lesson</small>
+                        <span class="suggestion-arrow">↗</span>
+                    </button>
+                    <button class="suggestion-card" data-prompt="Help me think through a problem and find a practical solution.">
+                        <span class="suggestion-icon orange">◎</span>
+                        <strong>Solve a problem</strong>
+                        <small>Work through an idea</small>
+                        <span class="suggestion-arrow">↗</span>
+                    </button>
+                </div>
+            </div>
+
+            <section class="messages" id="messages"></section>
+
+            <div class="typing hidden" id="typing">
+                <div class="assistant-avatar">S</div>
+                <div>
+                    <div class="typing-label">SCRATCH-AI is thinking</div>
+                    <div class="typing-indicator"><i></i><i></i><i></i></div>
+                </div>
+            </div>
         </section>
 
-        <section class="messages" id="messages"></section>
+        <footer class="composer-area">
+            <div class="composer-container">
+                <div class="attachment-preview hidden" id="attachmentPreview">
+                    <span class="attachment-file-icon">▤</span>
+                    <span id="attachmentName"></span>
+                    <button id="removeAttachment" aria-label="Remove attachment">×</button>
+                </div>
 
-        <div class="typing hidden" id="typing">
-            <div class="assistant-avatar">S</div>
-            <div class="typing-indicator"><i></i><i></i><i></i></div>
-        </div>
+                <div class="quick-menu hidden" id="quickMenu">
+                    <div class="quick-menu-heading">ASSISTANT TOOLS</div>
+                    <button data-tool="search"><span>⌕</span><div><strong>Explore</strong><small>Explore a topic or idea</small></div></button>
+                    <button data-tool="reason"><span>◈</span><div><strong>Reason</strong><small>Think through a problem</small></div></button>
+                    <button data-tool="learn"><span>▧</span><div><strong>Learn</strong><small>Get a step-by-step lesson</small></div></button>
+                    <button data-tool="code"><span>⌘</span><div><strong>Code</strong><small>Write and explain code</small></div></button>
+                </div>
+
+                <form class="composer" id="chatForm">
+                    <button type="button" class="composer-icon" id="plusButton" title="Attach a text file" aria-label="Attach file">＋</button>
+                    <textarea id="messageInput" rows="1" maxlength="10000" placeholder="Message SCRATCH-AI..." aria-label="Your message"></textarea>
+                    <button type="button" class="composer-icon tools-button" id="toolsButton" title="Assistant tools">✧</button>
+                    <button type="button" class="composer-icon voice-button" id="voiceButton" title="Voice input" aria-label="Voice input">♩</button>
+                    <button type="submit" class="send-button" id="sendButton" aria-label="Send message" title="Send message">
+                        <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                    </button>
+                </form>
+                <div class="composer-hint">
+                    <span><kbd>Enter</kbd> to send <span class="hint-divider">·</span> <kbd>Shift + Enter</kbd> for a new line</span>
+                    <span>SCRATCH-AI <span class="hint-version">LOCAL</span></span>
+                </div>
+            </div>
+            <p class="footer-note">AI can make mistakes. Verify important information.</p>
+        </footer>
     </main>
-
-    <footer class="composer-area">
-        <div class="composer-wrap">
-            <div class="attachment-preview hidden" id="attachmentPreview">
-                <span id="attachmentName"></span>
-                <button id="removeAttachment" aria-label="Remove attachment">×</button>
-            </div>
-
-            <form class="composer" id="chatForm">
-                <button class="composer-icon plus-button" id="plusButton" type="button" aria-label="Add attachment">
-                    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-                </button>
-
-                <textarea id="messageInput" rows="1" placeholder="Ask anything" aria-label="Message SCRATCH-AI"></textarea>
-
-                <button class="composer-tool" id="toolsButton" type="button" aria-label="Quick tools">
-                    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2"/><circle cx="15" cy="12" r="2"/></svg>
-                </button>
-
-                <button class="voice-button" id="voiceButton" type="button" aria-label="Voice input">
-                    <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>
-                </button>
-
-                <button class="send-button" id="sendButton" type="submit" aria-label="Send message">
-                    <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-                </button>
-            </form>
-
-            <div class="quick-menu hidden" id="quickMenu">
-                <button data-tool="search">⌕ <span>Search</span></button>
-                <button data-tool="reason">◈ <span>Reason</span></button>
-                <button data-tool="learn">▧ <span>Learn</span></button>
-                <button data-tool="code">⌘ <span>Code</span></button>
-            </div>
-        </div>
-        <p class="footer-note">SCRATCH-AI can make mistakes. Check important information.</p>
-    </footer>
 </div>
 
-<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
-
-<aside class="mobile-sidebar" id="sidebar">
-    <div class="sidebar-header">
-        <div class="sidebar-brand"><span class="brand-mark">S</span> SCRATCH-AI</div>
-        <button class="header-icon" id="closeSidebar" aria-label="Close menu">✕</button>
-    </div>
-
-    <div class="sidebar-actions">
-        <button class="nav-action" id="sidebarNewChat">
-            <span class="nav-symbol">＋</span> New chat
-        </button>
-        <button class="nav-action" id="searchChats">
-            <span class="nav-symbol">⌕</span> Search chats
-        </button>
-        <button class="nav-action" id="libraryButton">
-            <span class="nav-symbol">▤</span> Library
-        </button>
-    </div>
-
-    <div class="sidebar-section-title">Your chats</div>
-    <div class="chat-history" id="chatList"></div>
-
-    <div class="sidebar-bottom">
-        <button class="nav-action" id="themeToggle">
-            <span class="nav-symbol" id="themeIcon">☼</span>
-            <span id="themeLabel">Light appearance</span>
-        </button>
-        <div class="account-row">
-            <div class="account-avatar">S</div>
-            <div class="account-info">
-                <strong>SCRATCH-AI</strong>
-                <small>Personal assistant</small>
-            </div>
-            <span class="account-more">•••</span>
-        </div>
-    </div>
-</aside>
-
 <div class="context-menu hidden" id="contextMenu">
-    <button id="renameChat">Rename chat</button>
-    <button id="deleteCurrentChat">Delete chat</button>
+    <button id="renameChat"><span>✎</span> Rename conversation</button>
+    <button class="danger-action" id="deleteCurrentChat"><span>⌫</span> Delete conversation</button>
 </div>
 
 <input type="file" id="fileInput" hidden accept=".txt,.md,.js,.json,.html,.css,.py,.java,.csv">

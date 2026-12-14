@@ -21,6 +21,12 @@ const FRONTEND = path.join(ROOT, "frontend");
 const WORKSPACE = path.join(ROOT, "workspace");
 const USERS_DIR = path.join(WORKSPACE, "users");
 
+try {
+    process.loadEnvFile(path.join(ROOT, ".env"));
+} catch (error) {
+    if (error.code !== "ENOENT") throw error;
+}
+
 const ACCOUNTS_FILE = path.join(WORKSPACE, "accounts.json");
 const CHATS_FILE = path.join(WORKSPACE, "chats.json");
 
@@ -261,6 +267,31 @@ function authenticatedUser(request) {
 }
 
 function requireUser(request) {
+    const expectedSecret = process.env.JAVIS_INTERNAL_SECRET || "";
+    const suppliedSecret = request.headers["x-javis-internal-secret"];
+    const schoolUserId = request.headers["x-javis-user-id"];
+
+    if (
+        expectedSecret &&
+        typeof suppliedSecret === "string" &&
+        typeof schoolUserId === "string" &&
+        /^\d+$/.test(schoolUserId)
+    ) {
+        const expected = Buffer.from(expectedSecret);
+        const supplied = Buffer.from(suppliedSecret);
+
+        if (
+            expected.length === supplied.length &&
+            timingSafeEqual(expected, supplied)
+        ) {
+            return {
+                id: `pcea-${schoolUserId}`,
+                name: "PCEA Academy Administrator",
+                email: ""
+            };
+        }
+    }
+
     const user = authenticatedUser(request);
 
     if (!user) {

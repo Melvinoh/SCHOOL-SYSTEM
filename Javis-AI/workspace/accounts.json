@@ -22,5 +22,21 @@
     "salt": "19286f24a9665b4eba97d857241a5538",
     "passwordHash": "d99bb1db534ad8dd4134b9128b29e1d2d2ad180e90ac7d03b68530896bf5b72e6282a022c59864e2908c44d09afef0d40c3735c48600b0a49cb08c35225828f4",
     "createdAt": "2026-11-08T22:15:25.634Z"
+  },
+  {
+    "id": "820c7740-5dfc-461e-977f-c16c6f13074c",
+    "name": "Mark",
+    "email": "kinyony@gmail.com",
+    "salt": "0dc3090e7a232ce82e4e10c7dc333c98",
+    "passwordHash": "eabae99a3d699d38999e5e5d5afce143d128a50d3d2cf2b61f8e8b5087fb1ff000dd333cf8e8bc7b5d1b832d24ecec56297b6e8696722ec4488e6ae7b57e5a43",
+    "createdAt": "2026-12-14T15:32:57.999Z"
+  },
+  {
+    "id": "657514b0-db5a-4d90-8e67-2caaf0f26a17",
+    "name": "Joseph",
+    "email": "kanyoyo@gmail.com",
+    "salt": "eaaaaf9d567f26ccf91251e73279d654",
+    "passwordHash": "9dad24661f696b5ab36537d2396323d349b6416eef3aa436ea375f190f35f29fba5d0406dfbb3005a4f76d7beaff9e9b7e60b3da4e1720021c3aa8fb8fdbeeb5",
+    "createdAt": "2026-12-14T15:53:44.959Z"
   }
 ]

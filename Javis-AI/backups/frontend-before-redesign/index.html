@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#212121">
+    <title>SCRATCH-AI</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app-shell">
+
+    <header class="topbar">
+        <div class="top-left">
+            <button class="header-icon" id="openSidebar" aria-label="Open menu">
+                <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <button class="brand-button" id="brandButton">
+                SCRATCH-AI <span class="chevron">⌄</span>
+            </button>
+        </div>
+        <div class="top-right">
+            <button class="header-icon" id="newChat" aria-label="New chat">
+                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <button class="he
+              ader-icon" id="topMore" aria-label="More options">
+                <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="main-area" id="mainArea">
+        <section class="welcome" id="welcome">
+            <h1>Where should we begin?</h1>
+        </section>
+
+        <section class="messages" id="messages"></section>
+
+        <div class="typing hidden" id="typing">
+            <div class="assistant-avatar">S</div>
+            <div class="typing-indicator"><i></i><i></i><i></i></div>
+        </div>
+    </main>
+
+    <footer class="composer-area">
+        <div class="composer-wrap">
+            <div class="attachment-preview hidden" id="attachmentPreview">
+                <span id="attachmentName"></span>
+                <button id="removeAttachment" aria-label="Remove attachment">×</button>
+            </div>
+
+
+
+            <div class="quick-menu hidden" id="quickMenu">
+                <button data-tool="search">⌕ <span>Search</span></button>
+                <button data-tool="reason">◈ <span>Reason</span></button>
+                <button data-tool="learn">▧ <span>Learn</span></button>
+                <button data-tool="code">⌘ <span>Code</span></button>
+            </div>
+        </div>
+        <p class="footer-note">SCRATCH-AI can make mistakes. Check important information.</p>
+    </footer>
+</div>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+<aside class="mobile-sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-brand"><span class="brand-mark">S</span> SCRATCH-AI</div>
+        <button class="header-icon" id="closeSidebar" aria-label="Close menu">✕</button>
+    </div>
+
+    <div class="sidebar-actions">
+        <button class="nav-action" id="sidebarNewChat">
+            <span class="nav-symbol">＋</span> New chat
+        </button>
+        <button class="nav-action" id="searchChats">
+            <span class="nav-symbol">⌕</span> Search chats
+        </button>
+        <button class="nav-action" id="libraryButton">
+            <span class="nav-symbol">▤</span> Library
+        </button>
+    </div>
+
+    <div class="sidebar-section-title">Your chats</div>
+    <div class="chat-history" id="chatList"></div>
+
+    <div class="sidebar-bottom">
+        <button class="nav-action" id="themeToggle">
+            <span class="nav-symbol" id="themeIcon">☼</span>
+            <span id="themeLabel">Light appearance</span>
+        </button>
+        <div class="account-row">
+            <div class="account-avatar">S</div>
+            <div class="account-info">
+                <strong>SCRATCH-AI</strong>
+                <small>Personal assistant</small>
+            </div>
+            <span class="account-more">•••</span>
+        </div>
+    </div>
+</aside>
+
+<div class="context-menu hidden" id="contextMenu">
+    <button id="renameChat">Rename chat</button>
+    <button id="deleteCurrentChat">Delete chat</button>
+</div>
+
+<input type="file" id="fileInput" hidden accept=".txt,.md,.js,.json,.html,.css,.py,.java,.csv">
+
+<script src="/app.js"></script>
+<script src="/auth.js"></script>
+</body>
+</html>

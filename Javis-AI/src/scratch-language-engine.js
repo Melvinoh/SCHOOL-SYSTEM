@@ -242,48 +242,88 @@ export class ScratchLanguageEngine {
         const temperature = options.temperature ?? 0.8;
         const topK = options.topK ?? 5;
 
-        if (
-            !Number.isInteger(maxTokens) ||
-            maxTokens < 1
-        ) {
+        if (!Number.isInteger(maxTokens) || maxTokens < 1) {
             throw new Error("maxTokens must be a positive integer");
         }
-
         if (!Number.isFinite(temperature) || temperature <= 0) {
             throw new Error("Temperature must be positive");
         }
-
         if (!Number.isInteger(topK) || topK < 1) {
             throw new Error("topK must be a positive integer");
         }
 
-        let text = String(prompt);
-
-        if (!text.length) {
+        const promptText = String(prompt);
+        if (!promptText.trim()) {
             throw new Error("Prompt cannot be empty");
         }
 
-        for (let i = 0; i < maxTokens; i++) {
-            const context = Array.from(text)
-                .slice(-this.maxLength)
-                .join("");
+        const promptIds = this.tokenizer.encode(promptText);
+        if (!promptIds.length) {
+            throw new Error("Prompt must contain at least one token");
+        }
 
-            const prediction = this.predictNext(context);
+        const generatedIds = [];
+
+        for (let i = 0; i < maxTokens; i++) {
+            const contextIds = [
+                ...promptIds,
+                ...generatedIds
+            ].slice(-this.maxLength);
+
+            const contextText = this.tokenizer.decode(contextIds);
+            const prediction = this.predictNext(contextText);
 
             const nextTokenId = this.sampleNextToken(
                 prediction.probabilities,
-                { temperature, topK, greedy: options.greedy }
+                {
+                    temperature,
+                    topK,
+                    greedy: options.greedy
+                }
             );
 
-            const nextToken = this.tokenizer.vocab[nextTokenId];
-
-            if (!nextToken || nextToken === "<UNK>") {
+            if (
+                !Number.isInteger(nextTokenId) ||
+                nextTokenId <= 3 ||
+                nextTokenId >= this.tokenizer.vocab.length
+            ) {
                 break;
             }
 
-            text += nextToken;
+            generatedIds.push(nextTokenId);
         }
 
-        return text;
+        if (!generatedIds.length) {
+            return promptText;
+        }
+
+        const generatedText = this.tokenizer.decode(generatedIds);
+        const firstToken = this.tokenizer.getToken(generatedIds[0]);
+
+        const punctuation = ".,!?;:%)}]";
+        const openingSymbols = "([{";
+
+        const startsWithPunctuation =
+            firstToken.length === 1 &&
+            punctuation.includes(firstToken);
+
+        const trimmedPrompt = promptText.trimEnd();
+        const endsWithOpeningSymbol =
+            trimmedPrompt.length > 0 &&
+            openingSymbols.includes(
+                trimmedPrompt[trimmedPrompt.length - 1]
+            );
+
+        const promptHasTrailingWhitespace =
+            trimmedPrompt.length !== promptText.length;
+
+        const separator =
+            promptHasTrailingWhitespace ||
+            startsWithPunctuation ||
+            endsWithOpeningSymbol
+                ? ""
+                : " ";
+
+        return promptText + separator + generatedText;
     }
 }

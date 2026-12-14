@@ -299,5 +299,339 @@
         }
       ]
     }
+  ],
+  "820c7740-5dfc-461e-977f-c16c6f13074c": [
+    {
+      "id": "5827a0ac-756d-43a3-a650-b0a94fcf632a",
+      "title": "What's my name",
+      "createdAt": "2026-12-14T15:35:46.021Z",
+      "updatedAt": "2026-12-14T15:35:57.534Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's my name",
+          "timestamp": "2026-12-14T15:35:46.021Z"
+        },
+        {
+          "role": "assistant",
+          "content": "isisisisis.?awhatwhatisa??isisa?iswhatisis?isa.a.what?.what.?whatisiswhatwhatawhatis?isisis??isa",
+          "timestamp": "2026-12-14T15:35:46.462Z"
+        },
+        {
+          "role": "user",
+          "content": "Scratch",
+          "timestamp": "2026-12-14T15:35:57.001Z"
+        },
+        {
+          "role": "assistant",
+          "content": "a.isais?.is.a?.a.whatiswhatwhat?awhatwhatisisis.?is?whatisisis?what???ais??isis.is?is.a",
+          "timestamp": "2026-12-14T15:35:57.534Z"
+        }
+      ]
+    },
+    {
+      "id": "1db7ae91-58a0-403e-8618-379920a66f9d",
+      "title": "My name is roy",
+      "createdAt": "2026-12-14T15:35:26.552Z",
+      "updatedAt": "2026-12-14T15:35:31.583Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "My name is roy",
+          "timestamp": "2026-12-14T15:35:26.552Z"
+        },
+        {
+          "role": "assistant",
+          "content": "roy",
+          "timestamp": "2026-12-14T15:35:26.625Z"
+        },
+        {
+          "role": "user",
+          "content": "Ys",
+          "timestamp": "2026-12-14T15:35:31.060Z"
+        },
+        {
+          "role": "assistant",
+          "content": "what?.?isisis????whatwhatisis.awhataisisisaiswhat?isis?what.what.iswhatwhatis?is.ais?.awhatwhatwhat?what",
+          "timestamp": "2026-12-14T15:35:31.583Z"
+        }
+      ]
+    }
+  ],
+  "pcea-4": [
+    {
+      "id": "0f349a30-fe3a-4e8b-90aa-5bcd1ab56ac8",
+      "title": "What is Artificial Intelligence",
+      "createdAt": "2026-12-14T16:22:07.560Z",
+      "updatedAt": "2026-12-14T16:22:25.813Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What is Artificial Intelligence",
+          "timestamp": "2026-12-14T16:22:07.560Z"
+        },
+        {
+          "role": "assistant",
+          "content": "iswhatiswhat?whataiswhatisiswhat?aisis..isis?whatis?..??whatiswhatisisa???a.what..is.?isaa.is",
+          "timestamp": "2026-12-14T16:22:08.047Z"
+        },
+        {
+          "role": "user",
+          "content": "Hi",
+          "timestamp": "2026-12-14T16:22:17.541Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello! I'm SCRATCH-AI. How can I help you today?",
+          "timestamp": "2026-12-14T16:22:17.593Z"
+        },
+        {
+          "role": "user",
+          "content": "How are ypu",
+          "timestamp": "2026-12-14T16:22:25.286Z"
+        },
+        {
+          "role": "assistant",
+          "content": "??whatisis.what?what..aisis?whatais?iswhatwhata?isisis.isis??awhatwhatisisa??isaisawhat.aisiswhat",
+          "timestamp": "2026-12-14T16:22:25.813Z"
+        }
+      ]
+    },
+    {
+      "id": "10fffa58-62fd-4e02-8606-c2151ab50220",
+      "title": "What is artificial intelligence?\nEx",
+      "createdAt": "2026-12-14T16:01:56.705Z",
+      "updatedAt": "2026-12-14T16:05:19.312Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What is artificial intelligence?\nExplain machine learning.\nWhat is the difference between HTML and CSS?\nHow do fractions work?\nExplain photosynthesis.\nWhat is cybersecurity?\nHow can I improve my study habits?\nWhat is the difference between formative and summative assessment?",
+          "timestamp": "2026-12-14T16:01:56.706Z"
+        },
+        {
+          "role": "assistant",
+          "content": "HTML basics (HTML)\n\nHTML stands for HyperText Markup Language. It structures web pages using elements such as headings, paragraphs, links, images, forms and buttons. HTML describes page content; CSS styles it and JavaScript adds interaction.\n\nWould you like an example or a small exercise on this topic?",
+          "timestamp": "2026-12-14T16:01:56.767Z"
+        },
+        {
+          "role": "user",
+          "content": "What is artificial intelligence?",
+          "timestamp": "2026-12-14T16:02:26.658Z"
+        },
+        {
+          "role": "assistant",
+          "content": "whatisisa.iswhatiswhatwhatis?whatwhata.a?is?iswhatisisisisawhataaisisawhatisaa.is?is.awhat?what.?is?",
+          "timestamp": "2026-12-14T16:02:27.055Z"
+        },
+        {
+          "role": "user",
+          "content": "What is artificial intelligence",
+          "timestamp": "2026-12-14T16:05:18.981Z"
+        },
+        {
+          "role": "assistant",
+          "content": "aiswhatisis?is?aiswhatisisisisawhatisaisaisawhatiswhatisais..aaisaisaawhatwhatisaawhatisisiswhatis.",
+          "timestamp": "2026-12-14T16:05:19.312Z"
+        }
+      ]
+    },
+    {
+      "id": "9c7ce62d-020c-45cf-8c87-51deb7ece0f1",
+      "title": "Hello Javis. You are the AI assista",
+      "createdAt": "2026-12-14T15:51:08.415Z",
+      "updatedAt": "2026-12-14T15:51:08.446Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hello Javis. You are the AI assistant for PCEA Academy. Introduce yourself and explain how you can help manage the school.",
+          "timestamp": "2026-12-14T15:51:08.415Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Programming loops (General)\n\nA loop repeats a block of instructions. Common types include for loops and while loops. Loops are useful for processing lists, repeating calculations and automating repetitive tasks.\n\nWould you like an example or a small exercise on this topic?",
+          "timestamp": "2026-12-14T15:51:08.446Z"
+        }
+      ]
+    },
+    {
+      "id": "a7cffa3b-e90d-4ec4-bf38-5b23338dbd7c",
+      "title": "Help me plan activities for PCEA Ac",
+      "createdAt": "2026-12-14T15:50:15.925Z",
+      "updatedAt": "2026-12-14T15:50:15.937Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Help me plan activities for PCEA Academy.",
+          "timestamp": "2026-12-14T15:50:15.925Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Programming loops (General)\n\nA loop repeats a block of instructions. Common types include for loops and while loops. Loops are useful for processing lists, repeating calculations and automating repetitive tasks.\n\nWould you like an example or a small exercise on this topic?",
+          "timestamp": "2026-12-14T15:50:15.937Z"
+        }
+      ]
+    },
+    {
+      "id": "aa444ba7-4415-4f77-8f3c-d54e6fa7962d",
+      "title": "Help me analyse our school's academ",
+      "createdAt": "2026-12-14T15:49:51.935Z",
+      "updatedAt": "2026-12-14T15:50:04.335Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Help me analyse our school's academic performance.",
+          "timestamp": "2026-12-14T15:49:51.935Z"
+        },
+        {
+          "role": "assistant",
+          "content": "HTML forms (HTML)\n\nHTML forms collect user information. A form can contain input fields, labels, buttons and other controls. The input element supports types such as text, email, password and number.\n\nWould you like an example or a small exercise on this topic?",
+          "timestamp": "2026-12-14T15:49:51.945Z"
+        },
+        {
+          "role": "user",
+          "content": "Javis",
+          "timestamp": "2026-12-14T15:50:03.753Z"
+        },
+        {
+          "role": "assistant",
+          "content": "?a.is?aa.is.what.is?.isiswhatisis.?isiswhataaisisisisis?a?isaisisiswhatiswhatiswhat?.isis.",
+          "timestamp": "2026-12-14T15:50:04.335Z"
+        }
+      ]
+    },
+    {
+      "id": "efebf92f-a6cf-42fb-b22d-9ed7ff676eb7",
+      "title": "I am roy",
+      "createdAt": "2026-12-14T15:49:34.995Z",
+      "updatedAt": "2026-12-14T15:49:35.660Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I am roy",
+          "timestamp": "2026-12-14T15:49:34.995Z"
+        },
+        {
+          "role": "assistant",
+          "content": "aiswhataisais.a.aisa?is?aiswhatwhatwhat.isisa.isis?ais.??whataisis.is???whatisis?iswhatwhat",
+          "timestamp": "2026-12-14T15:49:35.660Z"
+        }
+      ]
+    },
+    {
+      "id": "4f51ef78-6fe1-4a20-8bfb-e0a4e8ed1370",
+      "title": "Hi",
+      "createdAt": "2026-12-14T15:49:02.827Z",
+      "updatedAt": "2026-12-14T15:49:18.041Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi",
+          "timestamp": "2026-12-14T15:49:02.827Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello! I'm SCRATCH-AI. How can I help you today?",
+          "timestamp": "2026-12-14T15:49:02.950Z"
+        },
+        {
+          "role": "user",
+          "content": "How are you",
+          "timestamp": "2026-12-14T15:49:10.309Z"
+        },
+        {
+          "role": "assistant",
+          "content": "I'm doing well and ready to help! What would you like to talk about?",
+          "timestamp": "2026-12-14T15:49:10.366Z"
+        },
+        {
+          "role": "user",
+          "content": "Ai",
+          "timestamp": "2026-12-14T15:49:17.203Z"
+        },
+        {
+          "role": "assistant",
+          "content": "isiswhatisisaiswhat?aisis.what?a?what??is.?a?isisis..what.whatwhatis?iswhat?is?.?of?whatisaiswhat",
+          "timestamp": "2026-12-14T15:49:18.041Z"
+        }
+      ]
+    }
+  ],
+  "657514b0-db5a-4d90-8e67-2caaf0f26a17": [
+    {
+      "id": "9d93f534-62f2-456e-ab0f-a04813baf1fe",
+      "title": "Teach me a difficult topic step by ",
+      "createdAt": "2026-12-14T15:54:53.143Z",
+      "updatedAt": "2026-12-14T15:54:53.534Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Teach me a difficult topic step by step, with examples.",
+          "timestamp": "2026-12-14T15:54:53.144Z"
+        },
+        {
+          "role": "assistant",
+          "content": "iswhataa.?..isiswhatiswhatisisiswhatawhat..isaaa.isa?whatwhat.whata?iswhat?what?.isisisiswhatisis??",
+          "timestamp": "2026-12-14T15:54:53.534Z"
+        }
+      ]
+    },
+    {
+      "id": "33ef5044-e2f5-45d2-9a2b-b0d8cc5bb454",
+      "title": "Hi",
+      "createdAt": "2026-12-14T15:54:03.998Z",
+      "updatedAt": "2026-12-14T15:54:35.838Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi",
+          "timestamp": "2026-12-14T15:54:03.998Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello! I'm SCRATCH-AI. How can I help you today?",
+          "timestamp": "2026-12-14T15:54:04.087Z"
+        },
+        {
+          "role": "user",
+          "content": "How are you",
+          "timestamp": "2026-12-14T15:54:09.175Z"
+        },
+        {
+          "role": "assistant",
+          "content": "I'm doing well and ready to help! What would you like to talk about?",
+          "timestamp": "2026-12-14T15:54:09.211Z"
+        },
+        {
+          "role": "user",
+          "content": "My name is roy",
+          "timestamp": "2026-12-14T15:54:20.318Z"
+        },
+        {
+          "role": "assistant",
+          "content": "roy",
+          "timestamp": "2026-12-14T15:54:20.384Z"
+        },
+        {
+          "role": "user",
+          "content": "Yes",
+          "timestamp": "2026-12-14T15:54:23.602Z"
+        },
+        {
+          "role": "assistant",
+          "content": "is?iswhatisais.isaa..iswhatisiswhat.?aisaisa.a.isisais.isaisaisis?is?a..whatwhat?whatwhat",
+          "timestamp": "2026-12-14T15:54:24.226Z"
+        },
+        {
+          "role": "user",
+          "content": "What's your name",
+          "timestamp": "2026-12-14T15:54:35.422Z"
+        },
+        {
+          "role": "assistant",
+          "content": "aisis?awhatwhatais.isa?aisisa?whataisaisisisisisisiswhatisisisiswhatisisisisaiswhatisisawhatawhatwhata",
+          "timestamp": "2026-12-14T15:54:35.837Z"
+        }
+      ]
+    }
   ]
 }

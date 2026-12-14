@@ -1,3 +1,5 @@
+"use strict";
+
 const $ = id => document.getElementById(id);
 
 const STORAGE_KEY = "scratch-ai-conversations-v1";
@@ -11,8 +13,8 @@ let attachedName = "";
 
 function loadChats() {
     try {
-        const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-        return Array.isArray(value) ? value : [];
+        const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        return Array.isArray(data) ? data : [];
     } catch {
         return [];
     }
@@ -26,12 +28,20 @@ function currentChat() {
     return chats.find(chat => chat.id === currentChatId);
 }
 
+function updateTitle() {
+    const chat = currentChat();
+    $("currentTitle").textContent = chat?.title || "New conversation";
+}
+
 function newChat() {
+    if (busy) return;
+
     const chat = {
         id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
-        title: "New chat",
+        title: "New conversation",
         messages: [],
-        createdAt: Date.now()
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
     };
 
     chats.unshift(chat);
@@ -42,16 +52,41 @@ function newChat() {
     $("messageInput").focus();
 }
 
-function deleteChat(id) {
-    chats = chats.filter(chat => chat.id !== id);
-    if (currentChatId === id) currentChatId = chats[0]?.id || null;
+async function deleteChat(id) {
+    const chat = chats.find(item => item.id === id);
+    if (!chat) return;
+
+    if (!confirm(`Delete "${chat.title}"? This cannot be undone.`)) return;
+
+    try {
+        const response = await fetch("/api/chats/" + encodeURIComponent(id), {
+            method: "DELETE"
+        });
+
+        if (!response.ok && response.status !== 404) {
+            throw new Error("Server could not delete this conversation.");
+        }
+    } catch (error) {
+        alert(error.message);
+        return;
+    }
+
+    chats = chats.filter(item => item.id !== id);
+
+    if (currentChatId === id) {
+        currentChatId = chats[0]?.id || null;
+    }
+
     saveChats();
-    render();
+    if (!currentChatId) newChat();
+    else render();
 }
 
 function renderChatList() {
     const list = $("chatList");
     list.replaceChildren();
+
+    $("chatCount").textContent = chats.length;
 
     chats.forEach(chat => {
         const row = document.createElement("div");
@@ -59,18 +94,20 @@ function renderChatList() {
 
         const title = document.createElement("span");
         title.className = "chat-title";
-        title.textContent = chat.title;
+        title.textContent = chat.title || "New conversation";
 
         const remove = document.createElement("button");
         remove.className = "chat-delete";
         remove.textContent = "×";
-        remove.setAttribute("aria-label", "Delete " + chat.title);
+        remove.setAttribute("aria-label", "Delete " + title.textContent);
+
         remove.addEventListener("click", event => {
             event.stopPropagation();
             deleteChat(chat.id);
         });
 
         row.append(title, remove);
+
         row.addEventListener("click", () => {
             currentChatId = chat.id;
             render();
@@ -85,14 +122,12 @@ function renderMessages() {
     const container = $("messages");
     container.replaceChildren();
 
-    const chat = currentChat();
-    const messages = chat?.messages || [];
-
+    const messages = currentChat()?.messages || [];
     $("welcome").classList.toggle("hidden", messages.length > 0);
 
     messages.forEach(message => {
         const row = document.createElement("div");
-        row.className = "message " + message.role;
+        row.className = "message " + (message.role === "assistant" ? "assistant" : "user");
 
         if (message.role === "assistant") {
             const avatar = document.createElement("div");
@@ -103,11 +138,13 @@ function renderMessages() {
 
         const content = document.createElement("div");
         content.className = "message-content";
-        content.textContent = message.content;
+        content.textContent = message.content || "";
         row.append(content);
+
         container.append(row);
     });
 
+    updateTitle();
     scrollToBottom();
 }
 
@@ -118,7 +155,8 @@ function render() {
 
 function scrollToBottom() {
     requestAnimationFrame(() => {
-        $("mainArea").scrollTop = $("mainArea").scrollHeight;
+        const area = $("mainArea");
+        area.scrollTop = area.scrollHeight;
     });
 }
 
@@ -126,10 +164,19 @@ function addMessage(role, content) {
     const chat = currentChat();
     if (!chat) return;
 
-    chat.messages.push({ role, content });
+    chat.messages.push({
+        role,
+        content,
+        timestamp: new Date().toISOString()
+    });
 
-    if (role === "user" && chat.title === "New chat") {
-        chat.title = content.slice(0, 42) + (content.length > 42 ? "..." : "");
+    chat.updatedAt = new Date().toISOString();
+
+    if (role === "user" && (
+        chat.title === "New conversation" ||
+        chat.title === "New chat"
+    )) {
+        chat.title = content.slice(0, 38) + (content.length > 38 ? "..." : "");
     }
 
     saveChats();
@@ -138,12 +185,18 @@ function addMessage(role, content) {
 
 async function sendMessage(text) {
     let message = text.trim();
+
     if (busy || (!message && !attachedText)) return;
 
     if (!currentChat()) newChat();
 
     if (attachedText) {
         message += "\n\nAttached file: " + attachedName + "\n\n" + attachedText;
+    }
+
+    if (message.length > 10000) {
+        alert("Your message is too long. Please shorten the text or attachment.");
+        return;
     }
 
     const conversationId = currentChatId;
@@ -158,6 +211,7 @@ async function sendMessage(text) {
     busy = true;
     $("sendButton").disabled = true;
     $("typing").classList.remove("hidden");
+    $("sendButton").textContent = "…";
     scrollToBottom();
 
     try {
@@ -173,18 +227,22 @@ async function sendMessage(text) {
             throw new Error(data.error || data.message || "Server error " + response.status);
         }
 
-        addMessage("assistant", data.answer || data.response || "The model returned an empty response.");
+        addMessage(
+            "assistant",
+            data.answer || data.response || "The model returned an empty response."
+        );
 
     } catch (error) {
         addMessage(
             "assistant",
-            "I couldn't connect to the SCRATCH-AI backend.\n\n" +
-            "Check that your local server is running on port 3002.\n\n" +
+            "I couldn't complete that request.\n\n" +
+            "Please check that the SCRATCH-AI server is running and try again.\n\n" +
             "Details: " + error.message
         );
     } finally {
         busy = false;
         $("sendButton").disabled = false;
+        $("sendButton").innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
         $("typing").classList.add("hidden");
         $("messageInput").focus();
     }
@@ -207,14 +265,32 @@ function closeSidebar() {
 }
 
 function applyTheme(theme) {
-    document.body.classList.toggle("light", theme === "light");
-    $("themeIcon").textContent = theme === "light" ? "☾" : "☼";
-    $("themeLabel").textContent = theme === "light" ? "Dark appearance" : "Light appearance";
-    localStorage.setItem(THEME_KEY, theme);
+    const selected = theme === "light" ? "light" : "dark";
+
+    document.body.classList.toggle("light", selected === "light");
+    $("themeIcon").textContent = selected === "light" ? "☾" : "☼";
+    $("themeLabel").textContent = selected === "light" ? "Dark appearance" : "Light appearance";
+
+    localStorage.setItem(THEME_KEY, selected);
 }
 
 function showContextMenu() {
     $("contextMenu").classList.toggle("hidden");
+}
+
+function renameCurrentChat() {
+    const chat = currentChat();
+    if (!chat) return;
+
+    const title = prompt("Enter a new conversation name:", chat.title);
+
+    if (title && title.trim()) {
+        chat.title = title.trim().slice(0, 80);
+        saveChats();
+        render();
+    }
+
+    $("contextMenu").classList.add("hidden");
 }
 
 $("newChat").addEventListener("click", newChat);
@@ -243,27 +319,14 @@ $("themeToggle").addEventListener("click", () => {
 });
 
 $("topMore").addEventListener("click", showContextMenu);
+$("renameChat").addEventListener("click", renameCurrentChat);
 
 $("deleteCurrentChat").addEventListener("click", () => {
+    $("contextMenu").classList.add("hidden");
     if (currentChatId) deleteChat(currentChatId);
-    $("contextMenu").classList.add("hidden");
 });
 
-$("renameChat").addEventListener("click", () => {
-    const chat = currentChat();
-    if (!chat) return;
-    const title = prompt("Enter a new conversation name:", chat.title);
-    if (title && title.trim()) {
-        chat.title = title.trim();
-        saveChats();
-        renderChatList();
-    }
-    $("contextMenu").classList.add("hidden");
-});
-
-$("plusButton").addEventListener("click", () => {
-    $("fileInput").click();
-});
+$("plusButton").addEventListener("click", () => $("fileInput").click());
 
 $("fileInput").addEventListener("change", async event => {
     const file = event.target.files?.[0];
@@ -278,7 +341,7 @@ $("fileInput").addEventListener("change", async event => {
     try {
         attachedText = await file.text();
         attachedName = file.name;
-        $("attachmentName").textContent = "📄 " + file.name;
+        $("attachmentName").textContent = file.name;
         $("attachmentPreview").classList.remove("hidden");
     } catch {
         alert("Unable to read this file.");
@@ -300,13 +363,13 @@ $("toolsButton").addEventListener("click", () => {
 $("quickMenu").querySelectorAll("button").forEach(button => {
     button.addEventListener("click", () => {
         const prompts = {
-            search: "Help me search my available knowledge about: ",
+            search: "Help me explore this topic: ",
             reason: "Think carefully and explain your reasoning about: ",
             learn: "Teach me step by step about: ",
             code: "Help me write and explain code for: "
         };
 
-        $("messageInput").value = prompts[button.dataset.tool];
+        $("messageInput").value = prompts[button.dataset.tool] || "";
         $("quickMenu").classList.add("hidden");
         $("messageInput").focus();
         resizeInput();
@@ -317,7 +380,7 @@ $("voiceButton").addEventListener("click", () => {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
     if (!SpeechRecognition) {
-        alert("Voice typing is not supported by this browser. You can use your Android keyboard's microphone instead.");
+        alert("Voice typing is not supported by this browser. You can use your Android keyboard microphone.");
         return;
     }
 
@@ -339,9 +402,13 @@ $("searchChats").addEventListener("click", () => {
     const query = prompt("Search your conversations:");
     if (query === null) return;
 
+    const value = query.toLowerCase().trim();
+
     const match = chats.find(chat =>
-        chat.title.toLowerCase().includes(query.toLowerCase()) ||
-        chat.messages.some(message => message.content.toLowerCase().includes(query.toLowerCase()))
+        (chat.title || "").toLowerCase().includes(value) ||
+        (chat.messages || []).some(message =>
+            (message.content || "").toLowerCase().includes(value)
+        )
     );
 
     if (match) {
@@ -354,14 +421,36 @@ $("searchChats").addEventListener("click", () => {
 });
 
 $("libraryButton").addEventListener("click", () => {
-    alert("Your SCRATCH-AI knowledge library will be connected here in a future update.");
+    alert("The knowledge library interface will be connected in a future update.");
+});
+
+document.querySelectorAll(".suggestion-card").forEach(button => {
+    button.addEventListener("click", () => {
+        $("messageInput").value = button.dataset.prompt || "";
+        $("messageInput").focus();
+        resizeInput();
+    });
 });
 
 document.addEventListener("click", event => {
     if (!event.target.closest("#topMore") && !event.target.closest("#contextMenu")) {
         $("contextMenu").classList.add("hidden");
     }
+
     if (!event.target.closest("#toolsButton") && !event.target.closest("#quickMenu")) {
+        $("quickMenu").classList.add("hidden");
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        newChat();
+    }
+
+    if (event.key === "Escape") {
+        closeSidebar();
+        $("contextMenu").classList.add("hidden");
         $("quickMenu").classList.add("hidden");
     }
 });
