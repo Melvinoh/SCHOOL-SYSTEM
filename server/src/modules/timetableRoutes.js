@@ -12,6 +12,36 @@ const DAYS = [
 const validId = value => /^[1-9][0-9]*$/.test(String(value ?? ""));
 const validTime = value => /^([01]\d|2[0-3]):[0-5]\d$/.test(String(value ?? ""));
 
+function getClassSection(level, name = "") {
+    const value = `${level || ""} ${name || ""}`
+        .toLowerCase()
+        .replace(/[_-]+/g, " ")
+        .trim();
+
+    if (
+        /pre primary|preprimary|nursery|play ?group|baby class|middle class|top class|pp[12]/i.test(value)
+    ) {
+        return "pre_primary";
+    }
+
+    const grade = value.match(/grade\s*(\d+)/i);
+    if (grade) {
+        const number = Number(grade[1]);
+        if (number >= 1 && number <= 6) return "primary";
+        if (number >= 7 && number <= 9) return "jss";
+    }
+
+    if (/junior secondary|junior school|\bjss\b|secondary/i.test(value)) {
+        return "jss";
+    }
+
+    if (/\bprimary\b/i.test(value)) {
+        return "primary";
+    }
+
+    return null;
+}
+
 const selectQuery = `
     SELECT
         t.id,
@@ -57,16 +87,45 @@ async function validateAndCheck(data, excludeId = null) {
 
     const [references] = await pool.execute(
         `SELECT
-            (SELECT COUNT(*) FROM school_classes WHERE id = ? AND status = 'active') AS classExists,
-            (SELECT COUNT(*) FROM subjects WHERE id = ? AND status = 'active') AS subjectExists,
-            (SELECT COUNT(*) FROM teachers WHERE id = ? AND status = 'active') AS teacherExists`,
+            c.id AS classId,
+            c.name AS className,
+            c.level AS classLevel,
+            s.id AS subjectId,
+            s.name AS subjectName,
+            s.school_section AS subjectSection,
+            te.id AS teacherId
+         FROM school_classes c
+         CROSS JOIN subjects s
+         CROSS JOIN teachers te
+         WHERE c.id = ?
+           AND c.status = 'active'
+           AND s.id = ?
+           AND s.status = 'active'
+           AND te.id = ?
+           AND te.status = 'active'
+         LIMIT 1`,
         [classId, subjectId, teacherId]
     );
 
-    const ref = references[0];
-
-    if (!ref.classExists || !ref.subjectExists || !ref.teacherExists) {
+    if (!references.length) {
         return "The selected class, subject or teacher is not active or does not exist.";
+    }
+
+    const ref = references[0];
+    const classSection = getClassSection(ref.classLevel, ref.className);
+
+    if (!classSection) {
+        return `The school section for ${ref.className} could not be identified. Please check the class level before adding this lesson.`;
+    }
+
+    if (classSection !== ref.subjectSection) {
+        const labels = {
+            pre_primary: "Pre-Primary",
+            primary: "Primary",
+            jss: "Junior Secondary"
+        };
+
+        return `${ref.subjectName} belongs to ${labels[ref.subjectSection] || ref.subjectSection}, but ${ref.className} belongs to ${labels[classSection]}. You cannot schedule this subject for that class.`;
     }
 
     let sql = `
@@ -141,10 +200,10 @@ router.get(
     async (req, res, next) => {
         try {
             const [classes] = await pool.query(
-                "SELECT id, name FROM school_classes WHERE status = 'active' ORDER BY name"
+                "SELECT id, name, level FROM school_classes WHERE status = 'active' ORDER BY name"
             );
             const [subjects] = await pool.query(
-                "SELECT id, name, subject_code FROM subjects WHERE status = 'active' ORDER BY name"
+                "SELECT id, name, subject_code, school_section FROM subjects WHERE status = 'active' ORDER BY name"
             );
             const [teachers] = await pool.query(
                 `SELECT id, first_name, second_name

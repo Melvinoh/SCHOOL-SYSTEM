@@ -15,6 +15,28 @@ const ROW_HEIGHT = 30;
 
 const COLORS = ["blue", "purple", "teal", "orange", "pink", "indigo"];
 
+function getClassSection(level, name = "") {
+    const value = `${level || ""} ${name || ""}`
+        .toLowerCase()
+        .replace(/[_-]+/g, " ")
+        .trim();
+
+    if (/pre primary|preprimary|nursery|play ?group|baby class|middle class|top class|pp[12]/i.test(value)) {
+        return "pre_primary";
+    }
+
+    const grade = value.match(/grade\s*(\d+)/i);
+    if (grade) {
+        const number = Number(grade[1]);
+        if (number >= 1 && number <= 6) return "primary";
+        if (number >= 7 && number <= 9) return "jss";
+    }
+
+    if (/junior secondary|junior school|\bjss\b|secondary/i.test(value)) return "jss";
+    if (/\bprimary\b/i.test(value)) return "primary";
+    return null;
+}
+
 const toMinutes = time => {
     const [hours, minutes] = String(time || "00:00").slice(0, 5).split(":").map(Number);
     return hours * 60 + minutes;
@@ -78,8 +100,48 @@ function LessonModal({
 
     const change = event => {
         const { name, value } = event.target;
+
+        if (name === "classId") {
+            const selectedClass = options.classes.find(
+                item => String(item.id) === String(value)
+            );
+            const selectedSection = selectedClass
+                ? getClassSection(selectedClass.level, selectedClass.name)
+                : null;
+
+            setForm(previous => {
+                const currentSubject = options.subjects.find(
+                    item => String(item.id) === String(previous.subjectId)
+                );
+
+                const keepSubject = currentSubject &&
+                    selectedSection &&
+                    currentSubject.school_section === selectedSection;
+
+                return {
+                    ...previous,
+                    classId: value,
+                    subjectId: keepSubject ? previous.subjectId : ""
+                };
+            });
+            return;
+        }
+
         setForm(previous => ({ ...previous, [name]: value }));
     };
+
+    const selectedClass = options.classes.find(
+        item => String(item.id) === String(form.classId)
+    );
+    const selectedSection = selectedClass
+        ? getClassSection(selectedClass.level, selectedClass.name)
+        : null;
+
+    const availableSubjects = selectedSection
+        ? options.subjects.filter(
+            item => item.school_section === selectedSection
+        )
+        : [];
 
     const submit = event => {
         event.preventDefault();
@@ -121,9 +183,21 @@ function LessonModal({
 
                             <div className="tt-field">
                                 <label>Subject</label>
-                                <select name="subjectId" value={form.subjectId} onChange={change} required>
-                                    <option value="">Select subject</option>
-                                    {options.subjects.map(item => (
+                                <select
+                                    name="subjectId"
+                                    value={form.subjectId}
+                                    onChange={change}
+                                    required
+                                    disabled={!form.classId || availableSubjects.length === 0}
+                                >
+                                    <option value="">
+                                        {!form.classId
+                                            ? "Select a class first"
+                                            : availableSubjects.length
+                                                ? "Select subject"
+                                                : "No subjects for this section"}
+                                    </option>
+                                    {availableSubjects.map(item => (
                                         <option key={item.id} value={item.id}>
                                             {item.subject_code ? `${item.subject_code} — ` : ""}{item.name}
                                         </option>
@@ -345,17 +419,50 @@ export default function Timetable() {
 
     return (
         <div className="timetable-page">
-            <div className="tt-page-heading">
-                <div>
-                    <div className="tt-eyebrow"><CalendarDays size={15} /> ACADEMIC MANAGEMENT</div>
-                    <h1>School Timetable</h1>
-                    <p>Plan and manage weekly lessons, classes and teacher schedules.</p>
+            <section className="tt-hero">
+                <div className="tt-hero-overlay">
+                    <div className="tt-hero-copy">
+                        <span className="tt-hero-eyebrow">
+                            PCEA ACADEMY · ACADEMIC MANAGEMENT
+                        </span>
+                        <h1>Build a smarter school week.</h1>
+                        <p>
+                            Plan lessons, coordinate teachers and keep every
+                            class on schedule.
+                        </p>
+                    </div>
+
+                    <div className="tt-hero-actions">
+                        <button
+                            className="tt-hero-glass"
+                            type="button"
+                            onClick={loadData}
+                            disabled={loading}
+                        >
+                            <RefreshCw size={16} className={loading ? "tt-spin" : ""} />
+                            <span>Refresh</span>
+                        </button>
+
+                        <button
+                            className="tt-hero-glass"
+                            type="button"
+                            onClick={printPage}
+                        >
+                            <Printer size={16} />
+                            <span>Print</span>
+                        </button>
+
+                        <button
+                            className="tt-hero-add"
+                            type="button"
+                            onClick={() => openCreate()}
+                        >
+                            <Plus size={18} />
+                            <span>Add lesson</span>
+                        </button>
+                    </div>
                 </div>
-                <div className="tt-heading-actions">
-                    <button className="tt-print-button" onClick={printPage}><Printer size={17} /> Print</button>
-                    <button className="tt-add-button" onClick={() => openCreate()}><Plus size={18} /> Add lesson</button>
-                </div>
-            </div>
+            </section>
 
             <div className="tt-summary-grid">
                 <div className="tt-summary-card">
