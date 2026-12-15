@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
     Bot,
     Menu,
@@ -20,6 +20,31 @@ function createChat() {
         title: "New chat",
         messages: []
     };
+}
+
+const JAVIS_STORAGE_KEY = "pcea_academy_javis_chats_v1";
+
+function loadJavisConversations() {
+    try {
+        const saved = JSON.parse(
+            localStorage.getItem(JAVIS_STORAGE_KEY) || "null"
+        );
+
+        if (Array.isArray(saved) && saved.length > 0) {
+            const valid = saved.filter(chat =>
+                chat &&
+                typeof chat.id === "string" &&
+                typeof chat.title === "string" &&
+                Array.isArray(chat.messages)
+            );
+
+            if (valid.length > 0) return valid;
+        }
+    } catch (error) {
+        console.error("Could not load Javis chats:", error);
+    }
+
+    return [createChat()];
 }
 
 function renderInline(text) {
@@ -121,13 +146,12 @@ function MessageContent({ text }) {
 }
 
 function JavisAI() {
-    const [conversations, setConversations] = useState(() => [{
-        ...createChat(),
-        title: "New chat"
-    }]);
+    const [conversations, setConversations] = useState(
+        loadJavisConversations
+    );
 
     const [activeId, setActiveId] = useState(
-        () => String(Date.now())
+        () => loadJavisConversations()[0].id
     );
     const [drawerOpen, setDrawerOpen] = useState(false);
     const [input, setInput] = useState("");
@@ -137,6 +161,18 @@ function JavisAI() {
 
     const textareaRef = useRef(null);
     const bottomRef = useRef(null);
+
+    // Save conversations whenever messages or titles change.
+    useEffect(() => {
+        try {
+            localStorage.setItem(
+                JAVIS_STORAGE_KEY,
+                JSON.stringify(conversations)
+            );
+        } catch (error) {
+            console.error("Could not save Javis chats:", error);
+        }
+    }, [conversations]);
 
     const activeChat = conversations.find(chat => chat.id === activeId)
         || conversations[0];
@@ -199,10 +235,15 @@ function JavisAI() {
         if (!message || loading || !activeChat) return;
 
         const chatId = activeChat.id;
+        const previousHistory = messages.slice(-20).map(item => ({
+            role: item.role,
+            text: item.text
+        }));
 
         updateMessages(chatId, previous => [
             ...previous,
-            { role: "user", text: message }
+            { role: "user", text: message },
+            { role: "assistant", text: "" }
         ]);
 
         setConversations(previous =>
@@ -221,23 +262,136 @@ function JavisAI() {
             textareaRef.current.style.height = "auto";
         }
 
+        let assistantText = "";
+
         try {
-            const result = await apiRequest("/javis/chat", {
+            const token = localStorage.getItem("school_token");
+            const apiUrl =
+                `${window.location.protocol}//${window.location.hostname}:5000/api`;
+
+            const response = await fetch(`${apiUrl}/javis/chat`, {
                 method: "POST",
-                body: JSON.stringify({ message })
+                headers: {
+                    "Content-Type": "application/json",
+                    ...(token ? { Authorization: `Bearer ${token}` } : {})
+                },
+                body: JSON.stringify({
+                    message,
+                    history: previousHistory
+                })
             });
 
-            updateMessages(chatId, previous => [
-                ...previous,
-                {
-                    role: "assistant",
-                    text: result.data.reply || "I could not generate a response."
+            if (!response.ok) {
+                let errorMessage = `Request failed (${response.status}).`;
+
+                try {
+                    const data = await response.json();
+                    errorMessage = data.message || errorMessage;
+                } catch {}
+
+                throw new Error(errorMessage);
+            }
+
+            if (!response.body) {
+                throw new Error("Streaming is not supported by this connection.");
+            }
+
+            const contentType = response.headers.get("content-type") || "";
+
+            if (!contentType.includes("text/event-stream")) {
+                throw new Error("The server did not return a streaming response.");
+            }
+
+            const reader = response.body.getReader();
+            const decoder = new TextDecoder();
+            let buffer = "";
+
+            function updateAssistantMessage() {
+                updateMessages(chatId, previous => {
+                    const updated = [...previous];
+                    const last = updated.length - 1;
+
+                    if (last >= 0 && updated[last].role === "assistant") {
+                        updated[last] = {
+                            ...updated[last],
+                            text: assistantText
+                        };
+                    }
+
+                    return updated;
+                });
+            }
+
+            function processEvent(eventText) {
+                const dataLines = eventText
+                    .split("\n")
+                    .filter(line => line.startsWith("data:"));
+
+                for (const line of dataLines) {
+                    const payload = line.slice(5).trim();
+
+                    if (!payload) continue;
+
+                    const data = JSON.parse(payload);
+
+                    if (data.error) {
+                        throw new Error(data.error);
+                    }
+
+                    if (data.text) {
+                        assistantText += data.text;
+                        updateAssistantMessage();
+                    }
                 }
-            ]);
+            }
+
+            while (true) {
+                const { value, done } = await reader.read();
+
+                if (done) break;
+
+                buffer += decoder.decode(value, { stream: true });
+                buffer = buffer.replace(/\r\n/g, "\n");
+
+                const events = buffer.split("\n\n");
+                buffer = events.pop() || "";
+
+                for (const eventText of events) {
+                    processEvent(eventText);
+                }
+            }
+
+            buffer += decoder.decode();
+
+            if (buffer.trim()) {
+                processEvent(buffer);
+            }
+
+            if (!assistantText.trim()) {
+                throw new Error("Javis returned an empty response. Please try again.");
+            }
+
         } catch (err) {
+            if (!assistantText) {
+                updateMessages(chatId, previous => {
+                    const updated = [...previous];
+
+                    if (
+                        updated.length &&
+                        updated[updated.length - 1].role === "assistant" &&
+                        !updated[updated.length - 1].text
+                    ) {
+                        updated.pop();
+                    }
+
+                    return updated;
+                });
+            }
+
             setError(err.message || "Something went wrong. Please try again.");
         } finally {
             setLoading(false);
+
             setTimeout(() => {
                 bottomRef.current?.scrollIntoView({
                     behavior: "smooth",

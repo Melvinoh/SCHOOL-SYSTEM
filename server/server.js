@@ -3,6 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 
 import authRoutes from "./src/routes/authRoutes.js";
+import javisRoutes from "./src/routes/javisRoutes.js";
 import parentRoutes from "./src/routes/parentRoutes.js";
 import moduleRoutes from "./src/modules/moduleRoutes.js";
 
@@ -25,6 +26,7 @@ app.use(express.json({ limit: "1mb" }));
 
 // Existing authentication endpoints remain unchanged.
 app.use("/api/auth", authRoutes);
+app.use("/api/javis", javisRoutes);
 app.use("/api/parent", parentRoutes);
 
 // School management modules.

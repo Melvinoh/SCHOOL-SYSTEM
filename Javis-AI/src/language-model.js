@@ -20,6 +20,7 @@ export class LanguageModelHead {
         const max = Math.max(...logits);
         const values = logits.map(x => Math.exp(x - max));
         const total = values.reduce((sum, x) => sum + x, 0);
+
         return values.map(x => x / total);
     }
 
@@ -62,7 +63,7 @@ export class LanguageModelHead {
         return bestIndex;
     }
 
-    backward(input, targetId) {
+    backward(input, targetId, options = {}) {
         if (
             !Array.isArray(input) ||
             input.length !== this.embeddingSize ||
@@ -87,27 +88,38 @@ export class LanguageModelHead {
 
         const inputGradient = Array(this.embeddingSize).fill(0);
 
-        const weightGradients = Array.from(
-            { length: this.embeddingSize },
-            () => Array(this.vocabSize).fill(0)
-        );
-
+        // Calculate this before changing the output weights.
         for (let i = 0; i < this.embeddingSize; i++) {
-            for (let j = 0; j < this.vocabSize; j++) {
-                weightGradients[i][j] =
-                    input[i] * outputGradients[j];
+            let gradient = 0;
 
-                inputGradient[i] +=
+            for (let j = 0; j < this.vocabSize; j++) {
+                gradient +=
                     this.weights[i][j] * outputGradients[j];
             }
+
+            inputGradient[i] = gradient;
         }
 
-        return {
+        const result = {
             loss,
             inputGradient,
-            weightGradients,
-            biasGradients: [...outputGradients]
+            biasGradients: outputGradients,
+            outputGradients,
+            input: [...input]
         };
+
+        // Keep the full gradient matrix available for numerical tests
+        // and older callers that explicitly request it.
+        if (options.includeWeightGradients !== false) {
+            result.weightGradients = Array.from(
+                { length: this.embeddingSize },
+                (_, i) => outputGradients.map(
+                    gradient => input[i] * gradient
+                )
+            );
+        }
+
+        return result;
     }
 
     applyGradients(gradients, learningRate = 0.01) {
@@ -115,10 +127,44 @@ export class LanguageModelHead {
             throw new Error("Invalid learning rate");
         }
 
-        for (let i = 0; i < this.embeddingSize; i++) {
-            for (let j = 0; j < this.vocabSize; j++) {
-                this.weights[i][j] -=
-                    learningRate * gradients.weightGradients[i][j];
+        if (
+            !gradients ||
+            !Array.isArray(gradients.biasGradients) ||
+            gradients.biasGradients.length !== this.vocabSize
+        ) {
+            throw new Error("Invalid language model gradients");
+        }
+
+        if (gradients.weightGradients) {
+            // Compatibility path for existing gradient tests/callers.
+            for (let i = 0; i < this.embeddingSize; i++) {
+                for (let j = 0; j < this.vocabSize; j++) {
+                    this.weights[i][j] -=
+                        learningRate *
+                        gradients.weightGradients[i][j];
+                }
+            }
+        } else {
+            // Memory-efficient path: calculate each weight gradient
+            // directly instead of allocating a full gradient matrix.
+            if (
+                !Array.isArray(gradients.input) ||
+                gradients.input.length !== this.embeddingSize ||
+                !Array.isArray(gradients.outputGradients) ||
+                gradients.outputGradients.length !== this.vocabSize
+            ) {
+                throw new Error("Missing compact output gradients");
+            }
+
+            for (let i = 0; i < this.embeddingSize; i++) {
+                const inputValue = gradients.input[i];
+
+                for (let j = 0; j < this.vocabSize; j++) {
+                    this.weights[i][j] -=
+                        learningRate *
+                        inputValue *
+                        gradients.outputGradients[j];
+                }
             }
         }
 
@@ -130,7 +176,9 @@ export class LanguageModelHead {
 
     train(input, targetId, learningRate = 0.01) {
         const gradients = this.backward(input, targetId);
+
         this.applyGradients(gradients, learningRate);
+
         return gradients.loss;
     }
 }

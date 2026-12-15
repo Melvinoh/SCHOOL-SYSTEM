@@ -49,8 +49,14 @@ export const resources = {
     subjects: {
         table: "subjects",
         permission: "subjects",
-        fields: ["name", "subject_code", "description", "status"],
-        required: ["name"]
+        fields: [
+            "name",
+            "subject_code",
+            "description",
+            "school_section",
+            "status"
+        ],
+        required: ["name", "school_section"]
     },
     attendance: {
         table: "attendance",

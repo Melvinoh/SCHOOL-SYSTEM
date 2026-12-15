@@ -5,6 +5,8 @@ import Staffs from "./Staffs";
 import Administrators from "./Administrators";
 import Parents from "./Parents";
 import Attendance from "./Attendance";
+import Subjects from "./Subjects";
+import Timetable from "./Timetable/Timetable";
 import JavisAI from "./JavisAI.jsx";
 import React, { useState, useEffect } from "react";
 import { apiRequest } from "../services/api";
@@ -574,8 +576,12 @@ function Dashboard({ user, onLogout }) {
                             </section>
 
                         </>
+                    ) : activePage === "Timetable" ? (
+                        <Timetable />
                     ) : activePage === "Attendance" ? (
                         <Attendance darkMode={darkMode} />
+                    ) : activePage === "Subjects" ? (
+                        <Subjects darkMode={darkMode} />
                     ) : activePage === "Academic Year & Terms" ? (
                         <AcademicYearSettings darkMode={darkMode} />
                     ) : activePage === "Academic Calendar" ? (

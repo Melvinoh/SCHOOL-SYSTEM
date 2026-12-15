@@ -153,7 +153,8 @@ export class SequenceTrainer {
                 const headGradients =
                     this.engine.languageHead.backward(
                         finalRepresentation,
-                        targetId
+                        targetId,
+                        { includeWeightGradients: false }
                     );
 
                 const outputGradients = transformed.map(

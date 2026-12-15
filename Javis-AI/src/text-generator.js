@@ -34,15 +34,26 @@ export class TextGenerator {
             throw new Error("Invalid probability distribution");
         }
 
-        const recent = new Set(options.recentTokenIds ?? []);
+        const recentCounts = new Map();
+
+        for (const tokenId of options.recentTokenIds ?? []) {
+            recentCounts.set(
+                tokenId,
+                (recentCounts.get(tokenId) ?? 0) + 1
+            );
+        }
 
         const candidates = probabilities
-            .map((probability, tokenId) => ({
-                tokenId,
-                probability: recent.has(tokenId)
-                    ? probability / repetitionPenalty
-                    : probability
-            }))
+            .map((probability, tokenId) => {
+                const repeatCount = recentCounts.get(tokenId) ?? 0;
+
+                return {
+                    tokenId,
+                    probability:
+                        probability /
+                        Math.pow(repetitionPenalty, repeatCount)
+                };
+            })
             .filter(item =>
                 Number.isFinite(item.probability) &&
                 item.probability > 0 &&
@@ -83,6 +94,26 @@ export class TextGenerator {
     }
 
     generate(prompt, maxTokens = 50, options = {}) {
+        const originalPrompt = String(prompt ?? "");
+        const continuation = this.generateContinuation(
+            originalPrompt,
+            maxTokens,
+            options
+        );
+
+        if (!continuation) {
+            return originalPrompt;
+        }
+
+        const needsSpace =
+            !/\s$/.test(originalPrompt) &&
+            !/^[.,!?;:%)}\]]/.test(continuation) &&
+            !/[([{\/]$/.test(originalPrompt);
+
+        return originalPrompt + (needsSpace ? " " : "") + continuation;
+    }
+
+    generateContinuation(prompt, maxTokens = 50, options = {}) {
         if (typeof maxTokens === "object" && maxTokens !== null) {
             options = maxTokens;
             maxTokens = options.maxTokens ?? 50;
@@ -163,21 +194,10 @@ export class TextGenerator {
         }
 
         if (!generatedIds.length) {
-            return originalPrompt;
+            return "";
         }
 
-        // Decode the whole sequence together so word spacing is preserved.
-        const continuation = tokenizer.decode(generatedIds);
-
-        if (!continuation) {
-            return originalPrompt;
-        }
-
-        const needsSpace =
-            !/\s$/.test(originalPrompt) &&
-            !/^[.,!?;:%)}\]]/.test(continuation) &&
-            !/[([{\/]$/.test(originalPrompt);
-
-        return originalPrompt + (needsSpace ? " " : "") + continuation;
+        // Return only newly generated text.
+        return tokenizer.decode(generatedIds);
     }
 }

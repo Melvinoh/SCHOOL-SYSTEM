@@ -4,6 +4,8 @@ import { authMiddleware } from "../middleware/authMiddleware.js";
 import { requirePermission } from "./permissionMiddleware.js";
 import academicRoutes from "./academicRoutes.js";
 import { createBulkTeachers } from "./teacherBulkController.js";
+import timetableRoutes from "./timetableRoutes.js";
+import javisRoutes from "./javisRoutes.js";
 
 import {
     resources,
@@ -19,7 +21,9 @@ import {
 const router = Router();
 
 router.use(authMiddleware);
+router.use("/javis", javisRoutes);
 router.use("/academic", academicRoutes);
+router.use("/timetable", timetableRoutes);
 
 router.get(
     "/dashboard",
@@ -103,7 +107,10 @@ router.get(
         try {
             const [rows] = await pool.query(`
                 SELECT id, first_name, second_name, email, phone,
-                       gender, role, account_status, created_at
+                       gender, role, account_status, created_at,
+                       (id = (
+                           SELECT MIN(id) FROM users WHERE role = 'admin'
+                       )) AS is_main_admin
                 FROM users
                 WHERE role = 'admin'
                 ORDER BY id DESC
@@ -186,6 +193,23 @@ router.put(
             }
 
             await connection.beginTransaction();
+
+            const [mainAdmin] = await connection.query(
+                "SELECT MIN(id) AS id FROM users WHERE role = 'admin' FOR UPDATE"
+            );
+
+            if (
+                mainAdmin.length &&
+                mainAdmin[0].id !== null &&
+                Number(mainAdmin[0].id) === Number(userId)
+            ) {
+                await connection.rollback();
+                return res.status(403).json({
+                    success: false,
+                    code: "MAIN_ADMIN_PROTECTED",
+                    message: "The Main Administrator has permanent, unchangeable permissions."
+                });
+            }
 
             const [users] = await connection.execute(
                 "SELECT id FROM users WHERE id = ? FOR UPDATE",

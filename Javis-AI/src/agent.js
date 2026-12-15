@@ -249,23 +249,63 @@ export class ScratchAgent {
             .join("\\n");
     }
 
+    limitPromptToTokenBudget(prompt, message, tokenBudget) {
+        const tokenizer = this.model?.tokenizer;
+
+        if (
+            !tokenizer ||
+            typeof tokenizer.encode !== "function" ||
+            typeof tokenizer.decode !== "function"
+        ) {
+            throw new Error("A valid model tokenizer is required");
+        }
+
+        if (!Number.isInteger(tokenBudget) || tokenBudget < 1) {
+            throw new Error("Token budget must be a positive integer");
+        }
+
+        const latestMessage =
+            `user: ${String(message ?? "")}\nassistant:`;
+
+        const suffixIds = tokenizer.encode(latestMessage);
+        const allIds = tokenizer.encode(String(prompt ?? ""));
+
+        // Preserve the latest message, even when older history is too long.
+        if (suffixIds.length >= tokenBudget) {
+            return tokenizer.decode(suffixIds.slice(-tokenBudget));
+        }
+
+        const historyBudget = tokenBudget - suffixIds.length;
+        const historyIds = allIds.slice(
+            0,
+            Math.max(0, allIds.length - suffixIds.length)
+        );
+
+        return tokenizer.decode([
+            ...historyIds.slice(-historyBudget),
+            ...suffixIds
+        ]);
+    }
+
     async chat(message, options = {}) {
         if (!this.generator) {
             throw new Error("A language model is required for chat.");
         }
 
         const prompt = await this.buildLongTermContext(message);
-
         const maxLength = this.model.maxLength ?? 128;
-        const limitedPrompt = prompt.slice(-maxLength);
 
-        const response = await this.generator.generate(
+        const limitedPrompt = this.limitPromptToTokenBudget(
+            prompt,
+            message,
+            maxLength
+        );
+
+        const reply = this.generator.generateContinuation(
             limitedPrompt,
             options.maxTokens ?? 50,
             options
-        );
-
-        const reply = response.slice(limitedPrompt.length).trim();
+        ).trim();
 
         await this.rememberLongTerm("user", message);
         await this.rememberLongTerm("assistant", reply);

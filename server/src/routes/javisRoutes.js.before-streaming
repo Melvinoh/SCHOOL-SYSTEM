@@ -1,0 +1,160 @@
+import { Router } from "express";
+import { GoogleGenAI } from "@google/genai";
+import { authMiddleware } from "../middleware/authMiddleware.js";
+
+const router = Router();
+
+router.use(authMiddleware);
+
+const MODEL = process.env.GOOGLE_AI_MODEL || "gemini-3.8-flash";
+
+const SYSTEM_INSTRUCTION = `
+You are Javis, a highly capable general-purpose AI assistant.
+
+You can:
+- Answer general knowledge questions.
+- Explain difficult topics clearly.
+- Write, debug and explain code.
+- Help with mathematics and science.
+- Write letters, essays, reports and documents.
+- Summarize and analyze information.
+- Help with creative work and problem solving.
+
+Be accurate, helpful, conversational and honest.
+Use clear formatting, headings, lists and code blocks when useful.
+If you do not know something, say so instead of inventing facts.
+Do not claim to have performed actions you have not performed.
+`;
+
+function getAI() {
+    const apiKey = process.env.GOOGLE_AI_API_KEY;
+
+    if (!apiKey) {
+        throw new Error("GEMINI_API_KEY_MISSING");
+    }
+
+    return new GoogleGenAI({ apiKey });
+}
+
+router.get("/status", (req, res) => {
+    const configured = Boolean(process.env.GOOGLE_AI_API_KEY);
+
+    res.status(configured ? 200 : 503).json({
+        success: configured,
+        data: {
+            status: configured ? "online" : "not_configured",
+            model: MODEL,
+            provider: "Google Gemini",
+            apiKeyConfigured: configured
+        },
+        ...(!configured && {
+            message: "Gemini API key is not configured on the server."
+        })
+    });
+});
+
+router.post("/chat", async (req, res) => {
+    try {
+        const message = String(req.body?.message || "").trim();
+
+        if (!message) {
+            return res.status(400).json({
+                success: false,
+                message: "Please enter a message."
+            });
+        }
+
+        if (message.length > 12000) {
+            return res.status(400).json({
+                success: false,
+                message: "Your message is too long. Maximum is 12,000 characters."
+            });
+        }
+
+        const suppliedHistory = Array.isArray(req.body?.history)
+            ? req.body.history
+            : [];
+
+        const history = suppliedHistory
+            .slice(-20)
+            .filter(item =>
+                item &&
+                ["user", "assistant"].includes(item.role) &&
+                typeof item.text === "string" &&
+                item.text.trim().length > 0
+            )
+            .map(item => ({
+                role: item.role === "assistant" ? "model" : "user",
+                parts: [{ text: item.text.slice(0, 12000) }]
+            }));
+
+        history.push({
+            role: "user",
+            parts: [{ text: message }]
+        });
+
+        const ai = getAI();
+
+        const response = await ai.models.generateContent({
+            model: MODEL,
+            contents: history,
+            config: {
+            thinkingConfig: { thinkingLevel: "MINIMAL" },
+                systemInstruction: SYSTEM_INSTRUCTION,
+                temperature: 0.8,
+                maxOutputTokens: 1024
+            }
+        });
+
+        const reply = response.text?.trim();
+
+        if (!reply) {
+            return res.status(502).json({
+                success: false,
+                message: "Gemini did not return a text response. Please try again."
+            });
+        }
+
+        return res.json({
+            success: true,
+            data: {
+                reply,
+                model: MODEL,
+                provider: "Google Gemini"
+            }
+        });
+
+    } catch (error) {
+        console.error("Javis Gemini error:", error.message);
+
+        if (error.message === "GEMINI_API_KEY_MISSING") {
+            return res.status(503).json({
+                success: false,
+                message: "Gemini API key is not configured on the server."
+            });
+        }
+
+        const status = Number(error.status || error.code);
+
+        if (status === 429) {
+            return res.status(429).json({
+                success: false,
+                message: "Gemini is receiving too many requests. Please wait and try again."
+            });
+        }
+
+        if (status === 401 || status === 403) {
+            return res.status(502).json({
+                success: false,
+                message: "Gemini rejected the API credentials. Check your server API key and Google AI Studio access."
+            });
+        }
+
+        return res.status(500).json({
+            success: false,
+            message: "Javis could not generate a response. Please try again."
+        });
+    }
+});
+
+export default router;

@@ -3,6 +3,23 @@ import pool from "../config/database.js";
 export function requirePermission(permissionKey) {
     return async (req, res, next) => {
         try {
+            // The first administrator account is the permanent system owner.
+            // It always has access, including to newly added permissions.
+            const [mainAdmin] = await pool.execute(
+                `SELECT id
+                 FROM users
+                 WHERE role = 'admin'
+                 ORDER BY id ASC
+                 LIMIT 1`
+            );
+
+            if (
+                mainAdmin.length &&
+                Number(mainAdmin[0].id) === Number(req.auth.userId)
+            ) {
+                return next();
+            }
+
             const [rows] = await pool.execute(
                 `SELECT p.permission_key
                  FROM user_permissions up

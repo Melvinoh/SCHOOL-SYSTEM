@@ -38,5 +38,13 @@
     "salt": "eaaaaf9d567f26ccf91251e73279d654",
     "passwordHash": "9dad24661f696b5ab36537d2396323d349b6416eef3aa436ea375f190f35f29fba5d0406dfbb3005a4f76d7beaff9e9b7e60b3da4e1720021c3aa8fb8fdbeeb5",
     "createdAt": "2026-12-14T15:53:44.959Z"
+  },
+  {
+    "id": "4a6dffb1-8b26-4413-9d47-59a5d98898f1",
+    "name": "Muturi",
+    "email": "muturi@gmail.com",
+    "salt": "ffabbed7483bf4a7622537c8d32ba2e7",
+    "passwordHash": "d562fe4433b24e14a3a0fc846dd0123f6f7f556662f73475a7f2b8aa3780793a5fd60748e6dc71350921536c450570634a5d27907cdb3717a2e91e88f980a9a8",
+    "createdAt": "2026-12-14T17:02:09.255Z"
   }
 ]

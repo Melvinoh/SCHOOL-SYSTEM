@@ -4,11 +4,15 @@ const permissions = [
     ["view_students", "View student records"],
     ["edit_students", "Edit student records"],
     ["view_teachers", "View teacher records"],
+    ["create_teachers", "Create teacher records"],
     ["edit_teachers", "Edit teacher records"],
+    ["delete_teachers", "Delete teacher records"],
     ["view_parents", "View parent records"],
     ["edit_parents", "Edit parent records"],
     ["view_staff", "View staff records"],
+    ["create_staff", "Create staff records"],
     ["edit_staff", "Edit staff records"],
+    ["delete_staff", "Delete staff records"],
     ["view_administrators", "View administrator records"],
     ["edit_administrators", "Edit administrator records"],
     ["view_classes", "View classes"],
@@ -38,7 +42,12 @@ const permissions = [
     ["delete_communication", "Delete communications"],
     ["view_academic_calendar", "View academic calendar"],
     ["manage_academic_calendar", "Manage academic years and terms"],
-    ["manage_student_promotions", "Manage student promotion decisions"]
+    ["manage_student_promotions", "Manage student promotion decisions"],
+    ["view_timetable", "View school timetable"],
+    ["create_timetable", "Create timetable lessons"],
+    ["edit_timetable", "Edit timetable lessons"],
+    ["delete_timetable", "Delete timetable lessons"],
+    ["manage_permissions", "Manage administrator permissions"],
 ];
 
 const tables = [
@@ -58,6 +67,8 @@ const tables = [
         name VARCHAR(150) NOT NULL,
         subject_code VARCHAR(50) DEFAULT NULL,
         description TEXT DEFAULT NULL,
+        school_section ENUM('pre_primary','primary','jss')
+            NOT NULL DEFAULT 'primary',
         status ENUM('active','inactive') NOT NULL DEFAULT 'active',
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
@@ -281,6 +292,31 @@ const tables = [
         FOREIGN KEY (to_class_id) REFERENCES school_classes(id) ON DELETE SET NULL
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
 
+    `CREATE TABLE IF NOT EXISTS timetables (
+        id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        class_id BIGINT UNSIGNED NOT NULL,
+        subject_id BIGINT UNSIGNED NOT NULL,
+        teacher_id BIGINT UNSIGNED NOT NULL,
+        day_of_week ENUM('Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday') NOT NULL,
+        start_time TIME NOT NULL,
+        end_time TIME NOT NULL,
+        room VARCHAR(100) DEFAULT NULL,
+        academic_year VARCHAR(20) NOT NULL,
+        term VARCHAR(50) NOT NULL,
+        lesson_type VARCHAR(30) NOT NULL DEFAULT 'lesson',
+        created_by BIGINT UNSIGNED DEFAULT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        INDEX idx_timetable_day (day_of_week),
+        INDEX idx_timetable_year_term (academic_year, term),
+        INDEX idx_timetable_class (class_id),
+        INDEX idx_timetable_teacher (teacher_id),
+        FOREIGN KEY (class_id) REFERENCES school_classes(id) ON DELETE CASCADE,
+        FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE CASCADE,
+        FOREIGN KEY (teacher_id) REFERENCES teachers(id) ON DELETE CASCADE,
+        FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+
     `CREATE TABLE IF NOT EXISTS school_settings (
         id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
         setting_key VARCHAR(120) NOT NULL,
@@ -297,6 +333,21 @@ export async function initializeSchema() {
         await pool.query(statement);
     }
 
+    // Add school sections to existing subjects tables safely.
+    const [subjectSectionColumn] = await pool.query(
+        "SHOW COLUMNS FROM subjects LIKE 'school_section'"
+    );
+
+    if (!subjectSectionColumn.length) {
+        await pool.query(`
+            ALTER TABLE subjects
+            ADD COLUMN school_section
+            ENUM('pre_primary','primary','jss')
+            NOT NULL DEFAULT 'primary'
+        `);
+    }
+
+
     for (const [key, description] of permissions) {
         await pool.execute(
             `INSERT IGNORE INTO permissions (permission_key, description)
@@ -306,7 +357,35 @@ export async function initializeSchema() {
     }
 
 
-    // Add parent codes safely to existing installations.
+    
+    // Add school section support to subjects.
+    const [subjectSectionColumn] = await pool.query(
+        "SHOW COLUMNS FROM subjects LIKE 'school_section'"
+    );
+
+    if (!subjectSectionColumn.length) {
+        await pool.query(`
+            ALTER TABLE subjects
+            ADD COLUMN school_section ENUM(
+                'pre_primary',
+                'primary',
+                'jss'
+            ) NOT NULL DEFAULT 'primary'
+            AFTER subject_code
+        `);
+    }
+
+    const [subjectSectionIndex] = await pool.query(
+        "SHOW INDEX FROM subjects WHERE Key_name = 'idx_subject_school_section'"
+    );
+
+    if (!subjectSectionIndex.length) {
+        await pool.query(
+            "ALTER TABLE subjects ADD INDEX idx_subject_school_section (school_section)"
+        );
+    }
+
+// Add parent codes safely to existing installations.
     const [parentCodeColumn] = await pool.query(
         "SHOW COLUMNS FROM parents LIKE 'parent_code'"
     );
@@ -327,14 +406,19 @@ export async function initializeSchema() {
         );
     }
 
-    // Give existing administrators the newly registered permissions.
-    // This does not change the permissions of non-admin users.
+    // The first administrator is the permanent Main Administrator.
+    // Only this account receives every permission automatically.
+    // Other administrators retain their individually assigned permissions.
     await pool.query(`
         INSERT IGNORE INTO user_permissions (user_id, permission_id, granted_at)
-        SELECT u.id, p.id, NOW()
-        FROM users u
+        SELECT main_admin.id, p.id, NOW()
+        FROM (
+            SELECT MIN(id) AS id
+            FROM users
+            WHERE role = 'admin'
+        ) AS main_admin
         CROSS JOIN permissions p
-        WHERE u.role = 'admin'
+        WHERE main_admin.id IS NOT NULL
     `);
 console.log("School modules and permissions initialized.");
 }

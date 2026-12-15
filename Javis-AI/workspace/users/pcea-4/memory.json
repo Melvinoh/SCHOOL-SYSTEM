@@ -208,5 +208,65 @@
     "role": "assistant",
     "content": "??whatisis.what?what..aisis?whatais?iswhatwhata?isisis.isis??awhatwhatisisa??isaisawhat.aisiswhat",
     "timestamp": 1797265345804
+  },
+  {
+    "role": "user",
+    "content": "What is Artificial intelligence",
+    "timestamp": 1797266177625
+  },
+  {
+    "role": "assistant",
+    "content": "isisisisis?isa.whatwhataaiswhatis?whata?isisaisaaa.??what.??.?what?isawhatwhat?isisis?aisis",
+    "timestamp": 1797266177640
+  },
+  {
+    "role": "user",
+    "content": "What is Artificial intelligence",
+    "timestamp": 1797266177642
+  },
+  {
+    "role": "assistant",
+    "content": "isisisisis?isa.whatwhataaiswhatis?whata?isisaisaaa.??what.??.?what?isawhatwhat?isisis?aisis",
+    "timestamp": 1797266177645
+  },
+  {
+    "role": "user",
+    "content": "What is AI",
+    "timestamp": 1797266193808
+  },
+  {
+    "role": "assistant",
+    "content": "awhat?aaisisaisawhatwhatis?isiswhatawhatisisis.iswhat.iswhatis??aaisa.ais.is.whatisiswhatisiswhatisis",
+    "timestamp": 1797266193811
+  },
+  {
+    "role": "user",
+    "content": "What is AI",
+    "timestamp": 1797266193815
+  },
+  {
+    "role": "assistant",
+    "content": "awhat?aaisisaisawhatwhatis?isiswhatawhatisisis.iswhat.iswhatis??aaisa.ais.is.whatisiswhatisiswhatisis",
+    "timestamp": 1797266193817
+  },
+  {
+    "role": "user",
+    "content": "Hi",
+    "timestamp": 1797268660877
+  },
+  {
+    "role": "assistant",
+    "content": "Hello! I'm SCRATCH-AI. How can I help you today?",
+    "timestamp": 1797268660882
+  },
+  {
+    "role": "user",
+    "content": "Hi",
+    "timestamp": 1797268825451
+  },
+  {
+    "role": "assistant",
+    "content": "Hello! I'm SCRATCH-AI. How can I help you today?",
+    "timestamp": 1797268825507
   }
 ]

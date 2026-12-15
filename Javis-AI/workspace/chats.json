@@ -360,10 +360,64 @@
   ],
   "pcea-4": [
     {
+      "id": "c4af5180-75fc-4f30-ba37-53bc137fca27",
+      "title": "Hi",
+      "createdAt": "2026-12-14T17:20:25.381Z",
+      "updatedAt": "2026-12-14T17:20:25.546Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi",
+          "timestamp": "2026-12-14T17:20:25.381Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello! I'm SCRATCH-AI. How can I help you today?",
+          "timestamp": "2026-12-14T17:20:25.546Z"
+        }
+      ]
+    },
+    {
+      "id": "2a8384be-73c3-4b8f-b74c-bacd85c6950f",
+      "title": "Hi",
+      "createdAt": "2026-12-14T17:17:40.564Z",
+      "updatedAt": "2026-12-14T17:17:40.884Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hi",
+          "timestamp": "2026-12-14T17:17:40.566Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello! I'm SCRATCH-AI. How can I help you today?",
+          "timestamp": "2026-12-14T17:17:40.884Z"
+        }
+      ]
+    },
+    {
+      "id": "fc66188c-48b0-431b-a457-ddd42e027689",
+      "title": "What is AI",
+      "createdAt": "2026-12-14T16:36:33.435Z",
+      "updatedAt": "2026-12-14T16:36:33.823Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What is AI",
+          "timestamp": "2026-12-14T16:36:33.435Z"
+        },
+        {
+          "role": "assistant",
+          "content": "awhat?aaisisaisawhatwhatis?isiswhatawhatisisis.iswhat.iswhatis??aaisa.ais.is.whatisiswhatisiswhatisis",
+          "timestamp": "2026-12-14T16:36:33.823Z"
+        }
+      ]
+    },
+    {
       "id": "0f349a30-fe3a-4e8b-90aa-5bcd1ab56ac8",
       "title": "What is Artificial Intelligence",
       "createdAt": "2026-12-14T16:22:07.560Z",
-      "updatedAt": "2026-12-14T16:22:25.813Z",
+      "updatedAt": "2026-12-14T16:36:17.649Z",
       "messages": [
         {
           "role": "user",
@@ -394,6 +448,16 @@
           "role": "assistant",
           "content": "??whatisis.what?what..aisis?whatais?iswhatwhata?isisis.isis??awhatwhatisisa??isaisawhat.aisiswhat",
           "timestamp": "2026-12-14T16:22:25.813Z"
+        },
+        {
+          "role": "user",
+          "content": "What is Artificial intelligence",
+          "timestamp": "2026-12-14T16:36:17.178Z"
+        },
+        {
+          "role": "assistant",
+          "content": "isisisisis?isa.whatwhataaiswhatis?whata?isisaisaaa.??what.??.?what?isawhatwhat?isisis?aisis",
+          "timestamp": "2026-12-14T16:36:17.649Z"
         }
       ]
     },
@@ -561,7 +625,7 @@
       "id": "9d93f534-62f2-456e-ab0f-a04813baf1fe",
       "title": "Teach me a difficult topic step by ",
       "createdAt": "2026-12-14T15:54:53.143Z",
-      "updatedAt": "2026-12-14T15:54:53.534Z",
+      "updatedAt": "2026-12-14T17:01:10.844Z",
       "messages": [
         {
           "role": "user",
@@ -572,6 +636,66 @@
           "role": "assistant",
           "content": "iswhataa.?..isiswhatiswhatisisiswhatawhat..isaaa.isa?whatwhat.whata?iswhat?what?.isisisiswhatisis??",
           "timestamp": "2026-12-14T15:54:53.534Z"
+        },
+        {
+          "role": "user",
+          "content": "Hi",
+          "timestamp": "2026-12-14T17:00:34.769Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello! I'm SCRATCH-AI. How can I help you today?",
+          "timestamp": "2026-12-14T17:00:34.825Z"
+        },
+        {
+          "role": "user",
+          "content": "Hi scratch",
+          "timestamp": "2026-12-14T17:00:43.909Z"
+        },
+        {
+          "role": "assistant",
+          "content": "..is.iswhatisis?is.iswhatiswhatiswhatisis.isis?isisis?is?is?iswhatis.is?isiswhatis?isisisisisis.is",
+          "timestamp": "2026-12-14T17:00:44.593Z"
+        },
+        {
+          "role": "user",
+          "content": "What",
+          "timestamp": "2026-12-14T17:00:50.462Z"
+        },
+        {
+          "role": "assistant",
+          "content": "is.?.a..whatisisiswhat?isaisisiswhatisisis???.?.iswhatisisis.?is?aisisis.iswhat?isisa.is",
+          "timestamp": "2026-12-14T17:00:50.921Z"
+        },
+        {
+          "role": "user",
+          "content": "Hi",
+          "timestamp": "2026-12-14T17:01:00.281Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello! I'm SCRATCH-AI. How can I help you today?",
+          "timestamp": "2026-12-14T17:01:00.296Z"
+        },
+        {
+          "role": "user",
+          "content": "Hello",
+          "timestamp": "2026-12-14T17:01:04.679Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello! I'm SCRATCH-AI. How can I help you today?",
+          "timestamp": "2026-12-14T17:01:04.725Z"
+        },
+        {
+          "role": "user",
+          "content": "Jelp",
+          "timestamp": "2026-12-14T17:01:10.447Z"
+        },
+        {
+          "role": "assistant",
+          "content": "whatiswhatwhatiswhatwhatisisis.a.??.isis?.aaiswhat.what.isisiswhatisaisisisaiswhatawhatwhat.?.??.whata",
+          "timestamp": "2026-12-14T17:01:10.844Z"
         }
       ]
     },
@@ -630,6 +754,204 @@
           "role": "assistant",
           "content": "aisis?awhatwhatais.isa?aisisa?whataisaisisisisisisiswhatisisisiswhatisisisisaiswhatisisawhatawhatwhata",
           "timestamp": "2026-12-14T15:54:35.837Z"
+        }
+      ]
+    }
+  ],
+  "4a6dffb1-8b26-4413-9d47-59a5d98898f1": [
+    {
+      "id": "3a74cfea-eaef-4a12-bc81-6b10268063ef",
+      "title": "What is my name",
+      "createdAt": "2026-12-14T17:04:49.098Z",
+      "updatedAt": "2026-12-14T17:06:25.703Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What is my name",
+          "timestamp": "2026-12-14T17:04:49.099Z"
+        },
+        {
+          "role": "assistant",
+          "content": "DOCUMENT EVIDENCE:\nA good function usually has a clear purpose and a descriptive name.\n\nFor example, a student object might contain name, admissionNumber, and className properties.\n\nPhysics is the study of matter, energy, motion, and forces.\n\nSpeed is distance divided by time.",
+          "timestamp": "2026-12-14T17:04:49.203Z"
+        },
+        {
+          "role": "user",
+          "content": "My name is Royson",
+          "timestamp": "2026-12-14T17:05:04.488Z"
+        },
+        {
+          "role": "assistant",
+          "content": "DOCUMENT EVIDENCE:\nA good function usually has a clear purpose and a descriptive name.\n\nFor example, a student object might contain name, admissionNumber, and className properties.\n\nPhysics is the study of matter, energy, motion, and forces.\n\nSpeed is distance divided by time.",
+          "timestamp": "2026-12-14T17:05:04.587Z"
+        },
+        {
+          "role": "user",
+          "content": "Name",
+          "timestamp": "2026-12-14T17:05:09.394Z"
+        },
+        {
+          "role": "assistant",
+          "content": "DOCUMENT EVIDENCE:\nFor example, a student object might contain name, admissionNumber, and className properties.\n\nA good function usually has a clear purpose and a descriptive name.\n\nA JavaScript object stores related information as key and value pairs.",
+          "timestamp": "2026-12-14T17:05:09.490Z"
+        },
+        {
+          "role": "user",
+          "content": "Hi",
+          "timestamp": "2026-12-14T17:05:13.552Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Hello! I'm SCRATCH-AI. How can I help you today?",
+          "timestamp": "2026-12-14T17:05:13.603Z"
+        },
+        {
+          "role": "user",
+          "content": "Aallshggeyhbbdjhfdgejsuygsvdhdhbebhsuebrbdhyrgrbshusbe",
+          "timestamp": "2026-12-14T17:05:28.092Z"
+        },
+        {
+          "role": "assistant",
+          "content": "JavaScript basics (JavaScript)\n\nJavaScript is a programming language used to create interactive web pages and applications. It can respond to events, update HTML, validate forms and communicate with servers. It also runs outside browsers using Node.js.\n\nWould you like an example or a small exercise on this topic?",
+          "timestamp": "2026-12-14T17:05:28.184Z"
+        },
+        {
+          "role": "user",
+          "content": "Loops",
+          "timestamp": "2026-12-14T17:05:37.819Z"
+        },
+        {
+          "role": "assistant",
+          "content": "DOCUMENT EVIDENCE:\nA loop repeats a block of instructions.\n\nA for loop is useful when the number of repetitions is known or when iterating over a collection.",
+          "timestamp": "2026-12-14T17:05:37.905Z"
+        },
+        {
+          "role": "user",
+          "content": "Functions",
+          "timestamp": "2026-12-14T17:05:45.408Z"
+        },
+        {
+          "role": "assistant",
+          "content": "DOCUMENT EVIDENCE:\nFunctions divide large programs into smaller parts, reduce repetition, and make code easier to test.\n\nIt supports variables, functions, objects, arrays, classes, modules, and asynchronous programming.\n\nA function is a reusable block of code that performs a defined task.",
+          "timestamp": "2026-12-14T17:05:45.502Z"
+        },
+        {
+          "role": "user",
+          "content": "Algorithms",
+          "timestamp": "2026-12-14T17:05:58.659Z"
+        },
+        {
+          "role": "assistant",
+          "content": "DOCUMENT EVIDENCE:\nDifferent algorithms can solve the same problem with different time and memory costs.\n\nAn algorithm is a finite, ordered set of steps for solving a problem.",
+          "timestamp": "2026-12-14T17:05:58.728Z"
+        },
+        {
+          "role": "user",
+          "content": "Okey",
+          "timestamp": "2026-12-14T17:06:07.587Z"
+        },
+        {
+          "role": "assistant",
+          "content": "? is. is what a? a.. is is a a what is is. a. a a what a?. what a?.. what is is. is a is.. a what. is? is a is? a",
+          "timestamp": "2026-12-14T17:06:10.011Z"
+        },
+        {
+          "role": "user",
+          "content": "What",
+          "timestamp": "2026-12-14T17:06:15.488Z"
+        },
+        {
+          "role": "assistant",
+          "content": "DOCUMENT EVIDENCE:\nA practical problem-solving process is to define the problem, gather relevant facts, identify constraints, generate possible solutions, compare their trade-offs, choose one, test it, and review the result.\n\nIf a solution fails, use what the test revealed to revise the approach.\n\nPhysics is the study of matter, energy, motion, and forces.\n\nSpeed is distance divided by time.",
+          "timestamp": "2026-12-14T17:06:15.555Z"
+        },
+        {
+          "role": "user",
+          "content": "Nothing",
+          "timestamp": "2026-12-14T17:06:23.554Z"
+        },
+        {
+          "role": "assistant",
+          "content": "is a a a. a is is is what is. a. what what? what a? is is is. a. a is is is a.??? is?? is?. what of. is what a a. a",
+          "timestamp": "2026-12-14T17:06:25.703Z"
+        }
+      ]
+    },
+    {
+      "id": "9d93f534-62f2-456e-ab0f-a04813baf1fe",
+      "title": "Think carefully and explain your re",
+      "createdAt": "2026-12-14T17:02:34.290Z",
+      "updatedAt": "2026-12-14T17:04:28.355Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Think carefully and explain your reasoning about: coding",
+          "timestamp": "2026-12-14T17:02:34.290Z"
+        },
+        {
+          "role": "assistant",
+          "content": "DOCUMENT EVIDENCE:\nExplain calculations step by step and check results using an estimate or inverse operation.\n\nEffective study methods include active recall, spaced repetition, practice questions, explaining ideas in your own words, and reviewing mistakes.\n\nAssessment gathers evidence about what a learner knows and can do.\n\nMathematics studies numbers, quantities, structures, patterns, and relationships.",
+          "timestamp": "2026-12-14T17:02:34.684Z"
+        },
+        {
+          "role": "user",
+          "content": "Wow",
+          "timestamp": "2026-12-14T17:02:55.437Z"
+        },
+        {
+          "role": "assistant",
+          "content": "a.? is. is is is is what? is?? a a a is.. what is? is is..? is a. is is a. a a is? what is? what is. is is.. what",
+          "timestamp": "2026-12-14T17:02:58.141Z"
+        },
+        {
+          "role": "user",
+          "content": "What is Artificial Intelligence",
+          "timestamp": "2026-12-14T17:03:13.796Z"
+        },
+        {
+          "role": "assistant",
+          "content": "DOCUMENT EVIDENCE:\nMachine learning is a branch of artificial intelligence in which computers learn patterns from examples.\n\nIt is used for automation, data analysis, scientific computing, web development, and artificial intelligence.\n\nArtificial intelligence (AI) is a field of computing focused on building systems that perform tasks associated with human intelligence, such as understanding language, recognizing patterns, making predictions, and solving problems.\n\nPhysics is the study of matter, energy, motion, and forces.\n\nSpeed is distance divided by time.",
+          "timestamp": "2026-12-14T17:03:13.885Z"
+        },
+        {
+          "role": "user",
+          "content": "What is a computer",
+          "timestamp": "2026-12-14T17:03:36.280Z"
+        },
+        {
+          "role": "assistant",
+          "content": "DOCUMENT EVIDENCE:\nThe internet is a global network of interconnected computer networks.\n\nA loop repeats a block of instructions.\n\nA for loop is useful when the number of repetitions is known or when iterating over a collection.",
+          "timestamp": "2026-12-14T17:03:36.349Z"
+        },
+        {
+          "role": "user",
+          "content": "What is a loop",
+          "timestamp": "2026-12-14T17:03:56.261Z"
+        },
+        {
+          "role": "assistant",
+          "content": "DOCUMENT EVIDENCE:\nA loop repeats a block of instructions.\n\nA for loop is useful when the number of repetitions is known or when iterating over a collection.",
+          "timestamp": "2026-12-14T17:03:56.378Z"
+        },
+        {
+          "role": "user",
+          "content": "How do ai work",
+          "timestamp": "2026-12-14T17:04:07.995Z"
+        },
+        {
+          "role": "assistant",
+          "content": "DOCUMENT EVIDENCE:\nResponsible AI use means checking important outputs, protecting personal information, understanding limitations, and keeping people accountable for consequential decisions.\n\nAn AI assistant should not invent student records, grades, fees, or attendance.\n\nArtificial intelligence (AI) is a field of computing focused on building systems that perform tasks associated with human intelligence, such as understanding language, recognizing patterns, making predictions, and solving problems.\n\nAI systems can use hand-written rules, statistical learning, neural networks, or combinations of methods.",
+          "timestamp": "2026-12-14T17:04:08.154Z"
+        },
+        {
+          "role": "user",
+          "content": "Can you open any media app",
+          "timestamp": "2026-12-14T17:04:28.276Z"
+        },
+        {
+          "role": "assistant",
+          "content": "DOCUMENT EVIDENCE:\nThey can produce fluent text but may make mistakes or misunderstand questions.\n\nRetrieval, tools, memory, and careful evaluation can improve an AI assistant.\n\nAI systems can use hand-written rules, statistical learning, neural networks, or combinations of methods.\n\nProperties can be read with dot notation or bracket notation.\n\nA database is an organized collection of data that can be stored, searched, updated, and managed.",
+          "timestamp": "2026-12-14T17:04:28.355Z"
         }
       ]
     }
