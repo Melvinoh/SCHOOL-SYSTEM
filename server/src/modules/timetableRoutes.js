@@ -18,20 +18,24 @@ function getClassSection(level, name = "") {
         .replace(/[_-]+/g, " ")
         .trim();
 
+    // Pre-Primary classes
     if (
-        /pre primary|preprimary|nursery|play ?group|baby class|middle class|top class|pp[12]/i.test(value)
+        /pre\s*primary|nursery|play\s*group|baby\s*class|middle\s*class|top\s*class|\bpp\s*[12]\b/i.test(value)
     ) {
         return "pre_primary";
     }
 
-    const grade = value.match(/grade\s*(\d+)/i);
+    // Supports GRD5, GRD 5, Grade 5 and Grade5
+    const grade = value.match(/(?:grade|grd)\s*([1-9])\b/i);
+
     if (grade) {
         const number = Number(grade[1]);
+
         if (number >= 1 && number <= 6) return "primary";
         if (number >= 7 && number <= 9) return "jss";
     }
 
-    if (/junior secondary|junior school|\bjss\b|secondary/i.test(value)) {
+    if (/junior\s*secondary|junior\s*school|\bjss\b|secondary/i.test(value)) {
         return "jss";
     }
 
