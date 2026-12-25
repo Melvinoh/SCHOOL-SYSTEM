@@ -2,10 +2,13 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 
+
 import authRoutes from "./src/routes/authRoutes.js";
 import javisRoutes from "./src/routes/javisRoutes.js";
 import parentRoutes from "./src/routes/parentRoutes.js";
 import moduleRoutes from "./src/modules/moduleRoutes.js";
+import eventRoutes from "./src/modules/eventRoutes.js";import announcementRoutes from "./src/routes/announcementRoutes.js";
+
 
 import { errorMiddleware } from "./src/middleware/errorMiddleware.js";
 import { connectDB } from "./src/config/database.js";
@@ -28,6 +31,7 @@ app.use(express.json({ limit: "1mb" }));
 app.use("/api/auth", authRoutes);
 app.use("/api/javis", javisRoutes);
 app.use("/api/parent", parentRoutes);
+app.use("/api/announcements", announcementRoutes);
 
 // School management modules.
 app.use("/api", moduleRoutes);
@@ -58,4 +62,16 @@ async function startServer() {
     }
 }
 
+const currentDirectory = path.dirname(
+  fileURLToPath(import.meta.url)
+);
+
+app.use(
+  "/uploads/events",
+  express.static(
+    path.resolve(currentDirectory, "uploads/events")
+  )
+);
+
+app.use("/api/events", eventRoutes);
 startServer();

@@ -15,7 +15,8 @@ import {
     updateResource,
     deleteResource,
     dashboardSummary,
-    reportSummary
+    reportSummary,
+    
 } from "./moduleController.js";
 
 const router = Router();

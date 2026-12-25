@@ -325,7 +325,55 @@ const tables = [
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         UNIQUE KEY unique_setting_key (setting_key),
         FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+  
+      `CREATE TABLE IF NOT EXISTS events (
+        eventID BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        title VARCHAR(150) NOT NULL,
+        description TEXT NOT NULL,
+        location VARCHAR(255) NOT NULL,
+        targetGroup VARCHAR(50) DEFAULT NULL,
+        date DATE NOT NULL,
+        time TIME DEFAULT NULL,
+        expireyDate DATE DEFAULT NULL,
+        fileUrl VARCHAR(512) DEFAULT NULL,
+        createdBy BIGINT UNSIGNED DEFAULT NULL,
+        createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            ON UPDATE CURRENT_TIMESTAMP,
+
+        INDEX idx_events_date (date),
+        INDEX idx_events_target_group (targetGroup),
+        INDEX idx_events_created_by (createdBy),
+
+        CONSTRAINT fk_events_created_by
+            FOREIGN KEY (createdBy)
+            REFERENCES users(id)
+            ON DELETE SET NULL
+            ON UPDATE CASCADE
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`
+   `CREATE TABLE IF NOT EXISTS Announcements (
+        AnnouncementID BIGINT UNSIGNED NOT NULL  AUTO_INCREMENT PRIMARY KEY,
+        CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        createdBy BIGINT UNSIGNED DEFAULT NULL,
+        updatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        Time TIME DEFAULT NULL,
+        Date DATE NOT NULL,
+        expireyDate DATE DEFAULT NULL,
+        fileUrl VARCHAR(512) DEFAULT NULL,
+        description TEXT NOT NULL,
+        title VARCHAR(150) NOT NULL,
+
+        INDEX idx_Announcements_date (date),
+        INDEX idx_Announcements_target_group (targetGroup),
+        INDEX idx_Announcements_created_by (createdBy),
+        
+        CONSTRAINT fk_Announcement_created_by
+            FOREIGN KEY (createdBy)
+            REFERENCES users(id)
+            ON DELETE SET NULL
+            ON UPDATE CASCADE
+   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`
 ];
 
 export async function initializeSchema() {
@@ -356,24 +404,6 @@ export async function initializeSchema() {
         );
     }
 
-
-    
-    // Add school section support to subjects.
-    const [subjectSectionColumn] = await pool.query(
-        "SHOW COLUMNS FROM subjects LIKE 'school_section'"
-    );
-
-    if (!subjectSectionColumn.length) {
-        await pool.query(`
-            ALTER TABLE subjects
-            ADD COLUMN school_section ENUM(
-                'pre_primary',
-                'primary',
-                'jss'
-            ) NOT NULL DEFAULT 'primary'
-            AFTER subject_code
-        `);
-    }
 
     const [subjectSectionIndex] = await pool.query(
         "SHOW INDEX FROM subjects WHERE Key_name = 'idx_subject_school_section'"
