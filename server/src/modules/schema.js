@@ -328,7 +328,7 @@ const tables = [
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
   
       `CREATE TABLE IF NOT EXISTS events (
-        eventID BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        event_id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
         title VARCHAR(150) NOT NULL,
         description TEXT NOT NULL,
         location VARCHAR(255) NOT NULL,
@@ -339,41 +339,35 @@ const tables = [
         fileUrl VARCHAR(512) DEFAULT NULL,
         createdBy BIGINT UNSIGNED DEFAULT NULL,
         createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        updatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-            ON UPDATE CURRENT_TIMESTAMP,
-
+        updatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         INDEX idx_events_date (date),
         INDEX idx_events_target_group (targetGroup),
         INDEX idx_events_created_by (createdBy),
-
         CONSTRAINT fk_events_created_by
-            FOREIGN KEY (createdBy)
-            REFERENCES users(id)
-            ON DELETE SET NULL
-            ON UPDATE CASCADE
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`
-   `CREATE TABLE IF NOT EXISTS Announcements (
-        AnnouncementID BIGINT UNSIGNED NOT NULL  AUTO_INCREMENT PRIMARY KEY,
-        CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        createdBy BIGINT UNSIGNED DEFAULT NULL,
-        updatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-        Time TIME DEFAULT NULL,
+            FOREIGN KEY (createdBy) REFERENCES users(id)
+            ON DELETE SET NULL ON UPDATE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+
+    `CREATE TABLE IF NOT EXISTS Announcements (
+        AnnouncementID BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        title VARCHAR(150) NOT NULL,
+        description TEXT NOT NULL,
+        targetGroup ENUM('all','students','parents','teachers','staff')
+            NOT NULL DEFAULT 'all',
         Date DATE NOT NULL,
+        Time TIME DEFAULT NULL,
         expireyDate DATE DEFAULT NULL,
         fileUrl VARCHAR(512) DEFAULT NULL,
-        description TEXT NOT NULL,
-        title VARCHAR(150) NOT NULL,
-
-        INDEX idx_Announcements_date (date),
-        INDEX idx_Announcements_target_group (targetGroup),
-        INDEX idx_Announcements_created_by (createdBy),
-        
-        CONSTRAINT fk_Announcement_created_by
-            FOREIGN KEY (createdBy)
-            REFERENCES users(id)
-            ON DELETE SET NULL
-            ON UPDATE CASCADE
-   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`
+        createdBy BIGINT UNSIGNED DEFAULT NULL,
+        CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        INDEX idx_announcements_date (Date),
+        INDEX idx_announcements_target_group (targetGroup),
+        INDEX idx_announcements_created_by (createdBy),
+        CONSTRAINT fk_announcement_created_by
+            FOREIGN KEY (createdBy) REFERENCES users(id)
+            ON DELETE SET NULL ON UPDATE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`
 ];
 
 export async function initializeSchema() {

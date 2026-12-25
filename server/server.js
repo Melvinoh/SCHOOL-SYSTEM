@@ -7,7 +7,8 @@ import authRoutes from "./src/routes/authRoutes.js";
 import javisRoutes from "./src/routes/javisRoutes.js";
 import parentRoutes from "./src/routes/parentRoutes.js";
 import moduleRoutes from "./src/modules/moduleRoutes.js";
-import eventRoutes from "./src/modules/eventRoutes.js";import announcementRoutes from "./src/routes/announcementRoutes.js";
+import eventRoutes from "./src/modules/eventRoutes.js";
+import announcementRoutes from "./src/routes/announcementRoutes.js";
 
 
 import { errorMiddleware } from "./src/middleware/errorMiddleware.js";
