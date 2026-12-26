@@ -1,4 +1,6 @@
+
 import pool from "../config/database.js";
+import { initializeFinanceSchema } from "./financeSchema.js";
 
 const permissions = [
     ["view_students", "View student records"],
@@ -326,8 +328,8 @@ const tables = [
         UNIQUE KEY unique_setting_key (setting_key),
         FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
-  
-      `CREATE TABLE IF NOT EXISTS events (
+
+    `CREATE TABLE IF NOT EXISTS events (
         event_id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
         title VARCHAR(150) NOT NULL,
         description TEXT NOT NULL,
@@ -371,9 +373,13 @@ const tables = [
 ];
 
 export async function initializeSchema() {
+    // Create the main school tables first.
     for (const statement of tables) {
         await pool.query(statement);
     }
+
+    // Initialize M-Pesa transactions and receipt tables.
+    await initializeFinanceSchema();
 
     // Add school sections to existing subjects tables safely.
     const [subjectSectionColumn] = await pool.query(
@@ -389,16 +395,7 @@ export async function initializeSchema() {
         `);
     }
 
-
-    for (const [key, description] of permissions) {
-        await pool.execute(
-            `INSERT IGNORE INTO permissions (permission_key, description)
-             VALUES (?, ?)`,
-            [key, description]
-        );
-    }
-
-
+    // Add subject section index safely.
     const [subjectSectionIndex] = await pool.query(
         "SHOW INDEX FROM subjects WHERE Key_name = 'idx_subject_school_section'"
     );
@@ -409,7 +406,7 @@ export async function initializeSchema() {
         );
     }
 
-// Add parent codes safely to existing installations.
+    // Add parent codes safely to existing installations.
     const [parentCodeColumn] = await pool.query(
         "SHOW COLUMNS FROM parents LIKE 'parent_code'"
     );
@@ -430,9 +427,17 @@ export async function initializeSchema() {
         );
     }
 
+    // Insert all available permissions.
+    for (const [key, description] of permissions) {
+        await pool.execute(
+            `INSERT IGNORE INTO permissions (permission_key, description)
+             VALUES (?, ?)`,
+            [key, description]
+        );
+    }
+
     // The first administrator is the permanent Main Administrator.
     // Only this account receives every permission automatically.
-    // Other administrators retain their individually assigned permissions.
     await pool.query(`
         INSERT IGNORE INTO user_permissions (user_id, permission_id, granted_at)
         SELECT main_admin.id, p.id, NOW()
@@ -444,5 +449,6 @@ export async function initializeSchema() {
         CROSS JOIN permissions p
         WHERE main_admin.id IS NOT NULL
     `);
-console.log("School modules and permissions initialized.");
+
+    console.log("School modules, finance tables and permissions initialized.");
 }
