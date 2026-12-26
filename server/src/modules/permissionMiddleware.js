@@ -1,10 +1,10 @@
+
 import pool from "../config/database.js";
 
 export function requirePermission(permissionKey) {
     return async (req, res, next) => {
         try {
-            // The first administrator account is the permanent system owner.
-            // It always has access, including to newly added permissions.
+            // The first administrator is the permanent Main Administrator.
             const [mainAdmin] = await pool.execute(
                 `SELECT id
                  FROM users
@@ -20,11 +20,14 @@ export function requirePermission(permissionKey) {
                 return next();
             }
 
+            // Check the user's assigned permissions.
             const [rows] = await pool.execute(
                 `SELECT p.permission_key
                  FROM user_permissions up
-                 INNER JOIN permissions p ON p.id = up.permission_id
-                 WHERE up.user_id = ? AND p.permission_key = ?
+                 INNER JOIN permissions p
+                    ON p.id = up.permission_id
+                 WHERE up.user_id = ?
+                   AND p.permission_key = ?
                  LIMIT 1`,
                 [req.auth.userId, permissionKey]
             );
@@ -38,9 +41,10 @@ export function requirePermission(permissionKey) {
                 });
             }
 
-            next();
-        } catch (e) {
-            next(e);
+            return next();
+
+        } catch (error) {
+            return next(error);
         }
     };
 }
